@@ -8,8 +8,10 @@ The original 50-card USB preview remains a separate, temporary option.
 
 `firmware/svenska-v2.bin` is a **first-install** image for the ESP32-S3-PICO-1
 N8R8 (8 MB flash, 8 MB PSRAM), not the V1. It includes the bootloader,
-partition table and application. It has not been tested on a physical board
-yet. Building or downloading it does not change the device.
+partition table and application. On the V2 board the firmware verified all
+60 images on the microSD and confirmed the first panel refresh. Live Wi-Fi
+and overnight operation still need a paired device. Building or downloading
+the image does not change the device.
 
 **Installing at offset `0x0` replaces the factory firmware and clears NVS,
 including pairing and progress.** Back up the existing device first if you
@@ -25,9 +27,11 @@ powering on, then release it) and run from this repository on the Mac:
 
 Power-cycle normally with BOOT released for Wi-Fi setup.
 
-* Insert a FAT32 microSD before power-on. The firmware creates a versioned
-  deck in `/svenska/` if missing. It does not format cards. It reads the
-  selected card from SD and checks it against the embedded copy. If SD
+* Insert a FAT32 microSD before power-on. The firmware checks the full
+  deck in `/svenska/` on cold start, staging and verifying a fresh copy
+  in 512-byte blocks if needed. An unreadable deck is retained as `.bin.bad`;
+  an existing backup is never overwritten. The firmware does not format
+  cards. On wake it checks the selected card against its embedded copy. If SD
   fails, the embedded deck still works and the footer reports the error.
   The first 10 entries from `dictionary/study.csv` are followed by the
   original 50 illustrated cards. No unreviewed entries are included.

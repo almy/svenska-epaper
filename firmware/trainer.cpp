@@ -43,23 +43,74 @@ bool loadState(Preferences &prefs, State &s) {
     return true;
 }
 
-bool mountDeck() {
-    if (!SD_MMC.setPins(39, 41, 40) || !SD_MMC.begin("/sdcard", true, false, 20000))
+bool readDeck(const char *path, size_t offset, size_t length, uint8_t *frame) {
+    File file = SD_MMC.open(path, FILE_READ);
+    if (!file || file.size() != sizeof deck) {
+        Serial.printf("SD: %s expected %u bytes, found %u\n", path, unsigned(sizeof deck),
+                      file ? unsigned(file.size()) : 0);
         return false;
-    if (!SD_MMC.exists("/svenska") && !SD_MMC.mkdir("/svenska")) return false;
-    if (SD_MMC.exists(DECK_PATH)) return true;
-    // A power interruption must never leave a partial deck at its final path.
-    const char *temp = "/svenska/install.tmp";
-    File file = SD_MMC.open(temp, FILE_WRITE);
-    if (!file || file.write(deck, sizeof deck) != sizeof deck) return false;
-    file.close();
-    return SD_MMC.rename(temp, DECK_PATH);
+    }
+    if (offset && !file.seek(offset)) {
+        Serial.printf("SD: seek failed at %u\n", unsigned(offset));
+        return false;
+    }
+    // Keep SD transfers small and in internal RAM, including verification of a staged deck.
+    alignas(4) uint8_t block[512];
+    while (length) {
+        size_t n = length < sizeof block ? length : sizeof block;
+        if (file.read(block, n) != n) {
+            Serial.printf("SD: short read at %u\n", unsigned(offset));
+            return false;
+        }
+        if (memcmp(block, deck + offset, n)) {
+            Serial.printf("SD: deck mismatch at %u\n", unsigned(offset));
+            return false;
+        }
+        if (frame) {
+            memcpy(frame, block, n);
+            frame += n;
+        }
+        offset += n;
+        length -= n;
+    }
+    return true;
 }
 
-bool readCard(uint8_t *frame, unsigned index) {
-    File file = SD_MMC.open(DECK_PATH, FILE_READ);
-    return file && file.size() == sizeof deck && file.seek(index * cardSize) &&
-           file.read(frame, cardSize) == cardSize && !memcmp(frame, deck + index * cardSize, cardSize);
+bool installDeck(bool replace) {
+    const char *temp = "/svenska/install.tmp";
+    const char *backup = DECK_PATH ".bad";
+    if (replace && SD_MMC.exists(backup)) {
+        Serial.println("SD: previous failed deck already saved; not overwriting it");
+        return false;
+    }
+    File file = SD_MMC.open(temp, FILE_WRITE);
+    if (!file) return false;
+    alignas(4) uint8_t block[512];
+    for (size_t pos=0; pos<sizeof deck; pos+=sizeof block) {
+        size_t left = sizeof deck - pos;
+        size_t n = left < sizeof block ? left : sizeof block;
+        memcpy(block, deck + pos, n);
+        if (file.write(block, n) != n) {
+            Serial.printf("SD: short write at %u\n", unsigned(pos));
+            return false;
+        }
+    }
+    file.flush();
+    file.close();
+    if (!readDeck(temp, 0, sizeof deck, nullptr)) return false;
+    if (replace && !SD_MMC.rename(DECK_PATH, backup)) return false;
+    if (!SD_MMC.rename(temp, DECK_PATH)) return false;
+    Serial.println("SD: verified all 60 cards");
+    return true;
+}
+
+bool mountDeck(bool cold) {
+    if (!SD_MMC.setPins(39, 41, 40) || !SD_MMC.begin("/sdcard", true, false, 10000))
+        return false;
+    if (!SD_MMC.exists("/svenska") && !SD_MMC.mkdir("/svenska")) return false;
+    if (!SD_MMC.exists(DECK_PATH)) return installDeck(false);
+    if (cold && !readDeck(DECK_PATH, 0, sizeof deck, nullptr)) return installDeck(true);
+    return true;
 }
 
 void drawRow(uint8_t *row, const State &state, uint32_t today, bool sd, bool saved) {
@@ -169,7 +220,7 @@ void runTrainer() {
         schedule(&state.progress.trainer);
     }
     const State before = state;
-    bool sd = mountDeck();
+    bool sd = mountDeck(cold);
     if (!sd) Serial.println("ERROR: microSD unavailable; using embedded cards");
     bool paired = cold && storage && pairUSB(prefs, sd);
     if (paired) rtcReady = boardClock::save(time(nullptr));
@@ -197,7 +248,7 @@ void runTrainer() {
     uint8_t *frame = screen_buffer();
     if (t.current == NO_CARD) {
         memcpy(frame, finished, cardSize);
-    } else if (!sd || !readCard(frame, t.current)) {
+    } else if (!sd || !readDeck(DECK_PATH, t.current * cardSize, cardSize, frame)) {
         Serial.println("ERROR: SD deck unavailable or corrupt");
         sd = false;
         memcpy(frame, deck + t.current * cardSize, cardSize);
@@ -211,5 +262,9 @@ void runTrainer() {
     drawRow(frame + cardSize, state, calendar.day, sd, storage);
     const char *error = screen_refresh(t.marked);
     if (error) Serial.print(error);
+    else if (cold && Serial) {
+        Serial.printf("SV1 DISPLAY OK: %s, index %u\n", sd ? "SD" : "embedded", unsigned(t.current));
+        Serial.flush();
+    }
     sleepUntilMorning(rtcReady);
 }
