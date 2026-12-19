@@ -2,7 +2,10 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-enum { COUNT = 50, NO_CARD = COUNT };
+#ifndef DECK_COUNT
+#define DECK_COUNT 50
+#endif
+enum { COUNT = DECK_COUNT, NO_CARD = COUNT };
 typedef enum { NONE, KNOWN, DIFFICULT, MORNING } Action;
 typedef struct {
     bool raw, down, held;

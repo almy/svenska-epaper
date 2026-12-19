@@ -1,8 +1,104 @@
-# Svenska 50
+# Svenska e-paper
 
 An illustrated Swedish vocabulary trainer for the Waveshare ESP32-S3-ePaper-1.54 V2.
-The repository includes 50 native 200 × 200 cards, their editable dictionary,
-the Mac renderer and a temporary USB preview.
+The [installable firmware](firmware/svenska-v2.bin) runs 60 cards on battery.
+The original 50-card USB preview remains a separate, temporary option.
+
+## Installable firmware — V2 only
+
+`firmware/svenska-v2.bin` is a **first-install** image for the ESP32-S3-PICO-1
+N8R8 (8 MB flash, 8 MB PSRAM), not the V1. It includes the bootloader,
+partition table and application. It has not been tested on a physical board
+yet. Building or downloading it does not change the device.
+
+**Installing at offset `0x0` replaces the factory firmware and clears NVS,
+including pairing and progress.** Back up the existing device first if you
+want to restore it. Do not use this image to update an already paired
+device. The application alone is built as `firmware/build/out/svenska.ino.bin`;
+it is not a first-install image. Do not put either binary on the SD card.
+
+Only after deciding to replace the installed software, connect just the
+intended V2, verify the port, enter download mode (hold BOOT while
+powering on, then release it) and run from this repository on the Mac:
+
+    ~/Library/Arduino15/packages/esp32/tools/esptool_py/5.1.0/esptool --chip esp32s3 --port /dev/cu.usbmodem101 write-flash 0x0 firmware/svenska-v2.bin
+
+Power-cycle normally with BOOT released for Wi-Fi setup.
+
+* Insert a FAT32 microSD before power-on. The firmware creates a versioned
+  deck in `/svenska/` if missing. It does not format cards. It reads the
+  selected card from SD and checks it against the embedded copy. If SD
+  fails, the embedded deck still works and the footer reports the error.
+  The first 10 entries from `dictionary/study.csv` are followed by the
+  original 50 illustrated cards. No unreviewed entries are included.
+* Tap **BOOT** to mark known and advance. Hold for two seconds to mark
+  difficult and keep the current word. Wait for a refresh to finish
+  before pressing again. Progress, including the bookmark, survives a
+  restart in the ESP32's NVS. Hold **PWR** for two seconds when asleep
+  to release the battery latch; USB can still supply power.
+* At 06:00 Stockholm time, advance once using the 3/7/14/30-day review
+  schedule. A difficult card is eligible sooner, after an intervening
+  card if possible. The PCF85063 keeps UTC time; the alarm follows Swedish
+  daylight saving with an ESP32 wake timer as backup. Without a valid
+  clock the initial fallback is 24 hours of continuous power.
+* On pairing and each new study day the board attempts Wi-Fi, network
+  time sync and one certificate-verified HTTPS download from
+  [Open-Meteo](https://open-meteo.com/) for Stockholm. The bottom row is
+  08:00, 14:00, 20:00 (°C). Button presses reuse the day's forecast.
+  A failed update shows a status rather than sample data. The radio
+  shuts down before the board sleeps. Weather data by Open-Meteo,
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the free
+  endpoint is for [noncommercial use](https://open-meteo.com/en/terms).
+
+### Set up Wi-Fi on the Mac
+
+After installation, start with the device powered off, **not** in the ROM
+download mode. Use a trusted USB data cable. Run from the repository root:
+
+    python3 -m venv firmware/.venv
+    firmware/.venv/bin/python -m pip install -r firmware/requirements.txt
+    firmware/.venv/bin/python firmware/provision.py /dev/cu.usbmodem101
+
+Use the actual USB port, which can change. Enter the 2.4 GHz network name
+and WPA2/WPA3 passphrase (8–63 printable ASCII characters) in Terminal.
+The password prompt does not echo. Connect the board when prompted,
+without holding BOOT. The setup window is the first 20 seconds of a USB
+cold start, not a button wake from deep sleep. A saved-settings message
+confirms storage, not Wi-Fi connectivity. To change networks or replace
+the SD card, rerun the last command on a fresh power-on. No rebuild needed.
+
+The Mac generates a fresh 256-bit key and encrypts the name, passphrase
+and setup time with AES-GCM. The USB transfer carries **both** the key
+and encrypted record, so use a trusted Mac and cable. The device writes
+only the nonce, ciphertext and authentication tag to `wifi0.bin` or
+`wifi1.bin` in `/svenska/`. It verifies readback before switching the NVS
+key and active file. The driver uses RAM-only Wi-Fi storage and this
+partition table has no flash crash dump. No credentials are read at build
+time; no password or device key belongs in the repository.
+
+This protects a separately lost SD card, not a captured device: the key
+is in **unencrypted** NVS, and someone with both flash and card contents
+could recover the password. No eFuses are programmed. Protect device
+backups as secrets. A bad authentication tag stops Wi-Fi; pair again over
+USB. The original preview cannot accept pairing.
+
+### Build without installing
+
+Requires Arduino CLI (or the copy bundled with Arduino IDE on macOS),
+Arduino ESP32 3.3.7 and ArduinoJson 7.4.2. With the Python environment
+above, run `firmware/.venv/bin/python firmware/build.py`. It joins the
+monochrome art in `firmware/study/` and `cards/`, discards the demo
+weather strip and builds a new `firmware/svenska-v2.bin`. The new study
+art is a locally drawn snapshot; see the dictionary credits below for
+the noncommercial B1+ selection. Board reference:
+[Waveshare V2](https://docs.waveshare.com/ESP32-S3-ePaper-1.54).
+
+Focused host checks (set the ArduinoJson include path to your installation):
+
+    mkdir -p firmware/build
+    clang++ -std=c++17 -I. -I"$HOME/Documents/Arduino/libraries/ArduinoJson/src" firmware/tests/check.cpp -o firmware/build/check
+    firmware/build/check
+    (cd firmware && .venv/bin/python -m unittest discover -s tests)
 
 ## B1+ dictionary for the Mac
 
@@ -85,7 +181,7 @@ datasets, software, fonts or original pilot.
   AI-generated material. [Full credits](dictionary/credits/ATTRIBUTION.md)
   and [CC BY 4.0 data notice](dictionary/credits/LICENSE-DATA).
 
-## Controls
+## Temporary 50-card preview: controls
 
 Leave USB power connected. Wait for the screen to finish flashing before
 pressing BOOT. PWR is not a study button. Do not hold BOOT while connecting.
@@ -106,7 +202,7 @@ The preview runs in RAM, without deep sleep, Wi-Fi, flash writes or an SD
 card. The picture can remain after power loss but the app and progress do
 not. A normal power cycle starts the previously installed firmware.
 
-## Run on this Mac
+## Run the temporary preview on this Mac
 
 Open Terminal in the repository and connect only the intended V2
 board. The USB port can change after reconnecting. Use the current one.
@@ -127,8 +223,8 @@ Render from this directory with Python 3 and Pillow (tested with 12.1.1):
 Then use the USB command above. Rendering regenerates `cards/`, `deck.bin`,
 `complete.bin` and the local gallery `Svenska-50.pdf`. Keep the generated
 cards and deck in sync with the CSV. The firmware uses this Mac's Arduino ESP32 3.3.7
-installation (esp-x32 2511 and esptool 5.1.0). No install/flash command is
-included. To check the button and review logic without a board:
+installation (esp-x32 2511 and esptool 5.1.0). The preview does not install
+anything. To check the button and review logic without a board:
 
     clang -std=c11 -Wall -Werror check.c -o check && ./check
 
