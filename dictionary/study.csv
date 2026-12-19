@@ -1,0 +1,101 @@
+batch,word,meaning,swedish,english,pattern,usage,topic,sense_key
+1,gälla,be valid,Gäller kortet på tåget?,Is the pass valid on the train?,gälla på,This is about validity. Vad gäller det? asks what something is about.,Everyday situations,sense-c2ba9bcfee185e68684c4081
+1,dessutom,besides,Det är dyrt. Dessutom är det sent.,"It’s pricey. Besides, it’s late.",dessutom + verb,"Adds another reason. When it comes first, the verb precedes the subject.",Linking ideas,sense-7183a23b998bd8d08546bbf2
+1,ta upp,bring up,Vi tar upp det på mötet.,We’ll bring it up at the meeting.,ta upp en fråga,Starts a discussion. It does not mean the issue has been solved.,Work and decisions,sense-f4066a4cefdd57f71e453d1c
+1,ansökan,application,Vi har fått din ansökan.,We’ve received your application.,en ansökan om,Use om to name what you apply for. The plural is ansökningar.,Everyday paperwork,sense-7e9d27e6cf7bcb2aa98ca801
+1,anta,assume,Jag antar att du stannar.,I assume you’re staying.,anta att …,Signals an assumption. Anta ett förslag means to adopt a proposal.,Meaning and nuance,sense-fbb05390953ae25d6792e17b
+1,bli av,go ahead,Blir resan av?,Is the trip going ahead?,bli av,Use this when a plan might fall through. Bli av med means get rid of or lose.,Everyday situations,sense-029c77605d0dd86a42837f9c
+1,dock,however,Vi har dock ett problem.,"We do have a problem, though.",verb + dock,A contrast common in writing. Men is a simpler conversational choice.,Linking ideas,sense-1081674c6b4e5733fa2010e7
+1,gå igenom,go through,Vi går igenom avtalet.,We’ll go through the contract.,gå igenom något,Here it means review. You can also gå igenom a difficult experience.,Work and decisions,sense-260f9bf60e678f13955c1750
+1,avgift,fee,Tar ni ut en avgift?,Do you charge a fee?,en avgift,Services charge a fee with ta ut. Customers pay it with betala.,Everyday paperwork,sense-b4ea592473c00f7ca91798d5
+1,anse,think / believe,Vad anser du om saken?,What’s your view on the matter?,vad anser du om …?,A more formal way to ask for an opinion than vad tycker du?,Meaning and nuance,sense-73db9dda060d28dff6a092ae
+1,ha råd,afford,Vi har inte råd att flytta.,We can’t afford to move.,ha råd att + verb,Use med before a noun: råd med hyran.,Everyday situations,sense-95ca5ed83565e41c93750f97
+1,därmed,with that,Därmed är saken klar.,That settles the matter.,därmed + verb,Points to what the previous step has just accomplished.,Linking ideas,sense-2580f3f5be13fcef1250feaf
+1,ställa upp,help out,Tack för att du ställde upp.,Thanks for helping out.,ställa upp för någon,Someone makes themselves available when needed.,Work and decisions,sense-72deb452c45a9f90449ff54d
+1,beslut,decision,Vi har fattat ett beslut.,We’ve made a decision.,ett beslut,Fatta beslut is common in formal notices. Ta ett beslut is also used.,Everyday paperwork,sense-58e07135ba7def20f0d9e8f0
+1,hävda,claim,Han hävdar att det är sant.,He claims it’s true.,hävda att …,Reports an assertion without saying the speaker agrees.,Meaning and nuance,sense-fc783d9e15d5e218f79f1312
+1,känna igen,recognise,Jag kände igen rösten.,I recognised the voice.,känna igen någon,You recognise something from before. Känna till only means you know of it.,Everyday situations,sense-28f1652fe6b1e5d34f9abf41
+1,därefter,after that,Därefter tar vi en paus.,After that we’ll take a break.,därefter + verb,Orders events in time. Därför gives a reason instead.,Linking ideas,sense-590a7a5de231b4be8d3ff21e
+1,lägga ner,shut down,De lägger ner fabriken.,They’re closing the factory.,lägga ner en verksamhet,Also written lägga ned. Lägga ner tid means to put in time.,Work and decisions,sense-9a3b83fb3519d90c5f13fec5
+1,ärende,case / matter,Ditt ärende är avslutat.,Your case is closed.,ett ärende,In official messages this is a case. In göra ett ärende it is an errand.,Everyday paperwork,sense-251f8ac29fa28df46ce892a4
+1,inse,realise,Jag insåg mitt misstag.,I realised my mistake.,inse att …,Insåg is the past form. The focus is on coming to understand.,Meaning and nuance,sense-f4cbe0acde3fa12f198d4927
+1,känna till,know of,Känner du till den här appen?,Have you heard of this app?,känna till något,You can know of a person without knowing them personally.,Everyday situations,sense-092767cce32aa315cff436fe
+1,eftersom,because,Vi går hem eftersom det är sent.,We’re going home because it’s late.,eftersom + clause,Introduces a reason. Put inte before the finite verb in this clause.,Linking ideas,sense-f403a575a1b4195e002a9846
+1,lägga till,add,Kan du lägga till mitt namn?,Can you add my name?,lägga till något,"Stress till. With a boat, lägga till can mean dock.",Work and decisions,sense-76e445432e8969cdd5b1d0fb
+1,uppgift,detail / information,Stämmer dina uppgifter?,Are your details correct?,en uppgift,"Plural uppgifter on a form often means details, not homework.",Everyday paperwork,sense-93e4235b06c1c08925f74b7a
+1,uppfatta,catch / hear,Jag uppfattade inte namnet.,I didn’t catch the name.,uppfatta vad någon säger,"Useful when you missed what someone said, even if you understood the rest.",Meaning and nuance,sense-219f93e9d577586eb32d367e
+1,få reda på,find out,Hur fick du reda på det?,How did you find out?,få reda på något,Focus on receiving information. Ta reda på suggests actively looking for it.,Everyday situations,sense-1fb1a0677565a5371aba5748
+1,medan,while,Jag diskar medan du lagar mat.,I’ll wash up while you cook.,medan + clause,Here two actions overlap in time. Medan can also contrast two things.,Linking ideas,sense-575f39abc2b21a9f6469bafc
+1,sätta igång,get started,Ska vi sätta igång?,Shall we get started?,sätta igång,Start an activity. You can also start a machine this way.,Work and decisions,sense-dabec2c0a957077fdb8d3e75
+1,ersättning,compensation,Kan jag få ersättning?,Can I get compensation?,en ersättning för,Often money paid for a cost or loss. It can also mean a replacement.,Everyday paperwork,sense-a41a89833d3b7cbff632696d
+1,föredra,prefer,Jag föredrar te framför kaffe.,I prefer tea to coffee.,föredra A framför B,The preferred option comes first.,Meaning and nuance,sense-3b17e9b65f5dc43533623528
+1,lägga märke till,notice,La du märke till skylten?,Did you notice the sign?,lägga märke till något,La is a common short form of lade.,Everyday situations,sense-de20872ca0f56db2d90a9b2b
+1,enligt,according to,Enligt kartan är vi framme.,"According to the map, we’re here.",enligt + source,"Names the source of a claim, not necessarily your own view.",Linking ideas,sense-e6a6c675fca69ae2c3dbb439
+1,äga rum,take place,Var äger mötet rum?,Where is the meeting taking place?,något äger rum,In a question the subject can come between äger and rum.,Work and decisions,sense-b08122d9dfed27f77fc8d9cb
+1,villkor,condition,Läs villkoren först.,Read the terms first.,ett villkor,The indefinite plural is also villkor. Villkoren means the terms.,Everyday paperwork,sense-79e0ba8f1a4180be76d7f954
+1,undra,wonder,Jag undrar om du har tid.,I wonder if you have time.,undra om …,An indirect question keeps subject before verb: om du har.,Meaning and nuance,sense-eb9a05193e038087e3f09c1c
+1,klara sig,manage,Hur klarar du dig utan bil?,How do you manage without a car?,klara sig utan,Change the pronoun with the subject: jag klarar mig.,Everyday situations,sense-29768f90fa4209acce20c0b6
+1,framför allt,above all,Jag saknar framför allt havet.,I miss the sea most of all.,framför allt + focus,Two words. It singles out the most important item.,Linking ideas,sense-de1909a5438afab8c08904c3
+1,gå till,work / happen,Hur går det till?,How does it work?,hur går det till?,Ask about the steps in a process rather than a destination.,Work and decisions,sense-37a4bee3b9965b0f2e905aa5
+1,tillstånd,permit,Behöver vi tillstånd?,Do we need a permit?,ett tillstånd,"For permission, use tillstånd att. In a medical context it can mean condition.",Everyday paperwork,sense-ae32d1021b69ba4fadbb8fde
+1,tröttna,get tired of,Jag har tröttnat på det.,I’m fed up with it.,tröttna på,"Unlike vara trött, this often means losing patience or interest.",Meaning and nuance,sense-0fed822a0816b5809124e197
+1,hålla på,almost do something,Jag höll på att ramla.,I nearly fell.,hålla på att + verb,In the past with a sudden event this can mean you nearly did it.,Everyday situations,sense-ee469a2919bfa5909fa21834
+1,till och med,even,Till och med jag förstod.,Even I understood.,till och med + focus,Place it before what is surprising. With dates it can mean up to and including.,Linking ideas,sense-b37925493a0cf37d5f21b54a
+1,ta hänsyn till,take into account,Vi tog hänsyn till priset.,We took the price into account.,ta hänsyn till något,Use till for the person or factor you need to consider.,Work and decisions,sense-d4a1da36a41ae3d9dcca4686
+1,krav,requirement,Är körkort ett krav?,Is a driving licence required?,ett krav på,"Compare ställa krav, set requirements, with uppfylla krav, meet them.",Everyday paperwork,sense-281b0609f4db875a90e4b877
+1,övertyga,convince,Du har övertygat mig.,You’ve convinced me.,övertyga någon om,Övertygad means convinced. Övertygande means convincing.,Meaning and nuance,sense-89957335b3b5d79d5ec05ebe
+1,gå åt,be used up,Det gick åt tre liter färg.,It took three litres of paint.,det går åt + amount,"This is about how much is needed or consumed, not where it goes.",Everyday situations,sense-d20fcf8d53f4627d235bcacc
+1,i stället för,instead of,Vi gick i stället för att köra.,We walked instead of driving.,i stället för att + verb,Use för before a noun and för att before a verb.,Linking ideas,sense-0c1166b74a432d6ccd7d3d6c
+1,vända sig,turn to,Vem ska jag vända mig till?,Who should I contact?,vända sig till någon,A practical way to ask who can help with a particular issue.,Work and decisions,sense-3742fe43ad3fcc91874a44e3
+1,undantag,exception,Kan ni göra ett undantag?,Can you make an exception?,ett undantag från,Use från for the rule that does not apply.,Everyday paperwork,sense-85bdd2f6bd65a5a0ed6d06f0
+1,undvika,avoid,Jag undviker att köra i stan.,I avoid driving in town.,undvika att + verb,Swedish uses att plus an infinitive where English uses an -ing form.,Meaning and nuance,sense-0892cc96b93a521b5550c7fa
+2,göra om,redo,Vi måste göra om testet.,We have to redo the test.,göra om något,"The stress falls on om. Here the test is repeated, not redesigned.",Everyday situations,sense-c102838b89b59b3a218c0371
+2,trots allt,after all,Hon kom trots allt.,She came after all.,trots allt,Signals a result that goes against an earlier expectation.,Linking ideas,sense-1c7bae3c63e7b9c1272606f1
+2,avgöra,decide,Du får avgöra saken.,You can decide the matter.,avgöra en fråga,Focuses on settling an issue. Bestämma sig is making up your own mind.,Work and decisions,sense-5b57f349655823dc4152fe54
+2,åtgärd,measure / action,Vi måste vidta åtgärder.,We need to take action.,en åtgärd,Vidta åtgärder is a common formal pairing for taking action.,Everyday paperwork,sense-a2eb09d3129de64ecd523fd8
+2,innebära,mean / entail,Vad innebär det för oss?,What does that mean for us?,innebära något för någon,"Ask about practical consequences, not just the definition of a word.",Meaning and nuance,sense-644ded83d322c532611d5774
+2,ge upp,give up,Ge inte upp än!,Don’t give up yet!,ge upp,Keep the particle upp even without an object.,Everyday situations,sense-f8dac1ab7de974330656c85c
+2,tack vare,thanks to,Vi hann tack vare dig.,We made it in time thanks to you.,tack vare + noun,Usually credits a helpful cause. På grund av is more neutral.,Linking ideas,sense-a1d1a972364192ad40fde48d
+2,kräva,demand,De kräver ett svar.,They demand an answer.,kräva något,"Stronger than be om, which means ask for.",Work and decisions,sense-97f983122ea22d3809a7a344
+2,ansvar,responsibility,Jag tar ansvar för felet.,I take responsibility for the error.,ta ansvar för,Ha ansvar describes a duty. Ta ansvar means to take responsibility.,Everyday paperwork,sense-3639806c3e589b99a7754d2b
+2,påverka,affect,Hur påverkar det priset?,How does that affect the price?,påverka något,No preposition before what is affected. The noun is påverkan på.,Meaning and nuance,sense-0865b94882e2646fb84eb804
+2,ta hand om,look after,Kan du ta hand om katten?,Can you look after the cat?,ta hand om någon,"Use the whole phrase, including om.",Everyday situations,sense-bff6ae639e82813eef77add1
+2,tvärtom,the opposite,Det är precis tvärtom.,It’s exactly the opposite.,precis tvärtom,Reverses a claim rather than merely adding a different view.,Linking ideas,sense-369b2e9e4312cab848f1f70c
+2,uppfylla,meet / fulfil,Vi uppfyller alla krav.,We meet all the requirements.,uppfylla krav,"Use this with requirements, conditions and promises.",Work and decisions,sense-23a52ca9303c001d491e343a
+2,tillgång,access,Har du tillgång till wifi?,Do you have access to Wi-Fi?,ha tillgång till,No article in this phrase. En tillgång can also mean an asset.,Everyday paperwork,sense-c22406fdbf56f2ccf2bc3ff9
+2,rimlig,reasonable,Är det ett rimligt pris?,Is that a reasonable price?,en rimlig kostnad,Use rimligt with ett nouns. Here it means fair rather than probable.,Meaning and nuance,sense-7204a4b4a5b10df96a4ae130
+2,ändra sig,change one’s mind,Jag har ändrat mig.,I’ve changed my mind.,ändra sig,Ändra planen changes the plan. Ändra sig changes your mind.,Everyday situations,sense-274c1b52e8afd7b9874bedb1
+2,visserligen,admittedly,"Det är visserligen dyrt, men bra.","It’s pricey, admittedly, but good.",visserligen … men,Concede one point before contrasting it with another.,Linking ideas,sense-6f404a8e3d43df7bf49634ec
+2,godkänna,approve,Chefen godkände planen.,The manager approved the plan.,godkänna något,"For a passed test, the result is godkänt.",Work and decisions,sense-68cdc4335a0e22c3296afb12
+2,tillfälle,opportunity,Ta tillfället i akt!,Seize the opportunity!,ett tillfälle,The fixed phrase means to make use of an opportunity.,Everyday paperwork,sense-26e8124a187d37e01df14bde
+2,aktuell,current / relevant,Är frågan fortfarande aktuell?,Is the issue still relevant?,en aktuell fråga,Not English actual. For actual costs use faktiska kostnader.,Meaning and nuance,sense-1f15edefe086fde14d730607
+2,bestämma sig,make up one’s mind,Har du bestämt dig än?,Have you made up your mind yet?,bestämma sig för,Use för before the choice: bestämma sig för tåget.,Everyday situations,sense-a26c4e012e47f0130da5e9c7
+2,förutom,except,Alla kom förutom Erik.,Everyone came except Erik.,alla förutom …,Here it excludes someone. In other contexts it can mean in addition to.,Linking ideas,sense-76db4c28fec4a4eb7656a82d
+2,bekräfta,confirm,Bekräfta din bokning.,Confirm your booking.,bekräfta en bokning,Common in booking messages and emails.,Work and decisions,sense-60f82747b9bb4fe4cb48bbfc
+2,anställning,employment,Hon fick fast anställning.,She got a permanent job.,en anställning,Fast here means permanent. A temporary job is en tillfällig anställning.,Everyday paperwork,sense-daf212b5fbe2c861d65c8286
+2,tillfällig,temporary,Det är en tillfällig lösning.,It’s a temporary solution.,en tillfällig lösning,"Contrast tillfällig, temporary, with tillfället, the occasion.",Meaning and nuance,sense-67164301d8c24c8ec09e69f5
+2,stå ut,put up with,Jag står inte ut med ljudet.,I can’t stand the noise.,stå ut med,Include med before the thing you tolerate.,Everyday situations,sense-a3821cdd3ec38d331cf1b9ad
+2,förmodligen,probably,Han är förmodligen på väg.,He’s probably on his way.,verb + förmodligen,"Expresses a likely conclusion, not certainty.",Linking ideas,sense-b9ce6cd8a9d9ffd99aacd76f
+2,genomföra,carry out,Vi genomför ett test.,We’re running a test.,genomföra en plan,Emphasises putting something planned into practice.,Work and decisions,sense-bd93351715f91de6aa622f30
+2,uppdrag,assignment,Jag har fått ett nytt uppdrag.,I’ve got a new assignment.,ett uppdrag,"An assignment for someone, not necessarily a new job.",Everyday paperwork,sense-aceb33ffb1d8223528802ccd
+2,noggrann,careful / thorough,Var noggrann med måtten.,Be precise with the measurements.,noggrann med,About accuracy or care. Försiktig is about caution.,Meaning and nuance,sense-7046ed477e82b96c0ce14c34
+2,oroa sig,worry,Oroa dig inte för mig.,Don’t worry about me.,oroa sig för,Du oroar dig means you worry. Du oroar mig means you worry me.,Everyday situations,sense-fca487d0c58768538b3eeb5d
+2,alltför,too / excessively,Det är alltför långt att gå.,It’s too far to walk.,alltför + adjective,Stronger than väldigt: a limit has been exceeded.,Linking ideas,sense-15dbcfb4ee32c052931463ca
+2,avbryta,interrupt,Förlåt att jag avbryter.,Sorry to interrupt.,avbryta någon,"With a person, you interrupt. With a process, you stop it.",Work and decisions,sense-97a0edbbc097825a7c9cb028
+2,förutsättning,prerequisite,Tid är en förutsättning.,Time is a prerequisite.,en förutsättning för,The phrase under förutsättning att means provided that.,Everyday paperwork,sense-833d354242e9769ed7231b42
+2,överens,in agreement,Är vi överens om tiden?,Do we agree on the time?,vara överens om,Vara överens describes agreement. Komma överens means reaching it.,Meaning and nuance,sense-206192fb671af532fff0bfd1
+2,ägna sig,devote time to,Hon ägnar sig åt musik.,She devotes her time to music.,ägna sig åt,In the question Vad ägnar du dig åt? the preposition åt comes last.,Everyday situations,sense-a5dc830d2d650584ec8d7175
+2,enbart,only,Vi tar enbart kort.,We only accept cards.,enbart + focus,A slightly more formal alternative to bara.,Linking ideas,sense-cce45a04a47e943d652a1c7a
+2,delta,take part,Vill du delta i mötet?,Would you like to join the meeting?,delta i något,Use i before the activity or event.,Work and decisions,sense-7657c99def574a17bc80cde5
+2,rättighet,right,Känner du till dina rättigheter?,Do you know your rights?,en rättighet,"For being correct use ha rätt, not ha en rättighet.",Everyday paperwork,sense-d45074afdd36573712a37db8
+2,samband,connection,Finns det ett samband?,Is there a connection?,ett samband mellan A och B,A connection is not necessarily a cause.,Meaning and nuance,sense-162e5c13f6204dd846f8f7f6
+2,nöja sig,settle for,Jag nöjer mig med kaffe.,Just coffee is fine for me.,nöja sig med,You accept that something is enough. It need not express disappointment.,Everyday situations,sense-0b8276efdbf05cc15163f7e9
+2,i alla fall,anyway,Jag tänker gå i alla fall.,I’m going anyway.,i alla fall,Here the decision stands despite an objection. In informal messages you may see iaf.,Linking ideas,sense-fa3ddb3791cb31a94585ffc6
+2,bidra,contribute,Alla kan bidra med något.,Everyone can contribute something.,bidra med / till,Med introduces your contribution. Till introduces what it helps achieve.,Work and decisions,sense-efcd1de698adb043340540ea
+2,behov,need,Vi har behov av hjälp.,We need help.,ett behov av,Behov takes av. The verb behöver takes a direct object.,Everyday paperwork,sense-6f804d5f2e62482846d9ea2f
+2,syfte,purpose,Vad är syftet med resan?,What’s the purpose of the trip?,ett syfte med,Syfte points to the intended goal. Orsak points to the cause.,Meaning and nuance,sense-dec131c2fe62f8f816a992a6
+2,visa sig,turn out,Det visade sig vara sant.,It turned out to be true.,visa sig vara,The result becomes clear later. This is not about showing an object.,Everyday situations,sense-ef800b8534f543a83df4186a
+2,å andra sidan,on the other hand,Å andra sidan är det gratis.,"On the other hand, it’s free.",å andra sidan + verb,Adds another perspective. It often follows å ena sidan.,Linking ideas,sense-8b57f0c0c9582b32d70fee06
+2,föreslå,suggest,Vad föreslår du?,What do you suggest?,föreslå att …,The past tense is föreslog. The noun is ett förslag.,Work and decisions,sense-922988efdb6751a62993850d
+2,förslag,proposal,Vi har ett annat förslag.,We have another suggestion.,ett förslag,Förslag på introduces a suggestion for something.,Everyday paperwork,sense-60d89460b2c35485d3d979ce
+2,skäl,reason,Det finns flera skäl.,There are several reasons.,ett skäl till,Skäl is unchanged in the indefinite plural. Compare av privata skäl.,Meaning and nuance,sense-ddf29d2219d5635cd87b3d89
