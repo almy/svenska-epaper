@@ -1,0 +1,8 @@
+.DS_Store
+__pycache__/
+.venv/
+/check
+/check.dSYM/
+/preview.elf
+/preview.bin
+/Svenska-50.pdf
