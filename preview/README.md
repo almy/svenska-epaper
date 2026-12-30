@@ -1,39 +1,40 @@
 # USB preview
 
-Try the 50 illustrated pilot cards in RAM without replacing the installed
-firmware. No microSD or Wi-Fi is needed. The three weather symbols are
-examples, not live data. Power cycling restores the installed firmware
-and drops the preview session, even if the image stays on the display.
+Try 50 illustrated cards in the V2 board's RAM without changing its firmware.
+You don't need Wi-Fi or a microSD card. The forecast is an example.
+
+The last image can stay on the screen after power loss, but your progress
+won't. The board starts its usual firmware when you turn it back on.
 
 ## Run on macOS
 
-Use the [Python setup](../README.md#build-the-deck) and Arduino ESP32 3.3.7
-(esp-x32 2511 and esptool 5.1.0). You can skip building the SD deck.
-From the repository root, render the images once and check the build
-without connecting to a board:
+Install Arduino ESP32 3.3.7 (esp-x32 2511 and esptool 5.1.0) and run the
+first two [Python setup commands](../README.md#build-the-deck). With the
+board disconnected, draw the cards and check the build from the repository root:
 
     firmware/.venv/bin/python cards/render.py
     python3 preview/preview.py --build
 
-Connect just the V2 board, without holding BOOT. Replace the example
-USB port with the current one. Repeat this command to restart:
+Connect only the V2 board without holding BOOT. Substitute its USB port below:
 
     python3 preview/preview.py /dev/cu.usbmodem101
 
+Repeat the last command to restart. The port can change when you reconnect.
+
 ## Controls
 
-Leave USB power connected. Wait for the screen to finish flashing before
-pressing BOOT. PWR is not a study button. Do not hold BOOT while connecting.
+Keep USB power connected and wait for the screen to finish flashing before
+you press BOOT. PWR doesn't control the cards.
 
-Tap BOOT: mark this card known and advance. Known cards stay out of rotation
-for this session. When all 50 are known, "Alla klara!" ends the run.
-Hold BOOT for 2 seconds: a little bookmark appears at top left. The same
-card stays today. It becomes eligible for earlier review, after another
-word when possible. Releasing after a hold does not skip the card.
-No press: the card stays until the morning change. The first change is
-around 06:00 Stockholm time, then every 24 hours while the preview runs.
-Normal review targets are 3, 7, 14 and 30 days. New cards and due reviews
-share the rotation. After new cards run out the nearest review can appear
-early. These are targets, not guaranteed dates.
+| Action | What happens |
+| --- | --- |
+| Tap BOOT | The next card appears. You won't see the word you marked as known again this session. |
+| Hold BOOT for two seconds | A bookmark appears at the top left. The card stays on screen when you let go and comes back sooner for review. |
+| Leave the board alone | The card changes around 06:00 Stockholm time, then every 24 hours. |
 
-To change the illustrations or examples, see [Edit the illustrated cards](../cards/README.md#edit-the-illustrated-cards).
+The preview usually shows another word before a bookmarked card returns.
+It mixes new words with reviews at 3, 7, 14 and 30 days. Reviews can come
+early once you run out of new words. Mark all 50 as known and the screen
+shows "Alla klara!"
+
+To change an illustration or example, [edit the pilot cards](../cards/README.md#edit-the-illustrated-cards).
