@@ -1,5 +1,18 @@
 # Cards and decks
 
+| In this folder | What it is |
+| --- | --- |
+| [motifs.png](motifs.png) | The drawings for all 3,050 cards in the microSD deck |
+| [pilot/](pilot/) | The first 50 cards as finished pictures, used by the [USB preview](../preview/README.md) |
+| [words.csv](words.csv) | The text of those 50 cards |
+| [icons/](icons/) | Three small drawings that [art.py](art.py) uses on those cards |
+| [art.py](art.py), [render.py](render.py) | The scripts that draw those 50 cards |
+| [examples.png](examples.png) | The picture in the main README |
+| [INSTALL.txt](INSTALL.txt) | The instructions packed into the download |
+
+The words, meanings and examples for the other 3,000 cards are in
+[dictionary/](../dictionary/README.md).
+
 ## Change words without reflashing
 
 If you have the original 60-card trainer, [upgrade it first](../firmware/README.md#upgrade-an-existing-60-card-v2).
@@ -66,8 +79,7 @@ To redraw the original USB cards, run:
 
 Check `preview/Svenska-50.pdf` for the results. The renderer updates
 `cards/pilot/` and the [USB preview](../preview/README.md), not the SD
-drawings. The [original study cards](study/) and [earlier illustrations](illustrated/)
-remain available for custom CSVs that refer to their PNG files.
+drawings.
 The [B1+ data terms](../dictionary/README.md#dictionary-attribution-and-reuse)
 restrict reuse to noncommercial purposes.
 
@@ -116,5 +128,5 @@ Others adapt Noto Emoji, Tabler, Phosphor, Material Design Icons and
 [Game-icons.net](https://game-icons.net) ([licenses and authors](../dictionary/credits/Icon-LICENSES.txt)).
 Claude Opus 5.5 checked the text and drawings on all 3,050 cards and chose
 or drew the replacements.
-GPT-5.6 Luna and Claude Haiku 4.5 prepared the [earlier 200 illustrations](illustrated/). GPT-6.3 Astra
+GPT-5.6 Luna and Claude Haiku 4.5 prepared the earlier 200 illustrations. GPT-6.3 Astra
 reviewed the artwork, not the accuracy of the translations.

@@ -138,12 +138,9 @@ def frame(row):
             return level_card.render(row, icon)
         return text_card(row)
     path = ROOT / row['image']
-    # CSV exports made before the artwork moved still refer to the old directories.
-    if not path.exists():
-        if path.parent == ROOT / 'cards':
-            path = ROOT / 'cards/pilot' / path.name
-        elif path.parent == ROOT / 'firmware/study':
-            path = ROOT / 'cards/study' / path.name
+    # CSV exports made before the artwork moved still refer to the old directory.
+    if not path.exists() and path.parent == ROOT / 'cards':
+        path = ROOT / 'cards/pilot' / path.name
     with Image.open(path) as img:
         if img.mode != '1' or img.size not in ((200, 200), (200, 176)):
             raise ValueError(f'Expected monochrome 200x200 or 200x176: {path}')
