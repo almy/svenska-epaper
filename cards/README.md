@@ -5,7 +5,7 @@
 If you have the original 60-card trainer, [upgrade it first](../firmware/README.md#upgrade-an-existing-60-card-v2).
 After that, updating the vocabulary takes one file.
 
-1. [Download the full ZIP](https://github.com/almy/svenska-epaper/releases/download/deck-v1/Svenska-3050-microSD.zip)
+1. [Download the full ZIP](https://github.com/almy/svenska-epaper/releases/download/deck-v2/Svenska-3050-microSD.zip)
    and unzip it, or [build the deck](../README.md#build-the-deck) locally.
 2. Turn off the board and put the FAT32 microSD card in a reader. Back up
    `svenska/deck.sv1` to your computer so you can restore it later.
@@ -14,25 +14,28 @@ After that, updating the vocabulary takes one file.
    **Leave the other files alone.** They hold your progress and Wi-Fi pairing.
 4. Eject the card, put it back in the board and turn the board on.
 
-Both decks start with 10 [study cards](study/), 50 [pilot cards](pilot/)
-and 90 more illustrated study cards. `--study-only` stops there. The full
-deck adds 2,900 suggested entries, the first 110 with pictures. Each card
-pairs a Swedish sentence with its English translation. Long definitions
-may appear in a shorter form on screen.
+Both decks start with 10 study cards, 50 pilot cards and 90 more study
+cards. `--study-only` stops there. The full deck adds 2,900 suggestions.
+All 3,050 cards have illustrations and [level labels](../dictionary/README.md#reading-the-levels).
+The word IDs and order match the previous deck, so your reviews carry over.
 
 ## Make your own deck
 
-Export the default deck to a new CSV from the repository root:
+Start with `dictionary.csv` in the ZIP, or export a new CSV from the repository root:
 
     firmware/.venv/bin/python firmware/deck.py --export my-cards.csv
 
-Keep one row per word in `my-cards.csv` (UTF-8). For text cards, fill in
-`word`, `meaning` and `swedish`. The `english` translation is optional.
+Keep one row per word in `my-cards.csv` (UTF-8). To make a shorter deck,
+delete or reorder rows. Keep `deck_card` with its word: it selects the
+drawing. `gloss` is the short meaning on the screen. `highlight_sv` and
+`highlight_en` must each match a word or phrase in the corresponding
+example. The builder redraws the panel from the text every time.
 
-**Clear `image` to see your text edits.** A path in this column replaces
-the whole card with a monochrome PNG (200×176 or 200×200 pixels). Give
-the path relative to the repository root. Only the top 176 pixels appear
-because the weather takes the bottom 24.
+For a plain text card, leave `deck_card` and `image` blank. Fill in
+`word`, `meaning` and `swedish`. The `english` translation is optional.
+An `image` path overrides the whole card with a monochrome PNG (200×176
+or 200×200 pixels) relative to the repository root. Only the top 176
+pixels appear because the firmware draws weather in the bottom 24.
 
 Save the CSV, then build your deck:
 
@@ -43,46 +46,35 @@ the previous deck in place. Once the build succeeds, follow steps 2 to 4 above.
 
 ## Edit the illustrated cards
 
+The SD deck uses [levels.csv](../dictionary/levels.csv) for the short
+meanings, emphasis and levels, and [motifs.png](motifs.png) for the
+drawings. Each monochrome tile is 56×42 pixels. Count from 1 at the top
+left, going across 25 tiles per row. Edit just the tile for `deck_card`.
+To change an example, follow the [dictionary guide](../dictionary/README.md#edit-an-example).
+
+### USB preview
+
 Keep exactly 50 entries in [words.csv](words.csv) (UTF-8).
 For example, `*Hinner* vi med|bussen?` emphasizes
 *Hinner* and puts *bussen?* on the second line. The `illustration` column
 selects a drawing from [art.py](art.py).
 
-To redraw the cards and rebuild the SD deck, run:
+To redraw the original USB cards, run:
 
     firmware/.venv/bin/python cards/render.py
-    firmware/.venv/bin/python firmware/deck.py
 
 Check `preview/Svenska-50.pdf` for the results. The renderer updates
-`cards/pilot/` and the [USB preview](../preview/README.md). It leaves
-the ten original [study illustrations](study/) and the other 200 cards alone.
+`cards/pilot/` and the [USB preview](../preview/README.md), not the SD
+drawings. The [original study cards](study/) and [earlier illustrations](illustrated/)
+remain available for custom CSVs that refer to their PNG files.
 The [B1+ data terms](../dictionary/README.md#dictionary-attribution-and-reuse)
 restrict reuse to noncommercial purposes.
-
-### Refresh the 200 additional cards
-
-[motifs.json](illustrated/motifs.json) matches each word to a numbered
-[icon](illustrated/icons/) and [card](illustrated/). The numbers come from
-the original deck order. Moving a word in the ranking won't change its icon.
-
-After [editing a dictionary example](../dictionary/README.md#edit-an-example),
-rebuild `dictionary/ranked.csv` before you build the deck. The full build
-checks candidate examples against `dictionary/examples.csv`. It also checks
-the text, icon and PNG for each of the 200 cards against its saved checksum.
-If the artwork is out of date, run:
-
-    firmware/.venv/bin/python firmware/deck.py --refresh-art
-
-This redraws only the affected cards with their original icons and updates
-the checksums. Check the changed PNGs before committing them with the CSVs
-and manifest. If a word changes spelling, update its `word` in the manifest
-too. An exported custom CSV is a snapshot; export again to pick up edits.
 
 ## Package the full deck
 
     firmware/.venv/bin/python firmware/deck.py --release
 
-This writes `firmware/build/Svenska-3050-microSD.zip` with the full deck,
+This writes `firmware/build/Svenska-3050-microSD.zip` with the full deck, `dictionary.csv`,
 [installation instructions](INSTALL.txt) and credits. It doesn't include
 firmware, pairing files or review history.
 
@@ -116,8 +108,8 @@ match alone doesn't confirm the meaning or translation.
 Font licenses: [Nunito](../fonts/Nunito-OFL.txt) and
 [Atkinson Hyperlegible Next](../fonts/Atkinson-OFL.txt).
 
-The [200 additional illustrations](illustrated/) use line art from
-[Lucide](https://lucide.dev/), including icons derived from Feather.
+The SD drawings include original artwork and adaptations of
+[Lucide 1.94.0](https://lucide.dev/), including icons derived from Feather.
 See the [Lucide and Feather licenses](../dictionary/credits/Lucide-LICENSE.txt).
-GPT-5.6 Luna and Claude Haiku 4.5 prepared the illustrations. GPT-6.3 Astra
+GPT-5.6 Luna and Claude Haiku 4.5 prepared the [earlier 200 illustrations](illustrated/). GPT-6.3 Astra
 reviewed the artwork, not the accuracy of the translations.

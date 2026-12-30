@@ -18,7 +18,27 @@ The study examples, notes and English definitions are AI-generated.
 They haven't had an independent review by a Swedish teacher.
 
 The 50 [pilot words](../cards/words.csv) are separate from the 3,000
-ranked entries. You can use a text card for any word without artwork.
+ranked entries.
+
+## Reading the levels
+
+[levels.csv](levels.csv) covers all 3,050 words and phrases, including
+the pilot. For the levels alongside the full meanings and examples, open
+`dictionary.csv` in the [deck ZIP](https://github.com/almy/svenska-epaper/releases/download/deck-v2/Svenska-3050-microSD.zip).
+`meaning` keeps the full dictionary definition. `gloss` is the shorter
+text that fits beside the drawing.
+
+* `B2` means Swedish Kelly lists that level for the headword and part
+  of speech, not necessarily the specific sense. `kelly_id` identifies
+  the entry for each of the 2,626 matches.
+* `~B2` is one of 424 estimates based on meaning, idiomatic usage and, where
+  available, SVALex learner-text counts. Estimates range from A1 to C1.
+  Only a Kelly match can give a word a C2 label.
+
+Filter `cefr_status` to `estimate` or `sourced` to keep them separate.
+`cefr` holds the band alone and `display_level` keeps the tilde shown
+on the card. These are vocabulary recommendations, not ratings of the
+sentences or a test of the learner.
 
 ## Edit an example
 
@@ -35,9 +55,10 @@ candidate into the 100 study entries.
 [repack the SD deck](../README.md#build-the-deck). The builder pairs
 `example_sv` with `example_en` and rejects missing, duplicate, outdated
 or mismatched entries. It can't tell you whether a translation is right.
-If you change text on one of the [200 illustrated cards](../cards/illustrated/),
-[refresh the artwork](../cards/README.md#refresh-the-200-additional-cards)
-so the picture shows the corrected text.
+Check the short `gloss` in `levels.csv` and set `highlight_sv` and
+`highlight_en` to exact words or phrases in the updated examples.
+The deck builder matches the word and `sense_key` and redraws the
+card. Rebuilding the ranking doesn't overwrite `levels.csv`.
 
 The `source` column records where each pair came from (see [credits](credits/ATTRIBUTION.md)):
 

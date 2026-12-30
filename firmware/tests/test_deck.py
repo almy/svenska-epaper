@@ -1,4 +1,5 @@
-import json
+import csv
+import io
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -8,6 +9,7 @@ from zipfile import ZipFile
 from PIL import Image
 
 import deck
+import level_card
 
 
 class Deck(unittest.TestCase):
@@ -16,26 +18,35 @@ class Deck(unittest.TestCase):
         full = list(deck.dictionary(True))
         self.assertEqual(study, full[:150])
         self.assertEqual(len(full), 3050)
-        self.assertEqual([i for i, row in enumerate(full) if row['image']], list(range(260)))
+        drawings = set()
+        for row in full:
+            level_card.validate_level(row)
+            icon = level_card.drawing(deck.ROOT / 'cards/motifs.png', int(row['deck_card']))
+            self.assertEqual(icon.getextrema(), (0, 255), row['word'])
+            drawings.add(icon.tobytes())
+        self.assertEqual(len(drawings), len(full))
 
-    def test_changed_text_requires_refresh_and_keeps_the_icon(self):
-        with TemporaryDirectory() as tmp, patch.object(deck, 'ROOT', Path(tmp)):
-            art = Path(tmp) / 'cards/illustrated'
-            (art / 'icons').mkdir(parents=True)
-            (Path(tmp) / 'fonts').symlink_to(deck.ART.parents[1] / 'fonts', target_is_directory=True)
-            for path in ('061.png', 'icons/061.png'):
-                (art / path).write_bytes((deck.ART / path).read_bytes())
-            item = json.loads((deck.ART / 'motifs.json').read_text(encoding='utf-8'))['61']
-            (art / 'motifs.json').write_text(json.dumps({'61': item}), encoding='utf-8')
-            row = dict(word=item['word'], meaning='afford', swedish='Har vi råd?', english='Can we afford it?', image='')
-            with patch.object(deck, 'ART', art), patch.object(deck, 'vocabulary', return_value=[row]):
-                with self.assertRaisesRegex(ValueError, 'Stale illustration'):
-                    list(deck.dictionary(True))
-                list(deck.dictionary(True, refresh=True))
-                card, = deck.dictionary(True)
-                frame = Image.frombytes('1', (200, 176), deck.frame(card))
-                with Image.open(art / 'icons/061.png') as icon:
-                    self.assertEqual(frame.crop((3, 8, 59, 60)).tobytes(), icon.tobytes())
+    def test_estimated_level_and_icon_survive_an_example_edit(self):
+        row = next(r for r in deck.dictionary(True) if r['cefr_status'] == 'estimate')
+        before = Image.frombytes('1', (200, 176), deck.frame(row))
+        edited = dict(row, swedish='Bussen är sen igen.', highlight_sv='sen')
+        after = Image.frombytes('1', (200, 176), deck.frame(edited))
+        self.assertEqual(before.crop((0, 0, 64, 65)), after.crop((0, 0, 64, 65)))
+        self.assertNotEqual(before.crop((0, 66, 200, 116)), after.crop((0, 66, 200, 116)))
+        with self.assertRaisesRegex(ValueError, 'Inconsistent level'):
+            deck.frame(dict(edited, display_level=row['cefr']))
+        with self.assertRaisesRegex(ValueError, 'Inconsistent level'):
+            deck.frame(dict(edited, cefr='C2', display_level='~C2'))
+        with self.assertRaisesRegex(ValueError, 'whole word'):
+            deck.frame(dict(edited, swedish='Bussen kommer.'))
+
+    def test_legacy_custom_csv_can_still_use_text_and_png(self):
+        row = dict(word='sen', meaning='late', swedish='Bussen är sen.')
+        self.assertEqual(len(deck.frame(row)), deck.FRAME)
+        path = next((deck.ROOT / 'cards/pilot').glob('01-*.png'))
+        with Image.open(path) as image:
+            self.assertEqual(deck.frame(dict(row, image='cards/' + path.name)),
+                             image.crop((0, 0, 200, 176)).tobytes())
 
     def test_release_excludes_other_sd_files(self):
         with TemporaryDirectory() as tmp, patch.object(deck, 'BUILD', Path(tmp)):
@@ -44,11 +55,14 @@ class Deck(unittest.TestCase):
             (folder / 'review0.bin').touch()
             (folder / 'wifi1.bin').touch()
             target = folder / 'deck.sv1'
-            deck.pack(list(deck.dictionary(False)), target)
-            deck.release(target)
+            cards = list(deck.dictionary(False))
+            deck.pack(cards, target)
+            deck.release(target, cards)
             with ZipFile(next(Path(tmp).glob('*.zip'))) as archive:
                 self.assertEqual(archive.read('svenska/deck.sv1'), target.read_bytes())
                 self.assertEqual([p for p in archive.namelist() if not p.startswith('credits/')],
-                                 ['svenska/deck.sv1', 'INSTALL.txt'])
+                                 ['svenska/deck.sv1', 'INSTALL.txt', 'dictionary.csv'])
+                saved = csv.DictReader(io.StringIO(archive.read('dictionary.csv').decode('utf-8')))
+                self.assertEqual(list(saved), cards)
                 self.assertIn(b'Feather', archive.read('credits/Lucide-LICENSE.txt'))
                 self.assertIn(b'CC BY-NC-SA 4.0', archive.read('credits/B1-plus.md'))

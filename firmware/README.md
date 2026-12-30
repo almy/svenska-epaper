@@ -151,6 +151,8 @@ include path to match your installation:
     clang -std=c11 -Wall -Werror shared/check.c -o firmware/build/check-buttons
     firmware/build/check-buttons
     clang++ -std=c++17 -Ishared -I"$HOME/Documents/Arduino/libraries/ArduinoJson/src" firmware/tests/check.cpp -o firmware/build/check
+    firmware/.venv/bin/python firmware/deck.py --study-only
+    firmware/build/check --study-deck firmware/build/sd/svenska/deck.sv1
     firmware/.venv/bin/python firmware/deck.py
     firmware/build/check --deck firmware/build/sd/svenska/deck.sv1
     (cd firmware && .venv/bin/python -m unittest discover -s tests)

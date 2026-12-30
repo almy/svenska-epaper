@@ -1,21 +1,24 @@
 """Make the SD deck without building firmware or touching device state."""
 import argparse
 import csv
-from functools import lru_cache
-import hashlib
-import json
+import io
 from pathlib import Path
 import struct
 import unicodedata
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 from zlib import crc32
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
+
+if __package__:
+    from . import level_card
+else:
+    import level_card
 
 ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / 'firmware/build'
-ART = ROOT / 'cards/illustrated'
-FIELDS = ('word', 'meaning', 'swedish', 'english', 'image')
+FIELDS = ('word', 'meaning', 'swedish', 'english', 'image', 'deck_card', 'sense_key',
+          'cefr', 'cefr_status', 'display_level', 'kelly_id', 'gloss', 'highlight_sv', 'highlight_en', 'motif')
 HEADER = struct.Struct('<4sII')
 ENTRY = struct.Struct('<II')
 FRAME = 25 * 176
@@ -26,20 +29,18 @@ def rows(path):
         yield from csv.DictReader(file)
 
 
-def illustrated(source, directory):
-    images = {p.stem.split('-', 1)[1].casefold(): p for p in (ROOT / directory).glob('*-*.png')}
+def study_words(source):
     for row in rows(ROOT / source):
-        image = images.get(row['word'].casefold())
         yield dict(word=row['word'], meaning=row['meaning'],
                    swedish=row['swedish'].replace('|', ' ').replace('*', ''),
                    english=row['english'].replace('|', ' ').replace('*', ''),
-                   image=str(image.relative_to(ROOT)) if image else '')
+                   sense_key=row.get('sense_key', ''), image='')
 
 
 def vocabulary(include_candidates):
-    study = list(illustrated('dictionary/study.csv', 'cards/study'))
+    study = list(study_words('dictionary/study.csv'))
     yield from study[:10]
-    yield from illustrated('cards/words.csv', 'cards/pilot')
+    yield from study_words('cards/words.csv')
     yield from study[10:]
     if include_candidates:
         examples = {}
@@ -57,99 +58,68 @@ def vocabulary(include_candidates):
                         or example['swedish'] != row['example_sv'] or example['english'] != row['example_en']
                         or (example.get('meaning') and example['meaning'] != row['meaning'])):
                     raise ValueError(f"Rebuild dictionary/ranked.csv: stale example for {row['word']}")
-                yield dict(word=row['word'], meaning=row['meaning'],
+                yield dict(word=row['word'], meaning=row['meaning'], sense_key=row['sense_key'],
                            swedish=row['example_sv'], english=row['example_en'], image='')
         if examples:
             raise ValueError(f'{len(examples)} examples missing from dictionary/ranked.csv')
 
 
-def illustration_digest(row, path):
-    text = json.dumps([row[field] for field in FIELDS[:-1]], ensure_ascii=False)
-    digest = hashlib.sha256(text.encode('utf-8'))
-    digest.update((ART / 'icons' / path.name).read_bytes())
-    digest.update(path.read_bytes())
-    return digest.hexdigest()
-
-
-def dictionary(include_candidates, refresh=False):
-    manifest = ART / 'motifs.json'
-    motifs = json.loads(manifest.read_text(encoding='utf-8'))
-    images = {item['word']: (ART / f'{int(number):03}.png', item) for number, item in motifs.items()}
-    if len(images) != len(motifs):
-        raise ValueError('Duplicate word in illustration manifest')
-    changed = {}
+def dictionary(include_candidates):
+    levels = {}
+    numbers = set()
+    for entry in rows(ROOT / 'dictionary/levels.csv'):
+        number = int(entry['deck_card'])
+        if number in numbers or entry['word'] in levels:
+            raise ValueError(f"Duplicate card or word in levels.csv: {entry['word']}")
+        numbers.add(number)
+        levels[entry['word']] = entry
     for row in vocabulary(include_candidates):
-        art = images.pop(row['word'], None)
-        if art:
-            path, item = art
-            if item['sha256'] != illustration_digest(row, path):
-                if not refresh:
-                    raise ValueError(f"Stale illustration for {row['word']}: run deck.py --refresh-art")
-                with Image.open(ART / 'icons' / path.name) as icon:
-                    changed[path] = (row, item, text_card(row, icon))
-            row['image'] = str(path.relative_to(ROOT))
-        yield row
-    if include_candidates and images:
-        raise ValueError(f'Illustrations without matching words: {sorted(images)}')
-    if changed:
-        for path, (row, item, data) in changed.items():
-            Image.frombytes('1', (200, 176), data).save(path)
-            item['sha256'] = illustration_digest(row, path)
-        manifest.write_text(json.dumps(motifs, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        entry = levels.pop(row['word'], None)
+        if not entry or entry['sense_key'] != row['sense_key']:
+            raise ValueError(f"Missing or mismatched level for {row['word']}")
+        yield {**entry, **row}
+    if include_candidates and levels:
+        raise ValueError(f'{len(levels)} levels missing from the dictionary')
 
 
-@lru_cache(None)
-def font(size, weight):
-    face = ImageFont.truetype(str(ROOT / 'fonts' / ('Nunito.ttf' if weight == 1000 else 'Atkinson.ttf')), size)
-    face.set_variation_by_axes([weight])
-    return face
-
-
-def text_card(row, icon=None):
+def text_card(row):
     image = Image.new('L', (200, 176), 255)
     pen = ImageDraw.Draw(image)
 
-    def block(text, top, bottom, start, weight, left=0, allow_short_gloss=False):
+    def block(text, top, bottom, start, weight, allow_short_gloss=False):
         words = text.split()
         if not words:
             raise ValueError(f"Missing text for {row['word']}")
         for size in range(start, 12, -1):
-            face = font(size, weight)
+            face = level_card.font(size, weight)
             lines = ['']
             for word in words:
                 line = (lines[-1] + ' ' + word).strip()
-                if lines[-1] and face.getlength(line) > 182-left:
+                if lines[-1] and face.getlength(line) > 182:
                     lines.append(word)
                 else:
                     lines[-1] = line
             label = '\n'.join(lines)
             style = dict(font=face, spacing=3, align='center')
             a, b, c, d = pen.multiline_textbbox((0, 0), label, **style)
-            if c-a <= 186-left and d-b <= bottom-top:
-                pen.multiline_text(((200+left-c-a)//2, (top+bottom-d-b)//2), label, fill=0, **style)
+            if c-a <= 186 and d-b <= bottom-top:
+                pen.multiline_text(((200-c-a)//2, (top+bottom-d-b)//2), label, fill=0, **style)
                 return
         if allow_short_gloss:
             short = text.split(';')[0].split(',')[0].split(' ("')[0]
             if short != text:
-                return block(short, top, bottom, start, weight, left)
+                return block(short, top, bottom, start, weight)
         raise ValueError(f"Text does not fit for {row['word']}: {text}")
 
-    compact = icon is not None or (row.get('english') and max(len(row['swedish']), len(row['english'])) > 36)
+    compact = row.get('english') and max(len(row['swedish']), len(row['english'])) > 36
     gloss = row['meaning']
     divider = 68 if compact else 96
-    if icon is not None:
-        if icon.mode != '1' or icon.size != (56, 52):
-            raise ValueError(f"Expected a monochrome 56x52 icon for {row['word']}")
-        image.paste(icon, (3, 8))
-        block(row['word'].capitalize(), 2, 34, 34, 1000, left=58)
-        block(gloss, 34, 65, 21, 700, left=58, allow_short_gloss=True)
-    else:
-        block(row['word'], 5, 35 if compact else 47, 38, 1000)
-        top, bottom = (37, 64) if compact else (51, 92)
-        if compact and len(gloss) > 23:
-            top, bottom = 35, 65
-        block(gloss, top, bottom, 21, 700, allow_short_gloss=True)
-        pen.line((73, divider, 126, divider), fill=0)
+    block(row['word'], 5, 35 if compact else 47, 38, 1000)
+    top, bottom = (37, 64) if compact else (51, 92)
+    if compact and len(gloss) > 23:
+        top, bottom = 35, 65
+    block(gloss, top, bottom, 21, 700, allow_short_gloss=True)
+    pen.line((73, divider, 126, divider), fill=0)
     if compact:
         block(row['swedish'], 72, 120, 18, 650)
         block(row['english'], 125, 173, 18, 500)
@@ -163,6 +133,9 @@ def text_card(row, icon=None):
 
 def frame(row):
     if not row.get('image'):
+        if row.get('deck_card'):
+            icon = level_card.drawing(ROOT / 'cards/motifs.png', int(row['deck_card']))
+            return level_card.render(row, icon)
         return text_card(row)
     path = ROOT / row['image']
     # CSV exports made before the artwork moved still refer to the old directories.
@@ -206,7 +179,13 @@ def pack(cards, target):
         staged.unlink(missing_ok=True)
 
 
-def release(target):
+def export(cards, file):
+    writer = csv.DictWriter(file, FIELDS, lineterminator='\n')
+    writer.writeheader()
+    writer.writerows(cards)
+
+
+def release(target, cards):
     archive = BUILD / 'Svenska-3050-microSD.zip'
     files = {
         'svenska/deck.sv1': target,
@@ -219,11 +198,14 @@ def release(target):
     heading = '## Dictionary attribution and reuse'
     readme = (ROOT / 'dictionary/README.md').read_text(encoding='utf-8')
     credits = readme[readme.index(heading):].replace('](credits/', '](')
+    dictionary_csv = io.StringIO()
+    export(cards, dictionary_csv)
     staged = archive.with_suffix('.tmp')
     try:
         with ZipFile(staged, 'w') as bundle:
             for name, path in files.items():
                 bundle.writestr(ZipInfo(name), path.read_bytes(), compress_type=ZIP_DEFLATED)
+            bundle.writestr(ZipInfo('dictionary.csv'), dictionary_csv.getvalue(), compress_type=ZIP_DEFLATED)
             bundle.writestr(ZipInfo('credits/B1-plus.md'), credits, compress_type=ZIP_DEFLATED)
         staged.replace(archive)
     finally:
@@ -237,22 +219,19 @@ def main():
     mode.add_argument('--csv', type=Path, help='Use an edited deck CSV instead of the dictionary')
     mode.add_argument('--study-only', action='store_true', help='Exclude the 2,900 candidate entries')
     mode.add_argument('--release', action='store_true', help='Package the full deck, instructions and credits as a ZIP')
-    mode.add_argument('--refresh-art', action='store_true', help='Redraw changed dictionary cards with their icons')
     parser.add_argument('--export', type=Path, help='Also save the editable card list')
     args = parser.parse_args()
-    cards = list(rows(args.csv) if args.csv else dictionary(not args.study_only, args.refresh_art))
-    illustrated_count = sum(bool(r.get('image')) for r in cards)
-    if args.release and (len(cards), illustrated_count) != (3050, 260):
-        raise ValueError('A release requires 3,050 cards with 260 illustrations')
+    cards = list(rows(args.csv) if args.csv else dictionary(not args.study_only))
+    illustrated_count = sum(bool(r.get('image') or r.get('deck_card')) for r in cards)
+    if args.release and (len(cards), illustrated_count) != (3050, 3050):
+        raise ValueError('A release requires 3,050 illustrated cards')
     target = BUILD / 'sd/svenska/deck.sv1'
     pack(cards, target)
     if args.release:
-        release(target)
+        release(target, cards)
     if args.export:
         with args.export.open('x', encoding='utf-8', newline='') as file:
-            writer = csv.DictWriter(file, FIELDS)
-            writer.writeheader()
-            writer.writerows(cards)
+            export(cards, file)
     print(f'{target}: {len(cards)} cards, {illustrated_count} illustrated')
 
 

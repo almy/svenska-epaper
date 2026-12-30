@@ -1,4 +1,4 @@
-Svenska e-paper: 3,050 Swedish flashcards, 260 illustrated
+Svenska e-paper: 3,050 illustrated Swedish flashcards
 
 This is a microSD deck, not firmware. Use it on a Waveshare
 ESP32-S3-ePaper-1.54 V2 running the trainer that reads deck.sv1.
@@ -16,6 +16,14 @@ https://github.com/almy/svenska-epaper/tree/main/firmware
 Keep your review and Wi-Fi files private. You don't need to flash the
 board or pair it again to change decks.
 
+Open dictionary.csv on your computer. The meaning column keeps the full
+definition and gloss holds the short version on the screen. Only the deck
+file belongs on the card. A label like B2 comes from Swedish Kelly for the
+headword and part of speech. A tilde (~B2) marks an estimate based on the
+meaning, idiomatic usage and available SVALex evidence (A1 to C1).
+Neither label rates the difficulty of the whole sentence.
+The firmware still draws the weather in the bottom 24 rows.
+
 Credits and reuse
 
 The B1+ data combines SVALex v2, Swedish Kelly and Ali Myftiu's
@@ -26,9 +34,10 @@ Credit the sources, retain their notices, identify changes and share
 adaptations under the same license. See credits/B1-plus.md and
 credits/ATTRIBUTION.md for the source details and changes.
 
-The 50 pilot cards are separate from the B1+ vocabulary. GPT-5.6 Luna and
-Claude Haiku 4.5 prepared the 200 additional illustrations using Lucide
-and Feather line art. GPT-6.3 Astra reviewed the artwork. See
+The 50 pilot cards are separate from the B1+ vocabulary. The drawings
+include original artwork and adaptations of Lucide 1.94.0 and Feather icons.
+GPT-5.6 Luna and Claude Haiku 4.5 prepared the earlier 200 illustrations.
+GPT-6.3 Astra reviewed that artwork. See
 credits/Lucide-LICENSE.txt and the Nunito and Atkinson font licenses.
 The deck has 100 study entries, 50 pilot cards and 2,900 candidate entries.
 AI reviewed the candidates for language quality. A Swedish teacher has

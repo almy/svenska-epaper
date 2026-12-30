@@ -17,7 +17,7 @@ struct CardFile {
     }
 };
 
-static void checkDeck(const char *path) {
+static void checkDeck(const char *path, unsigned count) {
     std::ifstream file(path, std::ios::binary);
     CardFile sd{std::string(std::istreambuf_iterator<char>(file), {})};
     Study study{};
@@ -34,12 +34,15 @@ static void checkDeck(const char *path) {
     sd.data[sizeof(DeckHeader)] ^= 1;
     assert(sd.seek(0) && deck.open(sd, false));
 
-    // The initial full pack retains the original frames, then adds the dictionary.
-    assert(deck.count == 3050 && !memcmp(original, deck.entries, sizeof original));
+    // Updated artwork changes frame checksums, but not the original review IDs.
+    assert(deck.count == count);
     CardFile old{sd.data.substr(deck.offset, 60*cardSize)};
     Deck legacy{};
     assert(legacy.open(old, true));
-    for (unsigned i=0; i<60; ++i) assert(legacy.read(old, i, frame));
+    for (unsigned i=0; i<60; ++i) {
+        assert(deck.entries[i].id == original[i].id);
+        assert(legacy.read(old, i, frame) == (deck.entries[i].checksum == original[i].checksum));
+    }
 
     LegacyState saved{};
     saved.current = 1;
@@ -52,24 +55,25 @@ static void checkDeck(const char *path) {
     saved.status = NetworkStatus::Connected;
     saved.weather.day = saved.attempted = 20000;
     assert(study.migrate(saved) && study.validHistory());
-    std::swap(deck.entries[1], deck.entries[3049]);
+    unsigned last = count - 1;
+    std::swap(deck.entries[1], deck.entries[last]);
     assert(study.update(20000, NONE, false));
     Trainer &t = study.progress.trainer;
-    assert(t.current == 3049 && t.marked && t.due[3049] == 7 && t.day == 6);
+    assert(t.current == last && t.marked && t.due[last] == 7 && t.day == 6);
     assert(t.due[0] == UINT32_MAX && t.stage[0] == 2);
     assert(study.state.weather.day == 20000 && study.state.status == NetworkStatus::Connected);
     deck.count = 1;
     assert(study.update(20000, KNOWN, false) && t.current == NO_CARD);
-    deck.count = 3050;
-    assert(study.update(20000, NONE, false) && t.current == 1 && t.due[3049] == 7);
+    deck.count = count;
+    assert(study.update(20000, NONE, false) && t.current == 1 && t.due[last] == 7);
     for (unsigned i=1; i<deck.count; ++i) {
         assert(t.current == i && study.update(20000, KNOWN, false));
     }
-    assert(t.current == NO_CARD && study.validHistory() && study.state.reviews == 3050);
+    assert(t.current == NO_CARD && study.validHistory() && study.state.reviews == count);
     assert(study.update(20001, NONE, false) && t.current == NO_CARD && t.day == 7);
     sd.data.pop_back();
     assert(sd.seek(0) && !deck.open(sd, false));
-    puts("Original 60 and full 3050: migration, reorder, removal, completion and corruption OK");
+    printf("Original 60 and %u cards: migration, reorder, removal, completion and corruption OK\n", count);
 }
 
 static time_t local(int month, int day, int hour) {
@@ -132,7 +136,9 @@ int main(int argc, char **argv) {
     assert(!parse(day+1, forecast) && forecast.slots[1].degrees == 4);
 
     if (argc == 3 && std::string(argv[1]) == "--deck") {
-        checkDeck(argv[2]);
+        checkDeck(argv[2], 3050);
+    } else if (argc == 3 && std::string(argv[1]) == "--study-deck") {
+        checkDeck(argv[2], 150);
     } else if (argc == 2) {
         std::ifstream file(argv[1]);
         std::string data((std::istreambuf_iterator<char>(file)), {});

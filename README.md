@@ -5,9 +5,14 @@ Every morning at 06:00 Stockholm time, a Swedish flashcard appears on your
 Tap **BOOT** to mark the word as known and move on. Hold for two seconds
 to keep it on screen and review it sooner.
 
-![Hinna: Will we catch the bus?](cards/pilot/01-Hinna.png) ![Trots: We're cycling despite the rain.](cards/pilot/08-Trots.png) ![Orka: Do you have the energy to walk home?](cards/pilot/05-Orka.png)
+![Three illustrated Swedish cards with level labels and sample weather](cards/examples.png)
 
-[**Download the full deck: 3,050 words and phrases, 260 illustrated (ZIP)**](https://github.com/almy/svenska-epaper/releases/download/deck-v1/Svenska-3050-microSD.zip)
+[**Download all 3,050 illustrated cards and the dictionary (ZIP)**](https://github.com/almy/svenska-epaper/releases/download/deck-v2/Svenska-3050-microSD.zip)
+
+Each card shows a word or phrase, a short English meaning and a bilingual
+example. **B2** is a level from Swedish Kelly. **~B2** is an estimate.
+These labels describe the word, not the difficulty of the sentence.
+The bottom row stays free for live weather.
 
 Already using `deck.sv1`? Turn the board off, back up your deck and copy
 **only `svenska/deck.sv1`** from the ZIP to your microSD card. Keep the
@@ -41,7 +46,7 @@ firmware/.venv/bin/python firmware/deck.py
 The last command builds `firmware/build/sd/svenska/deck.sv1`.
 Add `--study-only` for the 100 study entries and 50 pilot cards, all
 illustrated. The full deck adds 2,900 suggestions reviewed by AI, not
-certified by a Swedish teacher. [Browse the 200 new illustrations](cards/illustrated/).
+certified by a Swedish teacher. [Browse the levels](dictionary/levels.csv).
 
 The [B1+ vocabulary](dictionary/README.md) is licensed under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
