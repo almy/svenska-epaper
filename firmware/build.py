@@ -8,7 +8,6 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-SHARED = ROOT / 'shared'
 BUILD = HERE / 'build'
 SOURCE = HERE / 'src'
 SKETCH = BUILD / 'svenska'
@@ -104,7 +103,7 @@ def assets():
             array(key, label((200, 24), [(11, message, 17)]))
         array('temperatures', b''.join(label((40, 24), [(11, f'{t}°', 18)]) for t in range(-60, 61)))
         array('symbols', b''.join(symbol(s) for s in ('sun', 'moon', 'cloud', 'fog', 'rain', 'snow', 'thunder')))
-    panel = (SHARED / 'panel.raw').read_bytes()
+    panel = (SOURCE / 'panel.raw').read_bytes()
     if len(panel) != 159:
         raise ValueError('Invalid V2 panel calibration')
     (SKETCH / 'lut.h').write_text('static const uint8_t lut[] = {' + ','.join(map(str, panel)) + '};\n')
@@ -113,7 +112,7 @@ def assets():
 def main():
     cli = shutil.which('arduino-cli') or '/Applications/Arduino IDE.app/Contents/Resources/app/lib/backend/resources/arduino-cli'
     SKETCH.mkdir(parents=True, exist_ok=True)
-    for path in [SHARED / 'trainer.h', SHARED / 'menu.h', SHARED / 'panel.h', SOURCE / 'partitions.csv',
+    for path in [SOURCE / 'partitions.csv',
                  *SOURCE.glob('*.h'), *SOURCE.glob('*.cpp'), *SOURCE.glob('*.c'), SOURCE / 'svenska.ino']:
         shutil.copyfile(path, SKETCH / path.name)
     assets()

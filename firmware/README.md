@@ -190,9 +190,9 @@ Run these checks on your Mac without a board. Adjust the ArduinoJson
 include path to match your installation:
 
     mkdir -p firmware/build
-    clang -std=c11 -Wall -Werror shared/check.c -o firmware/build/check-buttons
+    clang -std=c11 -Wall -Werror -Ifirmware/src firmware/tests/check.c -o firmware/build/check-buttons
     firmware/build/check-buttons
-    clang++ -std=c++17 -Ishared -I"$HOME/Documents/Arduino/libraries/ArduinoJson/src" firmware/tests/check.cpp -o firmware/build/check
+    clang++ -std=c++17 -Ifirmware/src -I"$HOME/Documents/Arduino/libraries/ArduinoJson/src" firmware/tests/check.cpp -o firmware/build/check
     firmware/.venv/bin/python firmware/deck.py --study-only
     firmware/build/check --study-deck firmware/build/sd/svenska/deck.sv1
     firmware/.venv/bin/python firmware/deck.py
@@ -201,5 +201,5 @@ include path to match your installation:
 
 ## Hardware credits
 
-The [V2 panel timing data](../shared/panel.raw) and hardware reference come
+The [V2 panel timing data](src/panel.raw) and hardware reference come
 from [Waveshare's V2 driver](https://github.com/waveshareteam/ESP32-S3-ePaper-1.54/tree/main/02_Example/ESP-IDF/V2/07_BATT_PWR_Test/components/epaper_driver_bsp).
