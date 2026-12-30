@@ -5,11 +5,14 @@ import io
 import struct
 import zlib
 from PIL import Image, ImageDraw, ImageFont
-from art import scene
+from art import ICONS, scene
+
+HERE = Path(__file__).resolve().parent
+PREVIEW = HERE.parent / 'preview'
 
 @functools.lru_cache(None)
 def font(family, size, weight):
-    f = ImageFont.truetype(family+'.ttf',size)
+    f = ImageFont.truetype(HERE.parent / 'fonts' / (family+'.ttf'),size)
     f.set_variation_by_axes([weight])
     return f
 
@@ -64,7 +67,7 @@ def card(row):
     return image
 
 def output(cards):
-    dest=Path('cards')
+    dest=HERE / 'pilot'
     dest.mkdir(exist_ok=True)
     stream=io.BytesIO()
     offsets=[]
@@ -90,19 +93,19 @@ def output(cards):
     blob=stream.getvalue()
     for i,(_,img) in enumerate(cards):
         assert zlib.decompress(blob[offsets[i]:offsets[i+1]])==img.tobytes()
-    Path('deck.bin').write_bytes(struct.pack('<51I',*offsets)+blob)
+    (PREVIEW / 'deck.bin').write_bytes(struct.pack('<51I',*offsets)+blob)
     end=Image.new('1',(200,200),255)
     for y,s,sz,weight in [(34,'50 / 50',26,750),(90,'Alla klara!',36,1000),(133,'All done!',21,550)]:
         mask=text(s,sz,weight,y==90)
         end.paste(0,(100-mask.width//2,y-mask.height//2),mask)
     end.paste(forecast,(0,176))
-    Path('complete.bin').write_bytes(zlib.compress(end.tobytes(),9))
+    (PREVIEW / 'complete.bin').write_bytes(zlib.compress(end.tobytes(),9))
     print(len(cards),'cards, compressed bytes:',len(blob)+204)
-    pages[0].save('Svenska-50.pdf',save_all=True,append_images=pages[1:],resolution=144,quality=98,subsampling=0)
+    pages[0].save(PREVIEW / 'Svenska-50.pdf',save_all=True,append_images=pages[1:],resolution=144,quality=98,subsampling=0)
 
 if __name__=='__main__':
-    forecast=Image.open('forecast.png')
-    with open('words.csv',encoding='utf-8') as file:
+    forecast=Image.open(ICONS / 'forecast.png')
+    with (HERE / 'words.csv').open(encoding='utf-8') as file:
         rows=list(csv.DictReader(file))
     assert len(rows)==len({r['word'] for r in rows})==len({r['illustration'] for r in rows})==50
     output([(r,card(r)) for r in rows])

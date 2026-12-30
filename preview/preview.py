@@ -27,7 +27,7 @@ seconds=round(morning.timestamp()-now.timestamp())
 includes=['include/soc/esp32s3/include','include/soc/esp32s3/register','include/soc/include',
           'include/esp_common/include','qio_opi/include']
 subprocess.run([cc,'-Os','-Wall','-Werror','-mlongcalls','-mtext-section-literals','-ffreestanding','-nostdlib',
-    f'-DFIRST_MORNING={seconds}',*[f'-I{lib/p}' for p in includes],'-Tpreview.ld',
+    f'-DFIRST_MORNING={seconds}','-I../shared',*[f'-I{lib/p}' for p in includes],'-Tpreview.ld',
     *[f'-T{lib}/ld/esp32s3.rom{part}.ld' for part in ('','.libgcc','.libc')],
     'preview.c','-o','preview.elf'],check=True)
 subprocess.run([esp,'--chip','esp32s3','elf2image','-o','preview.bin','preview.elf'],check=True)

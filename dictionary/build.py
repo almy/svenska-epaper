@@ -133,7 +133,7 @@ def load(kindle_dir, sources):
                      'bd58cf3aff3a6aeffa837af0f0fc675b8bd1a24d68b86e9dc74ea4539dd61815')
     kelly = checked(sources/'kelly-lmf.xml',
                     'e1fc52d0879956f396916997f130ec64d1d18bca23136effbfd369168e712282')
-    with (HERE.parent/'words.csv').open(encoding='utf-8') as f:
+    with (HERE.parent / 'cards/words.csv').open(encoding='utf-8') as f:
         pilot = {r['word'].lower() for r in csv.DictReader(f)}
     counts = json.loads(phrases.read_text(encoding='utf-8'))['by_phrase']
     return svalex, kelly_index(kelly), kindle_index(catalog), counts, pilot

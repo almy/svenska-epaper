@@ -33,9 +33,9 @@ def illustrated(source, directory):
 
 
 def dictionary(include_candidates):
-    study = list(illustrated('dictionary/study.csv', 'firmware/study'))
+    study = list(illustrated('dictionary/study.csv', 'cards/study'))
     yield from study[:10]
-    yield from illustrated('words.csv', 'cards')
+    yield from illustrated('cards/words.csv', 'cards/pilot')
     yield from study[10:]
     if include_candidates:
         for row in rows(ROOT / 'dictionary/ranked.csv'):
@@ -48,7 +48,7 @@ def dictionary(include_candidates):
 
 @lru_cache(None)
 def font(size, weight):
-    face = ImageFont.truetype(str(ROOT / ('Nunito.ttf' if weight == 1000 else 'Atkinson.ttf')), size)
+    face = ImageFont.truetype(str(ROOT / 'fonts' / ('Nunito.ttf' if weight == 1000 else 'Atkinson.ttf')), size)
     face.set_variation_by_axes([weight])
     return face
 
@@ -101,6 +101,12 @@ def frame(row):
     if not row.get('image'):
         return text_card(row)
     path = ROOT / row['image']
+    # CSV exports made before the artwork moved still refer to the old directories.
+    if not path.exists():
+        if path.parent == ROOT / 'cards':
+            path = ROOT / 'cards/pilot' / path.name
+        elif path.parent == ROOT / 'firmware/study':
+            path = ROOT / 'cards/study' / path.name
     with Image.open(path) as img:
         if img.mode != '1' or img.size not in ((200, 200), (200, 176)):
             raise ValueError(f'Expected monochrome 200x200 or 200x176: {path}')

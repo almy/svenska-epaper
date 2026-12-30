@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+SHARED = ROOT / 'shared'
 BUILD = HERE / 'build'
 SKETCH = BUILD / 'svenska'
 OUT = BUILD / 'out'
@@ -18,7 +19,7 @@ def label(size, lines):
     im = Image.new('1', size, 1)
     draw = ImageDraw.Draw(im)
     for y, text, px in lines:
-        face = ImageFont.truetype(str(ROOT / 'Atkinson.ttf'), px)
+        face = ImageFont.truetype(str(ROOT / 'fonts/Atkinson.ttf'), px)
         face.set_variation_by_axes([700])
         pos = (size[0] // 2, y)
         a, b, c, d = draw.textbbox(pos, text, font=face, anchor='mm')
@@ -76,7 +77,7 @@ def assets():
             array(key, label((200, 24), [(11, message, 17)]))
         array('temperatures', b''.join(label((40, 24), [(11, f'{t}°', 18)]) for t in range(-60, 61)))
         array('symbols', b''.join(symbol(s) for s in ('sun', 'moon', 'cloud', 'fog', 'rain', 'snow', 'thunder')))
-    panel = (ROOT / 'panel.raw').read_bytes()
+    panel = (SHARED / 'panel.raw').read_bytes()
     if len(panel) != 159:
         raise ValueError('Invalid V2 panel calibration')
     (SKETCH / 'lut.h').write_text('static const uint8_t lut[] = {' + ','.join(map(str, panel)) + '};\n')
@@ -85,7 +86,7 @@ def assets():
 def main():
     cli = shutil.which('arduino-cli') or '/Applications/Arduino IDE.app/Contents/Resources/app/lib/backend/resources/arduino-cli'
     SKETCH.mkdir(parents=True, exist_ok=True)
-    for path in [ROOT / 'trainer.h', ROOT / 'panel.h', HERE / 'partitions.csv',
+    for path in [SHARED / 'trainer.h', SHARED / 'panel.h', HERE / 'partitions.csv',
                  *HERE.glob('*.h'), *HERE.glob('*.cpp'), *HERE.glob('*.c'), HERE / 'svenska.ino']:
         shutil.copyfile(path, SKETCH / path.name)
     assets()

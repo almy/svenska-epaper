@@ -12,7 +12,7 @@ extern void ets_delay_us(uint32_t us);
 extern size_t tinfl_decompress_mem_to_mem(void *, size_t, const void *, size_t, int);
 asm(".pushsection .rodata\n.balign 4\n.global deck, deck_end, complete, complete_end, lut\n"
     "deck: .incbin \"deck.bin\"\ndeck_end:\n.balign 4\n"
-    "complete: .incbin \"complete.bin\"\ncomplete_end:\nlut: .incbin \"panel.raw\"\n.popsection");
+    "complete: .incbin \"complete.bin\"\ncomplete_end:\nlut: .incbin \"../shared/panel.raw\"\n.popsection");
 extern const uint8_t deck[], deck_end[], complete[], complete_end[], lut[159];
 #include "panel.h"
 

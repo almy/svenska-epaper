@@ -1,10 +1,14 @@
 """Monochrome scene drawings on a 48 by 36 grid."""
+from pathlib import Path
+
 from PIL import Image, ImageDraw, ImageOps
+
+ICONS = Path(__file__).resolve().parent / 'icons'
 
 
 def scene(name):
     if name in ('umbrella', 'train'):
-        return ImageOps.invert(Image.open(name+'.png').convert('L'))
+        return ImageOps.invert(Image.open(ICONS / (name+'.png')).convert('L'))
     im = Image.new('L', (192,144))
     d = ImageDraw.Draw(im)
 
