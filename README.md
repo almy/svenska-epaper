@@ -11,10 +11,13 @@ The next card appears at 06:00 Stockholm time.
 
 ## Choose how to start
 
+This build uses a [502535 rechargeable LiPo battery](https://www.amazon.se/dp/B0CW9SG4QK)
+and a FAT32 microSD card. The USB preview needs neither.
+
 | Goal | Guide |
 | --- | --- |
 | Try 50 illustrated cards over USB without flashing | [RAM preview](preview/README.md) |
-| Run on battery with a FAT32 microSD card | [First install and Wi-Fi](firmware/README.md) |
+| Run on battery and save progress | [First install and Wi-Fi](firmware/README.md) |
 | Keep progress on an existing 60-card board | [Upgrade the application only](firmware/README.md#upgrade-an-existing-60-card-v2) |
 | Add your own words or artwork without reflashing | [Edit the deck](cards/README.md) |
 
