@@ -154,6 +154,10 @@ def attach_examples(selected, study):
             raise ValueError(f"Missing or mismatched example for {row['word']}: {row['sense_key']}")
         if not all((example.get(lang) or '').strip() for lang in ('swedish', 'english')):
             raise ValueError(f"Incomplete example for {row['word']}")
+        if row['status'] == 'candidate' and example.get('meaning'):
+            if not example['meaning'].strip():
+                raise ValueError(f"Blank gloss override for {row['word']}")
+            row['meaning'] = example['meaning']
         row['example_sv'] = example['swedish']
         row['example_en'] = example['english']
     if examples:

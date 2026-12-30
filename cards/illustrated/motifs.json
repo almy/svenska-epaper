@@ -1,0 +1,1002 @@
+{
+  "61": {
+    "word": "ha råd",
+    "art": "sample",
+    "sha256": "b0adb659e2d3d8dcc5c2cb9b93ccef8bfa4f2bfeab70f51f4c3d68c8cf1cf202"
+  },
+  "62": {
+    "word": "därmed",
+    "art": "gavel:check",
+    "sha256": "d53f9217e21b9355280fcb9dda9980443b6eadfb78aadc290ac2eb6d301bf37f"
+  },
+  "63": {
+    "word": "ställa upp",
+    "art": "hand-helping:heart",
+    "sha256": "fd54a8d76d7b8315427dc78b53cfb1ea838edffc787ef3a8e5ad777f59c9bbc6"
+  },
+  "64": {
+    "word": "beslut",
+    "art": "scale:check",
+    "sha256": "a4806a8656a32591028886fabbd6d308a2467df6889ff219fbc466ecc97c9d0e"
+  },
+  "65": {
+    "word": "hävda",
+    "art": "megaphone:badge-check",
+    "sha256": "e3685c6394247875c0628c87ad22ccde022f938df34d31b9299ee9cbc8d4a7b1"
+  },
+  "66": {
+    "word": "känna igen",
+    "art": "ear:mic",
+    "sha256": "2e99428885cc6c7c457b95441bf3ec4754a6e05800850ca4c25d928bebcfcc7e"
+  },
+  "67": {
+    "word": "därefter",
+    "art": "arrow-right:pause",
+    "sha256": "8209d9d57b8a49a5a4f07cad1319c5257115b360f26c123fca94f90cc8c5a63a"
+  },
+  "68": {
+    "word": "lägga ner",
+    "art": "factory:lock",
+    "sha256": "421e97abc934cf67c9b27f273945cadd29272d529e9bfb3617e2810751a57c16"
+  },
+  "69": {
+    "word": "ärende",
+    "art": "briefcase:check",
+    "sha256": "4082afd58d59cd7e1a58144c1c2bf058f2fdf4a35c0e4ec03c44c8dbbd467023"
+  },
+  "70": {
+    "word": "inse",
+    "art": "lightbulb:file-x",
+    "sha256": "4c73b32e4ec70f60f2906f623b49a699cbdf75b4d27d5f4b8c9b5d62649ae5ba"
+  },
+  "71": {
+    "word": "känna till",
+    "art": "app-window:info",
+    "sha256": "c349f818a5ad5b3eb3c6ec42d5febf757ac4017615331e67074ecd68e0759eac"
+  },
+  "72": {
+    "word": "eftersom",
+    "art": "home:clock-8",
+    "sha256": "8cf18b4ab9318672cab9edb554bdb720b4c32d0678ce310cd7b8c027186583df"
+  },
+  "73": {
+    "word": "lägga till",
+    "art": "user-plus",
+    "sha256": "4808f18f6ca4ac182564050003d10104fd10ed7a7f4ce4c62868ce3c253808e9"
+  },
+  "74": {
+    "word": "uppgift",
+    "art": "contact:check",
+    "sha256": "ead5009d9fa8b5856af1f32ef4a1a4435f153b7424cdc527778b7f7940ec11d7"
+  },
+  "75": {
+    "word": "uppfatta",
+    "art": "ear:volume-off",
+    "sha256": "733130999f9897ca53c52853805ea5812a56ceb9d9611193a15f5d4549eea884"
+  },
+  "76": {
+    "word": "få reda på",
+    "art": "search:lightbulb",
+    "sha256": "5390759e2b4a552365718bf68ae8b0fb667e0bbe48c4a551cd88957e73097af7"
+  },
+  "77": {
+    "word": "medan",
+    "art": "M11 15 C6 15 3 19 3 24 C3 29 6 33 11 33 C16 33 20 29 20 24 C20 19 16 15 11 15 Z M7 11 C5 11 5 8 7 8 C9 8 9 11 7 11 Z M13 9 C11 9 11 6 13 6 C15 6 15 9 13 9 Z M26 18 Q24 25 25 34 Q25 39 34 39 Q42 39 42 34 L41 18 M23 17 Q34 12 44 17 Q34 20 23 17 Z M32 14 V11 H36 V14 M25 22 Q21 22 22 27 Q23 29 25 28 M42 22 Q46 22 45 27 Q44 29 42 28",
+    "sha256": "ef47a949ecedc9e3ec102fa15809a020fe6d137e2be65662b90937d101409624"
+  },
+  "78": {
+    "word": "sätta igång",
+    "art": "play:rocket",
+    "sha256": "f93153a6a315d12208e3e08aa3aa79df8856cc55eb3ed3a01017400bd9a514fa"
+  },
+  "79": {
+    "word": "ersättning",
+    "art": "receipt:banknote",
+    "sha256": "ae7959162c65475f439eff3089d36731f7c87d12526cbd6232cee80c05d09f8a"
+  },
+  "80": {
+    "word": "föredra",
+    "art": "M5 14 Q17 10 29 14 Q27 17 17 17 Q7 17 5 14 Z M5 14 Q6 31 17 33 Q27 31 29 14 M29 19 Q36 18 35 24 Q34 28 27 27 M14 17 V23 M11 23 H17 V29 H11 Z M32 10 L36 14 L45 4 M4 36 H31",
+    "sha256": "223a11051c5aa613245b479246502dae011d6072d64c91d197d7fc694ed2be08"
+  },
+  "81": {
+    "word": "lägga märke till",
+    "art": "sample",
+    "sha256": "44a26f9ffc1d128adc91a32f2e2f9bba529f5b7c6063ba40128749a9046e7be0"
+  },
+  "82": {
+    "word": "enligt",
+    "art": "map:map-pin",
+    "sha256": "ccafce35ee9653bcdf9f1876873a4085648f890b50f2265b0d9b433c04a4c23c"
+  },
+  "83": {
+    "word": "äga rum",
+    "art": "users:calendar",
+    "sha256": "184de214ebaaf9acefa084e63847b463a70c0da9b904a07964adad957ed7976e"
+  },
+  "84": {
+    "word": "villkor",
+    "art": "file-text:book-open",
+    "sha256": "faecde2dea4ceea055c19a47e54a971bf1a5284cfa8fe864c05772a4af964281"
+  },
+  "85": {
+    "word": "undra",
+    "art": "message-circle:clock",
+    "sha256": "6b06d56e37a5b6d0ed99c198ec14ec992ae672e029e6629a103242edbfb572bf"
+  },
+  "86": {
+    "word": "klara sig",
+    "art": "footprints:car",
+    "sha256": "276a19f5b5f0e5a6429dfa856c08b5e4e528e4273dce6a393142aefc69c6f6a1"
+  },
+  "87": {
+    "word": "framför allt",
+    "art": "waves:heart",
+    "sha256": "cdea233692f555368d50aa62128a55d9746fc86100219d5602c407b807324819"
+  },
+  "88": {
+    "word": "gå till",
+    "art": "wrench:play",
+    "sha256": "e7013a19bf598218191a8741189524e775a1463688bccdb8813087897f91ceef"
+  },
+  "89": {
+    "word": "tillstånd",
+    "art": "file-key:badge-check",
+    "sha256": "a621aae3773405b90d1d0643aedec1cdb0b429ceba20f555d389dd49fb1a3207"
+  },
+  "90": {
+    "word": "tröttna",
+    "art": "M24 4 A18 18 0 1 0 24 40 A18 18 0 1 0 24 4 M13 18 L20 19 M28 19 L35 18 M18 30 Q24 25 30 30",
+    "sha256": "7102ae0bb085f2aaa3acf4a0c47ac990e606f42b05a2c7db235d9a307bba8dfa"
+  },
+  "91": {
+    "word": "hålla på",
+    "art": "person-walking:triangle-alert",
+    "sha256": "6317465e39e5f4f1ea4b59a068e033e8084705757ae03c75269bf8b8bc59bbba"
+  },
+  "92": {
+    "word": "till och med",
+    "art": "user:lightbulb",
+    "sha256": "ba379853577f05009b4e211f78b89eac108cf7c5615f05ef28d4831ef5f68751"
+  },
+  "93": {
+    "word": "ta hänsyn till",
+    "art": "scale:receipt",
+    "sha256": "1522e4b3d81a134b508a7c751d92b00bbf32d45e14125769b3ba7180b7e975c0"
+  },
+  "94": {
+    "word": "krav",
+    "art": "car:id-card",
+    "sha256": "90d65106da6e7cf813f39c1c3ee1abddf3e478dddcd1e849c1d69882b0f3a5c4"
+  },
+  "95": {
+    "word": "övertyga",
+    "art": "handshake:check",
+    "sha256": "e009f20663551ef14a3f486d868cb54b837414e6daa8d63b1fdd10245c4eb8cb"
+  },
+  "96": {
+    "word": "gå åt",
+    "art": "paint-bucket:droplets",
+    "sha256": "0e646b4aa61e0232fa3a8a6a5e576b007d7acd0312b0480467c381fe74c4dd83"
+  },
+  "97": {
+    "word": "i stället för",
+    "art": "footprints|car",
+    "sha256": "62fba5b76ba704ce7a6cbb32ffee61e72328db4ccd17b785ba3bc02f28b400e2"
+  },
+  "98": {
+    "word": "vända sig",
+    "art": "phone:contact",
+    "sha256": "bfaa16fcc3173cc4dd2c13e42260010a371acabecfc57fb06857dbdd2fb7eb9f"
+  },
+  "99": {
+    "word": "undantag",
+    "art": "M4 15 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 M19 15 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 M34 10 H44 V20 H34 Z M39 33 V25 M35 29 L39 25 L43 29",
+    "sha256": "12c5fdad77c819b7c915fa4468df909cd99d298d4288f1ceed1e9baa6fc86bd0"
+  },
+  "100": {
+    "word": "undvika",
+    "art": "car:ban",
+    "sha256": "69c500b51219b5a610dbd1d86d98d7e8cc213d4a582c9b7e69aef3e9c8d203f9"
+  },
+  "101": {
+    "word": "göra om",
+    "art": "redo-2:file-check",
+    "sha256": "0a33084735f49920c2e1af4cdedde5270a2593f4c45fc0e5510887601e08dd20"
+  },
+  "102": {
+    "word": "trots allt",
+    "art": "person-running:check",
+    "sha256": "974d812b24a5a6cf554e32f0e6116b95ebb17500e26b97891c74a2aed347461d"
+  },
+  "103": {
+    "word": "avgöra",
+    "art": "gavel:hand-grab",
+    "sha256": "4623d7f5f547eed37f813c4c5f68012c78d179a382a7076d370d380571bd33ea"
+  },
+  "104": {
+    "word": "åtgärd",
+    "art": "wrench:construction",
+    "sha256": "2f149b97ffa53e047e9823b6b3324a805b4489533888799345bdd81b297a6e74"
+  },
+  "105": {
+    "word": "innebära",
+    "art": "arrow-left-right:info",
+    "sha256": "077e96cb623680b223885861d720b2d65ac204de7bdd42aa9276b39739f8a853"
+  },
+  "106": {
+    "word": "ge upp",
+    "art": "flag:arrow-up",
+    "sha256": "ff715a3ab1955a3426d668b98b749eabfc6071f6aa79a5abe008d0c9189192dc"
+  },
+  "107": {
+    "word": "tack vare",
+    "art": "alarm-clock:hand-helping",
+    "sha256": "082b8cbee9e88cde4ee27c359fea1d0e6830bb6755d81c5a53959c88bca6c32e"
+  },
+  "108": {
+    "word": "kräva",
+    "art": "megaphone:message-square",
+    "sha256": "4faf6ee3fd42886210175eb268a3bef5a4d433b108efe23cb3e79d629b326969"
+  },
+  "109": {
+    "word": "ansvar",
+    "art": "shield:file-x",
+    "sha256": "f1855925d54ee0861a0f8afd0fe5f5a8f48f436fd776f917719c0d6eb40ceda9"
+  },
+  "110": {
+    "word": "påverka",
+    "art": "receipt:arrow-left-right",
+    "sha256": "670baec522b5ba67d2a41550051f1d646f710be4345b0af845838b1329c91191"
+  },
+  "111": {
+    "word": "ta hand om",
+    "art": "cat:heart",
+    "sha256": "c7f6b0fb58a716871e0742c8f9d305564dacf43dffd7cf5dd2ad93238b8b328b"
+  },
+  "112": {
+    "word": "tvärtom",
+    "art": "thumbs-up|thumbs-down",
+    "sha256": "0f5f5c70d450551ddf08f06afaf2c56618c302f145c73e282cdb5fab2647bad4"
+  },
+  "113": {
+    "word": "uppfylla",
+    "art": "list-check:badge-check",
+    "sha256": "fcb389fb1850ae09828e2af99039893c798a82846ad908688e40ec930c4fc3b9"
+  },
+  "114": {
+    "word": "tillgång",
+    "art": "wifi-high:key",
+    "sha256": "6c026e8660e14b4796003e41fdd9687d4bf697fe164f13536d30ac7effb4bf91"
+  },
+  "115": {
+    "word": "rimlig",
+    "art": "scale:coins",
+    "sha256": "f6ad1d9bd232413615985e0711304bf2fbda4a04e29fa50480bd0b9fc85f4c8f"
+  },
+  "116": {
+    "word": "ändra sig",
+    "art": "undo:brain",
+    "sha256": "547aacb454d6ef94f80469d2c913e1ebb79843d46dc69431f1008d9679a09b33"
+  },
+  "117": {
+    "word": "visserligen",
+    "art": "coins:thumbs-up",
+    "sha256": "35f00e7ec36ce259e78df6d8060138d0ed39777648654d235feb94a879be2f26"
+  },
+  "118": {
+    "word": "godkänna",
+    "art": "file-check:stamp",
+    "sha256": "f219742f0e3a5a2d08a7e48d807f2f286c6bae91257b6785c3a20b1fe4708216"
+  },
+  "119": {
+    "word": "tillfälle",
+    "art": "hand-grab:target",
+    "sha256": "ad6a7f2a1bc6a642fc5efc1073f4042df544a810ede596a27b68fc32b00a12a7"
+  },
+  "120": {
+    "word": "aktuell",
+    "art": "calendar:circle-question-mark",
+    "sha256": "729adb76d3de576bc14450406fa15ef80163b5055a9233bf7d1b6dddf65e447e"
+  },
+  "121": {
+    "word": "bestämma sig",
+    "art": "brain:check",
+    "sha256": "7ed9d95e8ba11577b94df02a6ece9f49d7c3d1190b2d0d42a96d4bce7e85d760"
+  },
+  "122": {
+    "word": "förutom",
+    "art": "users:user-round-x",
+    "sha256": "81ddff951d8fbab24a31ca462ac123f2db97a45ce8332ced3f2f065018a0b225"
+  },
+  "123": {
+    "word": "bekräfta",
+    "art": "calendar-check:mail",
+    "sha256": "3fac430efc3e2850668443d237483f25c1371fb139f15bde1976cc18ea4852d6"
+  },
+  "124": {
+    "word": "anställning",
+    "art": "briefcase:badge-check",
+    "sha256": "d61794bfd412befd574964dbd7a900d2fedfd2bef6a75455fb0f1d132bf17ab2"
+  },
+  "125": {
+    "word": "tillfällig",
+    "art": "wrench:timer",
+    "sha256": "a9ae76e9359212178af262c56dffdd4db6c537bf7cd347a4ddf8ee80592e2988"
+  },
+  "126": {
+    "word": "stå ut",
+    "art": "M6 16 C6 2 26 2 26 16 Q26 22 20 27 C16 30 20 38 12 38 Q6 38 6 32 M12 16 C11 10 20 10 20 16 Q20 19 16 21 Q13 22 14 26 M32 15 Q38 19 32 24 M37 11 Q45 19 37 28 M41 7 Q52 19 41 32",
+    "sha256": "fa58e6cd672696946b7785dffa3aafa1a829579e6cf27127bf6d5d6863ac8c4e"
+  },
+  "127": {
+    "word": "förmodligen",
+    "art": "person-walking:clock",
+    "sha256": "4ae64a62c255f3e9601b37060f7dd8aaf89ca549a540a6313907280f3cc7dad3"
+  },
+  "128": {
+    "word": "genomföra",
+    "art": "test-tube:play",
+    "sha256": "42e583309115506853c9debfa8d1d43861d4241a8ce377753fdb38e46957f9c0"
+  },
+  "129": {
+    "word": "uppdrag",
+    "art": "clipboard:package",
+    "sha256": "8aa7808efeca467ae7c02ee6cd274e28bdf50273d2487693fff04430d14d0aba"
+  },
+  "130": {
+    "word": "noggrann",
+    "art": "ruler:check",
+    "sha256": "f8490367968cef2522be7b88fae5e11a195db443331f3c9e8105e4667fb0fdd7"
+  },
+  "131": {
+    "word": "oroa sig",
+    "art": "frown:heart",
+    "sha256": "12de960e6df790e3ffa2071d7ca3b032312fd5b32c0f237a834a30798b30a1fd"
+  },
+  "132": {
+    "word": "alltför",
+    "art": "footprints:route",
+    "sha256": "af3eafdc12a9f5ee2cf958586692d2bfbcc315a8470a0e7d1dbee272eccc9b4d"
+  },
+  "133": {
+    "word": "avbryta",
+    "art": "message-square:pause",
+    "sha256": "f7f4f359b6073090276221cc2f096a478b41b822b9e222fa509c57c7c864144a"
+  },
+  "134": {
+    "word": "förutsättning",
+    "art": "clock:key",
+    "sha256": "0189bdcb8026d9efc1b731d0ff06b0133c34269267905ab769667b5286802042"
+  },
+  "135": {
+    "word": "överens",
+    "art": "users:handshake",
+    "sha256": "8de05ab54a4cc84c095501a258dd3dfcd5d9ddce173ae368e3a2e589dee846a6"
+  },
+  "136": {
+    "word": "ägna sig",
+    "art": "music-2:clock",
+    "sha256": "aa63f7100d1557cc27aadff6655613bfc10ff86d48c317accf2b4752835caa2b"
+  },
+  "137": {
+    "word": "enbart",
+    "art": "M5 10 H43 V35 H5 Z M5 17 H43 M21 26 L25 30 L34 21 M9 22 H14",
+    "sha256": "d8e133d7331487d7e870fc1eb49729a4b6890d56c37cd3ba07d9c25ed26d5d21"
+  },
+  "138": {
+    "word": "delta",
+    "art": "users:calendar-check",
+    "sha256": "f9d8e23509214976f2b5952cf839bdddbe7e958afcee91647ff0acaf52bc93f6"
+  },
+  "139": {
+    "word": "rättighet",
+    "art": "scale:shield",
+    "sha256": "868e1b32696e751f642b409e8cb5319893ecd49be4de6bdb0dd2c2ec984066c2"
+  },
+  "140": {
+    "word": "samband",
+    "art": "link:arrow-left-right",
+    "sha256": "a720cc4e1d76dd47c3c0266c52b1394a4d134ca875c5efaf3050a4e768fa159f"
+  },
+  "141": {
+    "word": "nöja sig",
+    "art": "coffee:check",
+    "sha256": "b055c719a278cb34330412aa597888a0576a58f76813186d5408ae90c2918436"
+  },
+  "142": {
+    "word": "i alla fall",
+    "art": "person-walking:arrow-right",
+    "sha256": "222de9261214dff3d1c4a34cd3922864b767134abd32f9b176408bd187fc8533"
+  },
+  "143": {
+    "word": "bidra",
+    "art": "hand-helping|package",
+    "sha256": "184f2a0f10634239694622f5281584bf086721d4977894b4ec8346806b1eb388"
+  },
+  "144": {
+    "word": "behov",
+    "art": "M24 4 A18 18 0 1 0 24 40 A18 18 0 1 0 24 4 M24 14 A8 8 0 1 0 24 30 A8 8 0 1 0 24 14 M8 14 L16 19 M16 6 L21 14 M32 6 L27 14 M40 14 L32 19 M8 30 L16 25 M16 38 L21 30 M32 38 L27 30 M40 30 L32 25",
+    "sha256": "784857919eef6ab9861bf3116aabd2dff7638eabf838594539103d2fffb27f13"
+  },
+  "145": {
+    "word": "syfte",
+    "art": "luggage:target",
+    "sha256": "1895f3d68ed5b31fbd3d02973e0e25260980ddcd00d7be206ef3d1a76ad6cc39"
+  },
+  "146": {
+    "word": "visa sig",
+    "art": "file-question:check",
+    "sha256": "9cc0e8cfa644c6da98aa35ff29d465b8050db6dcfac95c36f1ddfe5e02cbcad6"
+  },
+  "147": {
+    "word": "å andra sidan",
+    "art": "scale:gift",
+    "sha256": "7aac5ac51ef4c48907ae675cbbf495e1b3d7584f01341b5d689825d396462600"
+  },
+  "148": {
+    "word": "föreslå",
+    "art": "lightbulb:message-circle",
+    "sha256": "5e13bb7a8378f66475bb7a856a6b926b53c77a530f13da6b354ea4576473766c"
+  },
+  "149": {
+    "word": "förslag",
+    "art": "file-plus-2:arrow-left-right",
+    "sha256": "251d4ea4b530b2962e8c28eaed0ebb832bfe9607cc5d757eb082163add81c99a"
+  },
+  "150": {
+    "word": "skäl",
+    "art": "list-ordered:brain",
+    "sha256": "4fa862b6427573205f844bc711146c45d5e10cea588dd07dde3ad2a90a6fe003"
+  },
+  "151": {
+    "word": "leda",
+    "art": "persons-holding-hands:arrow-right",
+    "sha256": "27a7b1d173eb277d6f91e895b1e7bdbd3e7ddf39cc3b9a9e6c7042651802e5d3"
+  },
+  "152": {
+    "word": "hålla",
+    "art": "handshake:person-standing",
+    "sha256": "071e6ac51fd4b0e58ab1a9352fe503cf81c433e1a450dae2d2192ddeae36fca5"
+  },
+  "153": {
+    "word": "röra sig",
+    "art": "person-running:zap",
+    "sha256": "ba0e8652ba2d2e57383bdc71734da2aaf041a74240cd53c455832551fa4c2e0f"
+  },
+  "154": {
+    "word": "öka",
+    "art": "chart-column-increasing:percent",
+    "sha256": "475e57cc42ed4ade9d2e40d94af9135ac1ffb8933fb48d9b45ffe20d731a7f8d"
+  },
+  "155": {
+    "word": "dra",
+    "art": "blinds:arrow-down",
+    "sha256": "ed1faebee3888d61f04c75b4f65c4552a83a781addc4056d7d278315f1ad2875"
+  },
+  "156": {
+    "word": "slag",
+    "art": "book:layers-3",
+    "sha256": "5be29c664fab0ae05a1d445ec574e36ad082c9b5435ebc976b4ea5a4afafb8de"
+  },
+  "157": {
+    "word": "lämna",
+    "art": "hand:key",
+    "sha256": "9e5a5b4066d4190d7aaeaec24ced2e92947cc90d3f86025b019c831dd8c18b9b"
+  },
+  "158": {
+    "word": "spela in",
+    "art": "sample",
+    "sha256": "9d69fa9c0410d3e25ecbc241b382cc413b34ffcbf4ca7d42f5a9eddbc4a1d2fe"
+  },
+  "159": {
+    "word": "visa",
+    "art": "book-open:hand",
+    "sha256": "7cf97eb628961d4d0a6cb6c5ed6535b3468cea4af605d62bd9b9bffcdb18e02b"
+  },
+  "160": {
+    "word": "låta",
+    "art": "car:tractor",
+    "sha256": "f2ce415b5b30ec32269ccd11b0cae2b39962a2b0a9dc09afb0d354fa5e8b6bae"
+  },
+  "161": {
+    "word": "ond",
+    "art": "face-angry",
+    "sha256": "ac6c0213dc6dc256b2b5be785f590a2304aa74836777c97788607b6d0b0794b1"
+  },
+  "162": {
+    "word": "mena",
+    "art": "brain:message-circle",
+    "sha256": "d7fdf46b936cb4b1f451ac046aacec3b662ded153de8529762300bc2d62c7db9"
+  },
+  "163": {
+    "word": "fall",
+    "art": "person-walking:snowflake",
+    "sha256": "65853e9f6c14966344377e8338ccd4c7a6d352cb3400c2108e56816d73322609"
+  },
+  "164": {
+    "word": "lätt",
+    "art": "briefcase:feather",
+    "sha256": "d66befd2095bc42074d76dc04e7ecf69a5901825b1e21957c30bf71aa820c974"
+  },
+  "165": {
+    "word": "komma ut",
+    "art": "newspaper:calendar",
+    "sha256": "75dae8524bf93d6fe5b3c4a0e9e45db3a79059893be4201d071b8d6165caef24"
+  },
+  "166": {
+    "word": "lära sig",
+    "art": "graduation-cap:piano",
+    "sha256": "86e6e7f3b5018b451a5193a36561a710c5009bfecac6837844c225aa1bbb7251"
+  },
+  "167": {
+    "word": "mål",
+    "art": "goal:check",
+    "sha256": "fd73e6f367de1d10f3c49c1786b02b70e460ef6c51ebe6f70521e641a116bc39"
+  },
+  "168": {
+    "word": "under",
+    "art": "M3 4 H45 V10 H3 Z M6 10 V40 M42 10 V40 M14 23 L13 15 L20 19 Q24 17 28 19 L35 15 L34 23 C38 31 32 37 24 37 C16 37 10 31 14 23 Z M18 26 Q20 24 21 26 M27 26 Q28 24 30 26 M22 30 H26 L24 32 Z M14 29 L10 28 M14 32 L10 33 M34 29 L38 28 M34 32 L38 33",
+    "sha256": "30465c4b11b4b15e091ebc05827a526fc354114c0e83f024533fd3af3edcfe32"
+  },
+  "169": {
+    "word": "minska",
+    "art": "fuel:arrow-down",
+    "sha256": "611a6da0e7a149e7e27de766edfbedbfc20dcf806a53b1089254c82aa56134aa"
+  },
+  "170": {
+    "word": "räkna",
+    "art": "calculator:brain",
+    "sha256": "4511e5ecec4a1aa9ac850c38103f4609bc31ec2cf099c070114798688d12ebe1"
+  },
+  "171": {
+    "word": "känna",
+    "art": "heart:bandage",
+    "sha256": "eb97b1e92a2f469a125a9a22302fe8c628469905b36e48af099060baf58e6b5f"
+  },
+  "172": {
+    "word": "typ",
+    "art": "bike:circle-help",
+    "sha256": "4e38a5464fa868a9d596706238ba4c4fe4faa69c49764f00aff7d55dd1db160b"
+  },
+  "173": {
+    "word": "artikel",
+    "art": "newspaper:book-open",
+    "sha256": "c93a30e0bbe5a08d79f2d4b6453b03b7898ca37ebe8c77a6bce72320d3638b3e"
+  },
+  "174": {
+    "word": "skapa",
+    "art": "blocks:hand",
+    "sha256": "fecdcd4edf119e42a5945a9cddb4a7a3679f458113284fc6b838730f845379f9"
+  },
+  "175": {
+    "word": "ta in",
+    "art": "hotel:door-open",
+    "sha256": "f3d948695a14429dcb08692ddfea3c2994a1eb7249c12257d6529b86daadb9c3"
+  },
+  "176": {
+    "word": "bild",
+    "art": "camera:dog",
+    "sha256": "cf11dc46155f1f3358e442b34262b9a5d03f29695b5598e52a58e7991c93213c"
+  },
+  "177": {
+    "word": "ställa",
+    "art": "milk:arrow-down",
+    "sha256": "2cf9f4134ed65b2402784c2d244d51b7a16a2e2f6d0abbbe40b53fb93a98c8cb"
+  },
+  "178": {
+    "word": "mening",
+    "art": "message-circle:library",
+    "sha256": "ed16e3fd6c540fc089c660d0233789f1d8fc2babf3be47bfef4fd16aa0564888"
+  },
+  "179": {
+    "word": "regel",
+    "art": "clipboard-list:home",
+    "sha256": "188e6c1f9dbb8245163d346611d5c3165ca000a7cb9c5ca83778b8fa0bfff887"
+  },
+  "180": {
+    "word": "lag",
+    "art": "gavel:ban",
+    "sha256": "dbe4e2a3b35294998255ad8fe9ec4196e7b385a10896e7b2cd916efe8c64d0cc"
+  },
+  "181": {
+    "word": "nå",
+    "art": "hand:package",
+    "sha256": "acdb19b656a56f31716e550c837bee6f6b8c1be46b28ecaba5c4d34ec089ecf6"
+  },
+  "182": {
+    "word": "ta emot",
+    "art": "user-check:message-circle",
+    "sha256": "73120c3f8293e1ae6e50f0cb45da4c7f6da22c60f45f58d2291c9d017557f6c2"
+  },
+  "183": {
+    "word": "enda",
+    "art": "graduation-cap:badge-check",
+    "sha256": "12c845c4221e185623cdfb1090f1a7749a4bfcccaa8ea15dc49b3c1756d0c952"
+  },
+  "184": {
+    "word": "sätt",
+    "art": "route:check",
+    "sha256": "4d08c82d1cbe1998fced65c5e4d99437b75ed05006370214dbbb6afa681e0738"
+  },
+  "185": {
+    "word": "kultur",
+    "art": "axe:globe",
+    "sha256": "47f5485364bd2a8583a9610075a0a7d3b3f891bc47a6f139b86b362c25e3ae3d"
+  },
+  "186": {
+    "word": "lägga",
+    "art": "layers-2:arrow-down",
+    "sha256": "29b5d58dcdd6eff2148c782cf17e2ed6bc2b0ff5dcc3e7c3d9d5c3b344a55a32"
+  },
+  "187": {
+    "word": "innehålla",
+    "art": "banknote:lock",
+    "sha256": "3142377b3fe2851d1de2172cf064ce072b675278ee762ecab7de5e949017b4b7"
+  },
+  "188": {
+    "word": "föra",
+    "art": "ambulance:hospital",
+    "sha256": "1459ea5107b39c217a39cbf14a514c98490f618bb6e70fe46cfdef2ae6277708"
+  },
+  "189": {
+    "word": "göra sig",
+    "art": "flower-2:glass-water",
+    "sha256": "6f346bc87783a722bfff6bc9a3a378fce8790911b4475b9e3400d447b634d9be"
+  },
+  "190": {
+    "word": "uppleva",
+    "art": "house-crack-ground",
+    "sha256": "4b38cf4be378742207806c2b1baa3b7ba88812b33dec24b4e685306b85b9c781"
+  },
+  "191": {
+    "word": "slå",
+    "art": "cloud-lightning:trees",
+    "sha256": "1911c230915ffc325b4812544be783d62fc8b581c9a13c7e958d54be2090ae8a"
+  },
+  "192": {
+    "word": "driva",
+    "art": "M14 13 Q11 8 8 7 Q6 6 7 10 Q8 13 11 15 M33 15 Q36 13 39 10 Q40 7 38 7 Q34 8 32 13 M11 16 Q7 14 5 17 Q8 20 12 19 M35 16 Q40 14 42 17 Q39 20 34 19 M11 15 C9 23 11 31 16 34 C21 38 27 38 32 34 C37 29 37 20 34 15 C29 11 16 11 11 15 Z M16 19 V21 M30 19 V21 M14 28 C14 24 31 24 32 28 C33 33 29 37 23 37 C17 37 13 33 14 28 Z M19 29 V31 M27 29 V31 M38 25 H46 M42 21 L46 25 L42 29",
+    "sha256": "ca40e6999ca270fa7052cfa722c925e2ba44fa088596b10308f9bb660aa1a339"
+  },
+  "193": {
+    "word": "ske",
+    "art": "car:cloud-fog",
+    "sha256": "593968f882ceb4672f6dba56627dd46dac01f1763341635c4499072e3c35e517"
+  },
+  "194": {
+    "word": "utveckla",
+    "art": "bus:construction",
+    "sha256": "cf470422f17a7e993aa3eaabca7f625f024344228824bad1104822c0b4e39ca4"
+  },
+  "195": {
+    "word": "positiv",
+    "art": "thumbs-up:users",
+    "sha256": "6adb2799303b27448766fc73bd61475a5fbd2cbc1345eaa9bd553c84c8cea09c"
+  },
+  "196": {
+    "word": "enkel",
+    "art": "message-circle:check",
+    "sha256": "4e2a4cf85111f3338e677c51378d82d44db8631ad6348f276b6e312f9eef3968"
+  },
+  "197": {
+    "word": "social",
+    "art": "users:scale",
+    "sha256": "9b1f1620e53477562d1eaca047c04de4dfc368bb4797ded79d19e018f7035178"
+  },
+  "198": {
+    "word": "värld",
+    "art": "rocket:earth",
+    "sha256": "ebe7d2cb4f1420495d8f55ae1f80a7c2ca66f9d96425f1c939d70c9adbbdfa53"
+  },
+  "199": {
+    "word": "ställa sig",
+    "art": "person-standing:message-circle-question",
+    "sha256": "3b4dfd6c282fd7b31ccffd20b1dbd87a01a6251e0b51578d324614e93d4c5c8f"
+  },
+  "200": {
+    "word": "exempel",
+    "art": "person-standing:megaphone",
+    "sha256": "02e4aa0311af958d4767193a64abb8fa9b380b7ea3a44f0a662a418cfc614ea2"
+  },
+  "201": {
+    "word": "möjlighet",
+    "art": "door-closed:ban",
+    "sha256": "4d1fef59a342eaba4b729c497c5f355bee9bae3269ebceb49318d691770f48c9"
+  },
+  "202": {
+    "word": "ge ut",
+    "art": "book-open:send",
+    "sha256": "038a8150699a66784447cb4d99db518e42e66e095bde2e99232860fcc51a300f"
+  },
+  "203": {
+    "word": "dålig",
+    "art": "frown:house",
+    "sha256": "3ca3e257d72d678be9ca26c210f14af91baed3cee81501bb6e9c776df7491ca3"
+  },
+  "204": {
+    "word": "förklara",
+    "art": "message-circle:lightbulb",
+    "sha256": "7be03fe5035f862d1658d7944bb396e926fef926f0306279fc15c0912c8fa233"
+  },
+  "205": {
+    "word": "mängd",
+    "art": "users:triangle-alert",
+    "sha256": "52c5f225a073c872f54284a35fe6f76c5a43d146e49caa9204d861b1b00df089"
+  },
+  "206": {
+    "word": "te sig",
+    "art": "door-open:arrow-right",
+    "sha256": "bc43290d3b0930642f8b522379deb5c70f5ab033198e448553cd5cdf32b8e152"
+  },
+  "207": {
+    "word": "viktig",
+    "art": "bed:heart",
+    "sha256": "42d6f3a6e3dcba0ee5ac030b27f6f096054e5b3c3c733e8cdbb885e1776bfd97"
+  },
+  "208": {
+    "word": "tvinga",
+    "art": "lock-open:banknote",
+    "sha256": "3c831ccd9713703b79f2df0132362be8786d5f3f78287f02a5ba64ce36d8b0c5"
+  },
+  "209": {
+    "word": "höra",
+    "art": "ear:house",
+    "sha256": "f956e0d072ee83b6aa5a7d5808ca7d221206a14cb52722c70db3c3fe34616425"
+  },
+  "210": {
+    "word": "välja",
+    "art": "shirt:circle-check",
+    "sha256": "53e0d5c8c9946c6ad264c65de571e6eedfc0b104379a81c6389b639f0d5f7266"
+  },
+  "211": {
+    "word": "rad",
+    "art": "bike|bike",
+    "sha256": "87bcb2f1de9444b4ed52b5e399df07d9d5559bff5f152e848317e1106387911d"
+  },
+  "212": {
+    "word": "personlig",
+    "art": "bath:person-standing",
+    "sha256": "08ed87916666803d742671830dce92591eb3ecd08f52311cc3ddc678093c8304"
+  },
+  "213": {
+    "word": "följa",
+    "art": "footprints:snowflake",
+    "sha256": "e320bbeeae7de6343fd5c8dba6507089fa1f027bbefc4f4e84e9d40e68192dd8"
+  },
+  "214": {
+    "word": "av",
+    "art": "bike:briefcase",
+    "sha256": "7908f37d65291b3386f2a2d65250830a14a30f06e37e76796a375d31c8db36ea"
+  },
+  "215": {
+    "word": "antal",
+    "art": "users:calculator",
+    "sha256": "7c34d8843a09fc969e80ec30bfb18c54bb1624104106f27ff171ba473d8da25a"
+  },
+  "216": {
+    "word": "låg",
+    "art": "M24 4 V12 M20 8 L24 12 L28 8 M18 16 H30 Q29 24 24 25 Q19 24 18 16 Z M30 18 Q35 17 34 21 Q33 24 29 23 M7 25 H41 V30 H7 Z M11 30 V40 H15 V30 M33 30 V40 H37 V30",
+    "sha256": "cac7af32b941acbd04dddb0c169475c9682730dfb2fb768846f59c5e64e55e0e"
+  },
+  "217": {
+    "word": "ord",
+    "art": "book-text:calendar",
+    "sha256": "8d9071a19c4bce2e0da26fe93b013591cc46ebd0c6f253f5479ff0875b3f4abb"
+  },
+  "218": {
+    "word": "förlora",
+    "art": "trophy:circle-x",
+    "sha256": "9bd7096162206c398aca3c2bfbacbd065cc98377b20b3f8946cb49a050ed6f56"
+  },
+  "219": {
+    "word": "böra",
+    "art": "clock:person-standing",
+    "sha256": "0544752c81c746a5e876dad369566826fa7f2a49e6a1c3d7c1c33c5d3accd305"
+  },
+  "220": {
+    "word": "berätta",
+    "art": "message-circle:baby",
+    "sha256": "0c959a8718ce6bc841e4401da91d5829e0a4aa071f2e990cd09f5ba16a89daac"
+  },
+  "221": {
+    "word": "upptäcka",
+    "art": "ship:search",
+    "sha256": "8bb299aa8d73949926069125158ccfcd0a573d0beb2310be6aff4f02e4084e1c"
+  },
+  "222": {
+    "word": "styra",
+    "art": "steering-wheel:car",
+    "sha256": "1db7d8f2c98498c726aee41029d5f8e37b95707459626950cd968ef0e2b28c58"
+  },
+  "223": {
+    "word": "känsla",
+    "art": "heart:triangle-alert",
+    "sha256": "f7221df50361f14e4c946bdfcbf5e5a071b0d9374c28924d31f4120cfad2c9f5"
+  },
+  "224": {
+    "word": "ge sig",
+    "art": "hand:flag",
+    "sha256": "71a7680b00fca82999cd3b409b86ca6c8dff75dbaaf14e5da5f44fc4f794c181"
+  },
+  "225": {
+    "word": "hög",
+    "art": "building:arrow-up",
+    "sha256": "170634dff89585a5f584a93c7e2c9a720af69f769e19f3010d87a19165466d31"
+  },
+  "226": {
+    "word": "svår",
+    "art": "map:flashlight",
+    "sha256": "779f3ad45bf8da6e6af8a49a878cf77b253c5d1f27ac3e868ed0ce6d3798205a"
+  },
+  "227": {
+    "word": "hem",
+    "art": "building-2:heart",
+    "sha256": "4f828e13f73cb51255c6a507700edbe6232c97d8ad2ed105ae8f89472e909d1b"
+  },
+  "228": {
+    "word": "form",
+    "art": "cake-slice:arrow-down",
+    "sha256": "9b61872778a3b63651871a4c7f53c90851fceba2bcab6e8441cf45af907e9d3e"
+  },
+  "229": {
+    "word": "skillnad",
+    "art": "building-2|building",
+    "sha256": "7548881fff67c4c8629b5b051cf36ccca9bce967f0797aa801343e51fd7ca1e7"
+  },
+  "230": {
+    "word": "lyfta",
+    "art": "backpack:arrow-up",
+    "sha256": "9221369c47aaa02475fdfc9747e2a032e9a4806210a7ddcb59f7f341865a3fc4"
+  },
+  "231": {
+    "word": "kontakt",
+    "art": "contact:door-closed",
+    "sha256": "17b3123202d0bbcd33e92235ba411e5e73aa22f25faf63f5cc915e5379c8a9da"
+  },
+  "232": {
+    "word": "samhälle",
+    "art": "bus:map",
+    "sha256": "35878bddd70c784448f7b102dc1b224e7a7609b9e3b9ebb708349522e1a7d064"
+  },
+  "233": {
+    "word": "makt",
+    "art": "crown:users",
+    "sha256": "03715f945097caba42c13c2e9fefb24cfd50e0f65aecf508ff9abacebf0e261a"
+  },
+  "234": {
+    "word": "för",
+    "art": "candy:coins",
+    "sha256": "02b8f878c9e8bfaa1c070907a6384489966fe3bc754a8a8bb1546f7598bb7399"
+  },
+  "235": {
+    "word": "utan",
+    "art": "user-x|user-check",
+    "sha256": "b136b77fc7b863649d9e5afbbd6ea4e22a9fd414ce908fa4d05f2a431ad9ea2d"
+  },
+  "236": {
+    "word": "genom",
+    "art": "M4 34 V20 C4 10 12 3 24 3 C36 3 44 10 44 20 V34 M9 34 V20 C9 13 15 8 24 8 C33 8 39 13 39 20 V34 M13 34 V18 Q24 13 35 18 V34 Z M13 26 H35 M24 16 V26 M18 30 H20 M28 30 H30 M18 34 L8 42 M30 34 L40 42",
+    "sha256": "62927a0a305b2cb30cfc0497e6c7e7dc9d4d95dceac8dea8f4d3bc57cb645988"
+  },
+  "237": {
+    "word": "område",
+    "art": "park:home",
+    "sha256": "fcb9c5fb9bc76409b9e3c50ec61333e8fa6a2dd5ebe9ce8a4d59768480cfccfe"
+  },
+  "238": {
+    "word": "möte",
+    "art": "users:house",
+    "sha256": "c4671ecfa1fc0dfcd6975fd4e8e67ad1906cd7d1d0da0750a3e0d6f8a3b66887"
+  },
+  "239": {
+    "word": "gång",
+    "art": "rotate-ccw:repeat-2",
+    "sha256": "e93b4b67363f19e0e9c4852aba0ad93fa1fa1b06468987c3f87c830e09efc591"
+  },
+  "240": {
+    "word": "historia",
+    "art": "landmark:book-open",
+    "sha256": "277d6b06d85f50ae6dc5fc2994e345d85c7e3a373f9382d0d8e62e0a7e499e40"
+  },
+  "241": {
+    "word": "kalla",
+    "art": "megaphone:users",
+    "sha256": "293e993ff57ce9ec8c734a9913f4542453ac5e4a7fc96d44b7dd60e323518431"
+  },
+  "242": {
+    "word": "viss",
+    "art": "graduation-cap:clock",
+    "sha256": "604f45fadfd77dfa9da60c978b92eca2edd53d2ac15bb77de58c116e5c1d060c"
+  },
+  "243": {
+    "word": "naturlig",
+    "art": "sun:mountain",
+    "sha256": "f533162ea930686ea37d0a8777371feb621508eebad335c99a6912a851985f4b"
+  },
+  "244": {
+    "word": "ge",
+    "art": "gift:hand",
+    "sha256": "37b9f3de5e4be0885f0d0cd2aaf2b62e3820a51740c1672bee5a04f70e71fd3c"
+  },
+  "245": {
+    "word": "bygga",
+    "art": "construction:home",
+    "sha256": "524528e121527d9edac1efe7e340189c5fee099baa749c21095f7be6843cf987"
+  },
+  "246": {
+    "word": "olik",
+    "art": "map:split",
+    "sha256": "de34573b1a189ba365cde0da5c2cdd02f8b1d364d6a000639632b6ce6c915065"
+  },
+  "247": {
+    "word": "verkligen",
+    "art": "heart:person-standing",
+    "sha256": "29c58469b5f4daba63b210ca6bb2b7f3779836bbf939be2383ab8e372d184608"
+  },
+  "248": {
+    "word": "tjänst",
+    "art": "briefcase:book-open",
+    "sha256": "7d8304741fa7b31ddf44083f485b35666197612d3731605bb5353488734b7bb7"
+  },
+  "249": {
+    "word": "bry sig",
+    "art": "heart-off:person-standing",
+    "sha256": "c093bba9f90292c28196f108b8e8d6f0f967eb34a1ed09b6bbc5a5bff420846a"
+  },
+  "250": {
+    "word": "dela",
+    "art": "M24 15 C21 11 16 10 13 13 C8 17 9 27 12 34 C15 41 22 42 24 37 C26 42 33 41 36 34 C39 27 40 17 35 13 C32 10 27 11 24 15 Z M26 11 C31 6 37 7 39 5 C39 10 35 14 29 14 M24 15 Q23 10 25 7 M24 16 V37 M10 27 H38",
+    "sha256": "4b8899dd172a0643487abf0107f969c2e8d9125842058e03f828aa0f0243f883"
+  },
+  "251": {
+    "word": "få",
+    "art": "eye:car",
+    "sha256": "f2cd2ca110e8fa5b9a4d9c9b102f3541bc75d0a66e82b81f6ade00d20626eea6"
+  },
+  "252": {
+    "word": "klar",
+    "art": "moon:star",
+    "sha256": "80caddfe3bd45aa2a51be4ce75c7c2486e26bf6351422da0d4dc3641686aad1e"
+  },
+  "253": {
+    "word": "vända",
+    "art": "undo-2:footprints",
+    "sha256": "3d85430c770d620a419f04e0ebe1207b75e753406d90364ed4327c7b54bf6f15"
+  },
+  "254": {
+    "word": "betydelse",
+    "art": "book-type:layers-3",
+    "sha256": "c8f8dcc19a2fd4cbc8baaa1b9e637b24076bb8dbee2f355e9682939faa4f6726"
+  },
+  "255": {
+    "word": "bestämma",
+    "art": "gavel:check-check",
+    "sha256": "a0d3d247ab046a9cbd445eae481691438c695ed71592923eb9f23fe915eeba94"
+  },
+  "256": {
+    "word": "förhållande",
+    "art": "hard-hat:triangle-alert",
+    "sha256": "8caa39aac50695356ea2a666fcd2a2155b4fe47eb1f789a6c383c2f3d34ccc88"
+  },
+  "257": {
+    "word": "våga",
+    "art": "door-open:flashlight",
+    "sha256": "5a0acd007e58df5e5b57fe8b57d06705ca6272965e7524bb4556485d3b72f7cd"
+  },
+  "258": {
+    "word": "ur",
+    "art": "mail:arrow-up-right",
+    "sha256": "d69ff1845b13c0e203273c344cc79119e0fcebd1a8789bcca0a05f63985b532f"
+  },
+  "259": {
+    "word": "människa",
+    "art": "users:clock",
+    "sha256": "82093ed9ae805e6bcefa9018595d115885c554a6725c8f1ae4161061d4b52076"
+  },
+  "260": {
+    "word": "rätt",
+    "art": "soup:flame",
+    "sha256": "25899459099819d711c5071968a649ad50626214aff1b7e62315c98fd17a7223"
+  }
+}

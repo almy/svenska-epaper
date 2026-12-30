@@ -1,0 +1,37 @@
+Svenska e-paper: 3,050 Swedish flashcards, 260 illustrated
+
+This is a microSD deck, not firmware. Use it on a Waveshare
+ESP32-S3-ePaper-1.54 V2 running the trainer that reads deck.sv1.
+For a new board or the original 60-card trainer, follow the firmware guide:
+https://github.com/almy/svenska-epaper/tree/main/firmware
+
+1. Turn the board off before removing the FAT32 microSD card.
+2. Back up the existing svenska/deck.sv1 to your computer.
+3. From the extracted ZIP, copy ONLY svenska/deck.sv1 into the card's
+   existing svenska folder. Replace the deck file, not the folder.
+   Don't format the card or change the review or Wi-Fi files.
+4. Eject the card, put it back in the board and turn the board on.
+   To go back, turn the board off and restore your backup of deck.sv1.
+
+Keep your review and Wi-Fi files private. You don't need to flash the
+board or pair it again to change decks.
+
+Credits and reuse
+
+The B1+ data combines SVALex v2, Swedish Kelly and Ali Myftiu's
+Svensk-svensk ordbok with learner examples, translations and notes.
+The combined data is for noncommercial use under CC BY-NC-SA 4.0:
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+Credit the sources, retain their notices, identify changes and share
+adaptations under the same license. See credits/B1-plus.md and
+credits/ATTRIBUTION.md for the source details and changes.
+
+The 50 pilot cards are separate from the B1+ vocabulary. GPT-5.6 Luna and
+Claude Haiku 4.5 prepared the 200 additional illustrations using Lucide
+and Feather line art. GPT-6.3 Astra reviewed the artwork. See
+credits/Lucide-LICENSE.txt and the Nunito and Atkinson font licenses.
+The deck has 100 study entries, 50 pilot cards and 2,900 candidate entries.
+AI reviewed the candidates for language quality. A Swedish teacher has
+not certified them.
+
+Source and editable artwork: https://github.com/almy/svenska-epaper

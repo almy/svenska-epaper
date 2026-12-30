@@ -5,15 +5,19 @@
 If you have the original 60-card trainer, [upgrade it first](../firmware/README.md#upgrade-an-existing-60-card-v2).
 After that, updating the vocabulary takes one file.
 
-1. [Build the deck](../README.md#build-the-deck). Add `--study-only` if you want 150 cards instead of 3,050.
-2. Turn off the board and put the FAT32 microSD card in a reader.
-3. Copy `firmware/build/sd/svenska/deck.sv1` to `/svenska/deck.sv1` on the card.
+1. [Download the full ZIP](https://github.com/almy/svenska-epaper/releases/download/deck-v1/Svenska-3050-microSD.zip)
+   and unzip it, or [build the deck](../README.md#build-the-deck) locally.
+2. Turn off the board and put the FAT32 microSD card in a reader. Back up
+   `svenska/deck.sv1` to your computer so you can restore it later.
+3. Copy `svenska/deck.sv1` from the extracted ZIP (or `firmware/build/sd/svenska/deck.sv1`
+   from a local build) to `/svenska/deck.sv1` on the card. Replace only that file.
    **Leave the other files alone.** They hold your progress and Wi-Fi pairing.
 4. Eject the card, put it back in the board and turn the board on.
 
-Both decks start with 10 [illustrated study cards](study/), 50 [pilot cards](pilot/)
-and 90 text cards. The full deck adds 2,900 unreviewed suggestions. Each
-card pairs a Swedish sentence with its English translation. Long definitions
+Both decks start with 10 [study cards](study/), 50 [pilot cards](pilot/)
+and 90 more illustrated study cards. `--study-only` stops there. The full
+deck adds 2,900 suggested entries, the first 110 with pictures. Each card
+pairs a Swedish sentence with its English translation. Long definitions
 may appear in a shorter form on screen.
 
 ## Make your own deck
@@ -51,9 +55,36 @@ To redraw the cards and rebuild the SD deck, run:
 
 Check `preview/Svenska-50.pdf` for the results. The renderer updates
 `cards/pilot/` and the [USB preview](../preview/README.md). It leaves
-the ten illustrations based on [study.csv](../dictionary/study.csv) alone.
+the ten original [study illustrations](study/) and the other 200 cards alone.
 The [B1+ data terms](../dictionary/README.md#dictionary-attribution-and-reuse)
 restrict reuse to noncommercial purposes.
+
+### Refresh the 200 additional cards
+
+[motifs.json](illustrated/motifs.json) matches each word to a numbered
+[icon](illustrated/icons/) and [card](illustrated/). The numbers come from
+the original deck order. Moving a word in the ranking won't change its icon.
+
+After [editing a dictionary example](../dictionary/README.md#edit-an-example),
+rebuild `dictionary/ranked.csv` before you build the deck. The full build
+checks candidate examples against `dictionary/examples.csv`. It also checks
+the text, icon and PNG for each of the 200 cards against its saved checksum.
+If the artwork is out of date, run:
+
+    firmware/.venv/bin/python firmware/deck.py --refresh-art
+
+This redraws only the affected cards with their original icons and updates
+the checksums. Check the changed PNGs before committing them with the CSVs
+and manifest. If a word changes spelling, update its `word` in the manifest
+too. An exported custom CSV is a snapshot; export again to pick up edits.
+
+## Package the full deck
+
+    firmware/.venv/bin/python firmware/deck.py --release
+
+This writes `firmware/build/Svenska-3050-microSD.zip` with the full deck,
+[installation instructions](INSTALL.txt) and credits. It doesn't include
+firmware, pairing files or review history.
 
 ## Deck format and progress
 
@@ -84,3 +115,9 @@ match alone doesn't confirm the meaning or translation.
 
 Font licenses: [Nunito](../fonts/Nunito-OFL.txt) and
 [Atkinson Hyperlegible Next](../fonts/Atkinson-OFL.txt).
+
+The [200 additional illustrations](illustrated/) use line art from
+[Lucide](https://lucide.dev/), including icons derived from Feather.
+See the [Lucide and Feather licenses](../dictionary/credits/Lucide-LICENSE.txt).
+GPT-5.6 Luna and Claude Haiku 4.5 prepared the illustrations. GPT-6.3 Astra
+reviewed the artwork, not the accuracy of the translations.

@@ -10,8 +10,10 @@ everyday situations, work, decisions and paperwork, along with ways to
 connect ideas and express shades of meaning.
 
 [ranked.csv](ranked.csv) includes all 100 study entries. Filter `status`
-to `candidate` to see the 2,900 suggestions the script picked. Check
-their meanings, translations and usefulness before teaching them.
+to `candidate` to see the 2,900 suggestions the script picked. An AI
+language review covered all 2,900 and changed 680 entries: 511 example
+pairs and 323 English glosses, with some entries getting both changes.
+These are still suggestions, not teacher-certified study material.
 The study examples, notes and English definitions are AI-generated.
 They haven't had an independent review by a Swedish teacher.
 
@@ -23,12 +25,19 @@ ranked entries. You can use a text card for any word without artwork.
 Each `sense_key` identifies one meaning in the Kindle catalog. If you change
 a meaning in `study.csv`, update the key, definition, example and note
 together. For candidates, edit [examples.csv](examples.csv) and keep the
-word with its `sense_key`.
+word with its `sense_key`. To correct the English gloss for that same
+sense, put the correction in the optional `meaning` column. Leave it
+empty to use the catalog gloss. Don't edit `ranked.csv` directly:
+rebuilding it replaces those edits. A gloss correction doesn't move a
+candidate into the 100 study entries.
 
 [Rebuild the ranking](#rebuild-the-dictionary-offline), then
 [repack the SD deck](../README.md#build-the-deck). The builder pairs
 `example_sv` with `example_en` and rejects missing, duplicate, outdated
 or mismatched entries. It can't tell you whether a translation is right.
+If you change text on one of the [200 illustrated cards](../cards/illustrated/),
+[refresh the artwork](../cards/README.md#refresh-the-200-additional-cards)
+so the picture shows the corrected text.
 
 The `source` column records where each pair came from (see [credits](credits/ATTRIBUTION.md)):
 
@@ -40,7 +49,6 @@ The `source` column records where each pair came from (see [credits](credits/ATT
   ([CTranslate2 conversion](https://huggingface.co/gaudi/opus-mt-sv-en-ctranslate2)).
 * `adapted` / `new`: AI revised or wrote these examples. Some revisions
   shorten a sentence to fit the screen or correct a literal translation.
-  No one has reviewed the full set for language quality.
 
 ## How selection works
 

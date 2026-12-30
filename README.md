@@ -7,7 +7,12 @@ to keep it on screen and review it sooner.
 
 ![Hinna: Will we catch the bus?](cards/pilot/01-Hinna.png) ![Trots: We're cycling despite the rain.](cards/pilot/08-Trots.png) ![Orka: Do you have the energy to walk home?](cards/pilot/05-Orka.png)
 
-[Browse all 50 preview cards](cards/pilot/). The weather icons show sample forecasts.
+[**Download the full deck: 3,050 words and phrases, 260 illustrated (ZIP)**](https://github.com/almy/svenska-epaper/releases/download/deck-v1/Svenska-3050-microSD.zip)
+
+Already using `deck.sv1`? Turn the board off, back up your deck and copy
+**only `svenska/deck.sv1`** from the ZIP to your microSD card. Keep the
+rest of the folder intact. [Step-by-step instructions](cards/README.md#change-words-without-reflashing).
+The ZIP contains no firmware.
 
 ## Getting started
 
@@ -16,7 +21,7 @@ this build adds a [502535 LiPo battery](https://www.amazon.se/dp/B0CW9SG4QK) and
 
 | Task | Guide |
 | --- | --- |
-| Try 50 illustrated cards without flashing | [USB preview](preview/README.md) |
+| Try the [50 original cards](cards/pilot/) with sample weather, without flashing | [USB preview](preview/README.md) |
 | Save progress and run on battery | [First install and Wi-Fi](firmware/README.md) |
 | Upgrade the 60-card trainer without losing progress | [Application update](firmware/README.md#upgrade-an-existing-60-card-v2) |
 | Change words or artwork | [Edit the deck](cards/README.md) |
@@ -33,9 +38,10 @@ firmware/.venv/bin/python -m pip install -r firmware/requirements.txt
 firmware/.venv/bin/python firmware/deck.py
 ```
 
-`firmware/build/sd/svenska/deck.sv1` contains 3,050 bilingual cards.
-Add `--study-only` to the last command for 150 cards, including all 60 illustrations,
-without the 2,900 unreviewed suggestions.
+The last command builds `firmware/build/sd/svenska/deck.sv1`.
+Add `--study-only` for the 100 study entries and 50 pilot cards, all
+illustrated. The full deck adds 2,900 suggestions reviewed by AI, not
+certified by a Swedish teacher. [Browse the 200 new illustrations](cards/illustrated/).
 
 The [B1+ vocabulary](dictionary/README.md) is licensed under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
