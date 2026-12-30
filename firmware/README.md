@@ -7,6 +7,22 @@ If your board reads `deck.sv1`, you can [change the words](../cards/README.md)
 without flashing it. For the original 60-card trainer, [upgrade the application](#upgrade-an-existing-60-card-v2)
 to keep your progress and Wi-Fi pairing.
 
+## Folder layout
+
+| Path | Purpose |
+| --- | --- |
+| `src/` | Device code, Arduino sketch and flash partition layout |
+| `build.py` | Builds the firmware and its display assets without connecting to a board |
+| `deck.py`, `level_card.py` | Pack the microSD deck and render its cards |
+| `provision.py` | Pair Wi-Fi over USB, only when explicitly run |
+| `tests/` | Checks that run on the computer without a board |
+| `requirements.txt` | Python tool dependencies |
+| `build/` | Generated sketch, binaries, test executables, microSD files and ZIP; ignored by Git |
+| `.venv/` | Local Python environment; ignored by Git |
+
+Edit device code in `src/`, not the generated sketch in `build/svenska/`.
+Run the commands below from the repository root.
+
 ## Build without installing
 
 [Set up Python and build the deck](../README.md#build-the-deck). You'll
@@ -21,7 +37,7 @@ Flash only the image that matches your board:
 
 | Installation | File to flash | Offset |
 | --- | --- | --- |
-| [First install](#first-install) | `firmware/svenska-v2.bin` (bootloader, partition table and application) | `0x0` |
+| [First install](#first-install) | `firmware/build/svenska-v2.bin` (bootloader, partition table and application) | `0x0` |
 | [Original 60-card trainer](#upgrade-an-existing-60-card-v2) | `firmware/build/out/svenska.ino.bin` (application only) | `0x10000` |
 
 Neither image goes on the microSD card. Replace `/dev/cu.usbmodem101`
@@ -42,7 +58,7 @@ its current firmware later.
 
 Check the port, then run:
 
-    ~/Library/Arduino15/packages/esp32/tools/esptool_py/5.1.0/esptool --chip esp32s3 --port /dev/cu.usbmodem101 write-flash 0x0 firmware/svenska-v2.bin
+    ~/Library/Arduino15/packages/esp32/tools/esptool_py/5.1.0/esptool --chip esp32s3 --port /dev/cu.usbmodem101 write-flash 0x0 firmware/build/svenska-v2.bin
 
 Turn the board off. During [Wi-Fi setup](#set-up-wi-fi-on-the-mac),
 wait for the script to prompt you before reconnecting.

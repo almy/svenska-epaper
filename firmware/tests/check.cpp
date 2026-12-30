@@ -2,7 +2,7 @@
 #include <cstdlib>
 #include <fstream>
 #include <string>
-#include "../progress.h"
+#include "../src/progress.h"
 
 struct CardFile {
     std::string data;

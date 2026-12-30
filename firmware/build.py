@@ -10,6 +10,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 SHARED = ROOT / 'shared'
 BUILD = HERE / 'build'
+SOURCE = HERE / 'src'
 SKETCH = BUILD / 'svenska'
 OUT = BUILD / 'out'
 TARGET = 'esp32:esp32:esp32s3:FlashSize=8M,PSRAM=opi,FlashMode=qio,PartitionScheme=default_8MB,USBMode=hwcdc,CDCOnBoot=cdc'
@@ -112,8 +113,8 @@ def assets():
 def main():
     cli = shutil.which('arduino-cli') or '/Applications/Arduino IDE.app/Contents/Resources/app/lib/backend/resources/arduino-cli'
     SKETCH.mkdir(parents=True, exist_ok=True)
-    for path in [SHARED / 'trainer.h', SHARED / 'menu.h', SHARED / 'panel.h', HERE / 'partitions.csv',
-                 *HERE.glob('*.h'), *HERE.glob('*.cpp'), *HERE.glob('*.c'), HERE / 'svenska.ino']:
+    for path in [SHARED / 'trainer.h', SHARED / 'menu.h', SHARED / 'panel.h', SOURCE / 'partitions.csv',
+                 *SOURCE.glob('*.h'), *SOURCE.glob('*.cpp'), *SOURCE.glob('*.c'), SOURCE / 'svenska.ino']:
         shutil.copyfile(path, SKETCH / path.name)
     assets()
     subprocess.run([cli, 'compile', '--fqbn', TARGET, '--build-path', OUT, SKETCH], check=True)
@@ -125,7 +126,7 @@ def main():
             or merged[0x8000:0x8000+len(table)] != table or b'coredump' in table
             or merged[0x9000:0xe000] != b'\xff' * 0x5000):
         raise ValueError('Unexpected flash layout; refusing to package')
-    image = HERE / 'svenska-v2.bin'
+    image = BUILD / 'svenska-v2.bin'
     image.write_bytes(merged[:end])
     print(image, end, 'bytes, SHA-256:', hashlib.sha256(merged[:end]).hexdigest())
 
