@@ -1,5 +1,7 @@
 #pragma once
-#include <Preferences.h>
+#include <stdint.h>
+
+class Preferences;
 
 enum class NetworkStatus : uint8_t { Unpaired, Invalid, Offline, Connected };
 bool pairUSB(Preferences &prefs, bool sdReady);

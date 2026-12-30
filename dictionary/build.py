@@ -118,7 +118,6 @@ def rank(svalex, kelly, kindle, phrases, pilot, study):
                           status='study' if chosen else 'candidate',
                           meaning=chosen['meaning'] if chosen else '; '.join(evidence['english']),
                           definition_sv=evidence['definition'],
-                          example_sv=chosen['swedish'] if chosen else next(iter(evidence['examples']), ''),
                           sense_key=sense['sense_key'], kindle_headword=sense['entry']['headword'],
                           sense_count=len(senses), svalex_form=raw, svalex_tag=tag, b1_plus_docs=docs,
                           **dict(zip(LEVELS, freq)), kelly_per_million=wpm, articles_8sidor=articles)
@@ -138,6 +137,27 @@ def load(kindle_dir, sources):
         pilot = {r['word'].lower() for r in csv.DictReader(f)}
     counts = json.loads(phrases.read_text(encoding='utf-8'))['by_phrase']
     return svalex, kelly_index(kelly), kindle_index(catalog), counts, pilot
+
+
+def attach_examples(selected, study):
+    with (HERE / 'examples.csv').open(encoding='utf-8', newline='') as file:
+        examples = {}
+        for row in csv.DictReader(file):
+            key = row['sense_key']
+            if not key or key in examples:
+                raise ValueError(f'Missing or duplicate example sense: {key}')
+            examples[key] = row
+    for row in selected:
+        example = (study.get(row['word']) if row['status'] == 'study'
+                   else examples.pop(row['sense_key'], None))
+        if not example or example['word'] != row['word'] or example['sense_key'] != row['sense_key']:
+            raise ValueError(f"Missing or mismatched example for {row['word']}: {row['sense_key']}")
+        if not all((example.get(lang) or '').strip() for lang in ('swedish', 'english')):
+            raise ValueError(f"Incomplete example for {row['word']}")
+        row['example_sv'] = example['swedish']
+        row['example_en'] = example['english']
+    if examples:
+        raise ValueError(f'{len(examples)} example senses are no longer in the ranking')
 
 
 def main(kindle_dir, sources):
@@ -169,6 +189,7 @@ def main(kindle_dir, sources):
         raise ValueError('Multiple spellings matched the same sense; review the lemma mapping')
     if any(not r['meaning'].strip() or not r['definition_sv'].strip() for r in selected):
         raise ValueError('Missing English gloss or Swedish definition')
+    attach_examples(selected, study)
     with (HERE / 'ranked.csv').open('w', encoding='utf-8', newline='') as out:
         writer = csv.DictWriter(out, fieldnames=selected[0].keys(), lineterminator='\n')
         writer.writeheader()

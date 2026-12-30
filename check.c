@@ -25,7 +25,7 @@ int main(void) {
     assert(poll_button(&b,false,1699)==NONE);
     assert(poll_button(&b,false,1730)==DIFFICULT);
 
-    Trainer t={0};
+    Trainer t={.count=COUNT};
     schedule(&t);
     assert(!apply(&t,NONE) && t.current==0 && t.due[0]==3);
     assert(apply(&t,DIFFICULT) && t.marked && t.current==0 && t.due[0]==1);

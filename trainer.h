@@ -35,7 +35,8 @@ static Action poll_button(Button *b, bool down, uint32_t ms) {
 
 typedef struct {
     uint32_t day, due[COUNT];
-    uint8_t stage[COUNT], current;
+    uint8_t stage[COUNT];
+    uint16_t current, count;
     bool marked;
 } Trainer;
 
@@ -49,7 +50,7 @@ static void schedule(Trainer *t) {
 
 static unsigned next_card(const Trainer *t) {
     unsigned fresh = NO_CARD, review = NO_CARD, earliest = NO_CARD;
-    for (unsigned i=0; i<COUNT; i++) {
+    for (unsigned i=0; i<t->count; i++) {
         if (i == t->current || t->due[i] == UINT32_MAX) continue;
         if (!t->due[i]) {
             if (fresh == NO_CARD) fresh = i;
@@ -62,7 +63,7 @@ static unsigned next_card(const Trainer *t) {
     if (review != NO_CARD && (fresh == NO_CARD || !(t->day & 1))) return review;
     if (fresh != NO_CARD) return fresh;
     if (earliest != NO_CARD) return earliest;
-    return t->due[t->current] == UINT32_MAX ? NO_CARD : t->current;
+    return t->current == NO_CARD || t->due[t->current] == UINT32_MAX ? NO_CARD : t->current;
 }
 
 static bool apply(Trainer *t, Action action) {

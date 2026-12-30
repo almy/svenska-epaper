@@ -77,7 +77,7 @@ void preview(void) {
     REG(GPIO_ENABLE_W1TC_REG) = BIT(0);
     REG(IO_MUX_GPIO0_REG) = (PIN_FUNC_GPIO<<MCU_SEL_S) | FUN_IE | FUN_PU;
     for (unsigned i=0; i<=COUNT; i++) decode(i);
-    Trainer t = {0};
+    Trainer t = {.count = COUNT};
     Button button = {0};
     schedule(&t);
     show(&t);

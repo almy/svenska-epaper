@@ -1,11 +1,11 @@
 #include <Arduino.h>
+#include <Preferences.h>
 #include <SD_MMC.h>
 #include <WiFi.h>
 #include <driver/rtc_io.h>
 #include <esp_sleep.h>
 #include "clock.h"
-#include "forecast.h"
-#include "pairing.h"
+#include "progress.h"
 #include "assets.h"
 
 extern "C" uint8_t *screen_buffer(void);
@@ -16,101 +16,57 @@ bool fetchForecast(uint32_t day, Forecast &forecast);
 namespace {
 constexpr gpio_num_t boot = GPIO_NUM_0, interrupt = GPIO_NUM_5, battery = GPIO_NUM_17;
 constexpr gpio_num_t power = GPIO_NUM_18, panelOff = GPIO_NUM_6, audioOff = GPIO_NUM_42;
-constexpr size_t cardSize = 25 * 176;
-static_assert(sizeof deck == COUNT * cardSize);
+constexpr char deckPath[] = "/svenska/deck.sv1";
+constexpr char legacyPath[] = "/svenska/07d478bd.bin";
+constexpr const char *slots[] = {"/svenska/review0.bin", "/svenska/review1.bin"};
 static_assert(sizeof symbols == 7 * 24 * 3 && sizeof temperatures == 121 * 24 * 5);
 RTC_DATA_ATTR time_t offlineDeadline;
 
-struct State {
-    Progress progress;
-    Forecast weather;
-    uint32_t attempted;
-    NetworkStatus status;
-};
-
-bool loadState(Preferences &prefs, State &s) {
-    if (!prefs.isKey("study60")) {
-        schedule(&s.progress.trainer);
-        return true;
-    }
-    if (prefs.getBytesLength("study60") != sizeof s ||
-        prefs.getBytes("study60", &s, sizeof s) != sizeof s) return false;
-    const Trainer &t = s.progress.trainer;
-    if (t.current > NO_CARD) return false;
-    for (auto stage : t.stage) if (stage > 3) return false;
-    for (auto slot : s.weather.slots)
-        if (slot.degrees < -60 || slot.degrees > 60 || slot.sky > Sky::Thunder) return false;
-    return true;
+bool readHistory(Study &study) {
+    const State &s = study.state;
+    if (s.slot > 1 || !s.reviews || s.reviews > COUNT) return false;
+    File file = SD_MMC.open(slots[s.slot], FILE_READ);
+    size_t bytes = s.reviews * sizeof(Review);
+    return file && file.size() == bytes && readBlocks(file, study.history, bytes) &&
+           checksum(study.history, bytes) == s.crc && study.validHistory();
 }
 
-bool readDeck(const char *path, size_t offset, size_t length, uint8_t *frame) {
-    File file = SD_MMC.open(path, FILE_READ);
-    if (!file || file.size() != sizeof deck) {
-        Serial.printf("SD: %s expected %u bytes, found %u\n", path, unsigned(sizeof deck),
-                      file ? unsigned(file.size()) : 0);
-        return false;
+bool loadState(Preferences &prefs, Study &study, State &before) {
+    if (prefs.isKey("studyV2")) {
+        if (prefs.getBytesLength("studyV2") != sizeof before ||
+            prefs.getBytes("studyV2", &before, sizeof before) != sizeof before) return false;
+        study.state = before;
+        return readHistory(study);
     }
-    if (offset && !file.seek(offset)) {
-        Serial.printf("SD: seek failed at %u\n", unsigned(offset));
-        return false;
-    }
-    // Keep SD transfers small and in internal RAM, including verification of a staged deck.
-    alignas(4) uint8_t block[512];
-    while (length) {
-        size_t n = length < sizeof block ? length : sizeof block;
-        if (file.read(block, n) != n) {
-            Serial.printf("SD: short read at %u\n", unsigned(offset));
-            return false;
-        }
-        if (memcmp(block, deck + offset, n)) {
-            Serial.printf("SD: deck mismatch at %u\n", unsigned(offset));
-            return false;
-        }
-        if (frame) {
-            memcpy(frame, block, n);
-            frame += n;
-        }
-        offset += n;
-        length -= n;
-    }
-    return true;
+    if (!prefs.isKey("study60")) return true;
+    LegacyState old;
+    return prefs.getBytesLength("study60") == sizeof old &&
+           prefs.getBytes("study60", &old, sizeof old) == sizeof old &&
+           study.migrate(old) && study.validHistory();
 }
 
-bool installDeck(bool replace) {
-    const char *temp = "/svenska/install.tmp";
-    const char *backup = DECK_PATH ".bad";
-    if (replace && SD_MMC.exists(backup)) {
-        Serial.println("SD: previous failed deck already saved; not overwriting it");
-        return false;
-    }
-    File file = SD_MMC.open(temp, FILE_WRITE);
-    if (!file) return false;
-    alignas(4) uint8_t block[512];
-    for (size_t pos=0; pos<sizeof deck; pos+=sizeof block) {
-        size_t left = sizeof deck - pos;
-        size_t n = left < sizeof block ? left : sizeof block;
-        memcpy(block, deck + pos, n);
-        if (file.write(block, n) != n) {
-            Serial.printf("SD: short write at %u\n", unsigned(pos));
-            return false;
+bool saveState(Preferences &prefs, Study &study, const State &before) {
+    State &s = study.state;
+    size_t bytes = s.reviews * sizeof(Review);
+    s.crc = checksum(study.history, bytes);
+    if (s.reviews != before.reviews || s.crc != before.crc) {
+        // The previous slot stays live until both readback and the NVS commit succeed.
+        s.slot = 1 - before.slot;
+        File file = SD_MMC.open(slots[s.slot], FILE_WRITE);
+        if (!file) return false;
+        alignas(4) uint8_t block[512];
+        for (size_t pos=0; pos<bytes; pos+=sizeof block) {
+            size_t n = std::min(bytes-pos, sizeof block);
+            memcpy(block, reinterpret_cast<const uint8_t *>(study.history) + pos, n);
+            if (file.write(block, n) != n) return false;
         }
+        file.flush();
+        file.close();
+        if (!readHistory(study)) return false;
     }
-    file.flush();
-    file.close();
-    if (!readDeck(temp, 0, sizeof deck, nullptr)) return false;
-    if (replace && !SD_MMC.rename(DECK_PATH, backup)) return false;
-    if (!SD_MMC.rename(temp, DECK_PATH)) return false;
-    Serial.println("SD: verified all 60 cards");
-    return true;
-}
-
-bool mountDeck(bool cold) {
-    if (!SD_MMC.setPins(39, 41, 40) || !SD_MMC.begin("/sdcard", true, false, 10000))
-        return false;
-    if (!SD_MMC.exists("/svenska") && !SD_MMC.mkdir("/svenska")) return false;
-    if (!SD_MMC.exists(DECK_PATH)) return installDeck(false);
-    if (cold && !readDeck(DECK_PATH, 0, sizeof deck, nullptr)) return installDeck(true);
-    return true;
+    if (!memcmp(&s, &before, sizeof s)) return true;
+    const State snapshot = s;
+    return prefs.putBytes("studyV2", &snapshot, sizeof snapshot) == sizeof snapshot;
 }
 
 void drawRow(uint8_t *row, const State &state, uint32_t today, bool sd, bool saved) {
@@ -212,22 +168,33 @@ void runTrainer() {
     setenv("TZ", stockholm, 1);
     tzset();
     Preferences prefs;
-    State state{};
-    bool storage = prefs.begin("svenska", false) && loadState(prefs, state);
-    if (!storage) {
-        Serial.println("ERROR: cannot restore progress");
-        state = {};
-        schedule(&state.progress.trainer);
+    State before{};
+    void *memory = ps_malloc(sizeof(Study));
+    Study *study = memory ? new (memory) Study{} : nullptr;
+    bool mounted = SD_MMC.setPins(39, 41, 40) && SD_MMC.begin("/sdcard", true, false, 10000);
+    bool storage = mounted && study && prefs.begin("svenska", false) && loadState(prefs, *study, before);
+    File file;
+    bool sd = false;
+    if (storage) {
+        bool legacy = !study->state.upgraded && !SD_MMC.exists(deckPath);
+        file = SD_MMC.open(legacy ? legacyPath : deckPath, FILE_READ);
+        sd = file && study->deck.open(file, legacy);
+        if (sd) {
+            study->state.upgraded = !legacy;
+            Serial.printf("SD: %u cards, %s\n", unsigned(study->deck.count), legacy ? legacyPath : deckPath);
+        }
     }
-    const State before = state;
-    bool sd = mountDeck(cold);
-    if (!sd) Serial.println("ERROR: microSD unavailable; using embedded cards");
+    if (!mounted) Serial.println("ERROR: microSD unavailable");
+    else if (!study) Serial.println("ERROR: PSRAM unavailable");
+    else if (!storage) Serial.println("ERROR: cannot restore progress");
+    else if (!sd) Serial.println("ERROR: missing or invalid SD deck");
     bool paired = cold && storage && pairUSB(prefs, sd);
     if (paired) rtcReady = boardClock::save(time(nullptr));
     auto calendar = calendarAt(time(nullptr));
     bool timer = cause == ESP_SLEEP_WAKEUP_TIMER;
+    State &state = study ? study->state : before;
     bool needsWeather = calendar.day ? state.attempted != calendar.day : cold || timer;
-    if (storage && sd && (paired || needsWeather)) {
+    if (sd && (paired || needsWeather)) {
         state.status = connectSaved(prefs);
         if (state.status == NetworkStatus::Offline) Serial.println("ERROR: Wi-Fi connection failed");
         if (state.status == NetworkStatus::Invalid) Serial.println("ERROR: invalid Wi-Fi pairing");
@@ -243,27 +210,33 @@ void runTrainer() {
         WiFi.mode(WIFI_OFF);
         state.attempted = calendar.day;
     }
-    advance(state.progress, calendar.day, press, timer);
-    const Trainer &t = state.progress.trainer;
     uint8_t *frame = screen_buffer();
-    if (t.current == NO_CARD) {
-        memcpy(frame, finished, cardSize);
-    } else if (!sd || !readDeck(DECK_PATH, t.current * cardSize, cardSize, frame)) {
-        Serial.println("ERROR: SD deck unavailable or corrupt");
-        sd = false;
-        memcpy(frame, deck + t.current * cardSize, cardSize);
+    unsigned index = NO_CARD;
+    if (sd) {
+        storage = study->update(calendar.day, press, timer);
+        index = study->progress.trainer.current;
+        if (!storage) Serial.println("ERROR: review storage full");
+        else if (index == NO_CARD) memcpy(frame, finished, cardSize);
+        else if (!study->deck.read(file, index, frame)) {
+            Serial.printf("ERROR: SD card image %u missing or corrupt\n", index);
+            sd = false;
+        }
     }
-    SD_MMC.end();
-    if (storage && (memcmp(&before, &state, sizeof state) || !prefs.isKey("study60"))) {
-        storage = prefs.putBytes("study60", &state, sizeof state) == sizeof state;
+    file.close();
+    if (sd && storage) {
+        storage = saveState(prefs, *study, before);
         if (!storage) Serial.println("ERROR: progress write failed");
     }
+    SD_MMC.end();
     prefs.end();
-    drawRow(frame + cardSize, state, calendar.day, sd, storage);
-    const char *error = screen_refresh(t.marked);
+    if (!mounted || (storage && !sd)) memcpy(frame, deckError, cardSize);
+    else if (!storage) memcpy(frame, saveError, cardSize);
+    drawRow(frame + cardSize, state, calendar.day, sd, !mounted || storage);
+    const char *error = screen_refresh(sd && storage && state.marked);
     if (error) Serial.print(error);
     else if (cold && Serial) {
-        Serial.printf("SV1 DISPLAY OK: %s, index %u\n", sd ? "SD" : "embedded", unsigned(t.current));
+        if (sd && storage)
+            Serial.printf("SV1 DISPLAY OK: SD, index %u of %u cards\n", index, unsigned(study->deck.count));
         Serial.flush();
     }
     sleepUntilMorning(rtcReady);

@@ -2,8 +2,75 @@
 #include <cstdlib>
 #include <fstream>
 #include <string>
-#include "../daily.h"
-#include "../forecast.h"
+#include "../progress.h"
+
+struct CardFile {
+    std::string data;
+    size_t pos = 0;
+    size_t size() const { return data.size(); }
+    bool seek(size_t offset) { pos = offset; return pos <= size(); }
+    size_t read(uint8_t *p, size_t n) {
+        if (n > size() - pos) return 0;
+        memcpy(p, data.data() + pos, n);
+        pos += n;
+        return n;
+    }
+};
+
+static void checkDeck(const char *path) {
+    std::ifstream file(path, std::ios::binary);
+    CardFile sd{std::string(std::istreambuf_iterator<char>(file), {})};
+    Study study{};
+    Deck &deck = study.deck;
+    uint8_t frame[cardSize];
+    assert(deck.open(sd, false));
+    for (unsigned i=0; i<deck.count; ++i) assert(deck.read(sd, i, frame));
+    assert(!deck.read(sd, deck.count, frame));
+    sd.data.back() ^= 1;
+    assert(!deck.read(sd, deck.count-1, frame));
+    sd.data.back() ^= 1;
+    sd.data[sizeof(DeckHeader)] ^= 1;
+    assert(sd.seek(0) && !deck.open(sd, false));
+    sd.data[sizeof(DeckHeader)] ^= 1;
+    assert(sd.seek(0) && deck.open(sd, false));
+
+    // The initial full pack retains the original frames, then adds the dictionary.
+    assert(deck.count == 3050 && !memcmp(original, deck.entries, sizeof original));
+    CardFile old{sd.data.substr(deck.offset, 60*cardSize)};
+    Deck legacy{};
+    assert(legacy.open(old, true));
+    for (unsigned i=0; i<60; ++i) assert(legacy.read(old, i, frame));
+
+    LegacyState saved{};
+    saved.current = 1;
+    saved.marked = 1;
+    saved.day = 6;
+    saved.lastMorning = 20000;
+    saved.due[0] = UINT32_MAX;
+    saved.due[1] = 7;
+    saved.stage[0] = 2;
+    saved.status = NetworkStatus::Connected;
+    saved.weather.day = saved.attempted = 20000;
+    assert(study.migrate(saved) && study.validHistory());
+    std::swap(deck.entries[1], deck.entries[3049]);
+    assert(study.update(20000, NONE, false));
+    Trainer &t = study.progress.trainer;
+    assert(t.current == 3049 && t.marked && t.due[3049] == 7 && t.day == 6);
+    assert(t.due[0] == UINT32_MAX && t.stage[0] == 2);
+    assert(study.state.weather.day == 20000 && study.state.status == NetworkStatus::Connected);
+    deck.count = 1;
+    assert(study.update(20000, KNOWN, false) && t.current == NO_CARD);
+    deck.count = 3050;
+    assert(study.update(20000, NONE, false) && t.current == 1 && t.due[3049] == 7);
+    for (unsigned i=1; i<deck.count; ++i) {
+        assert(t.current == i && study.update(20000, KNOWN, false));
+    }
+    assert(t.current == NO_CARD && study.validHistory() && study.state.reviews == 3050);
+    assert(study.update(20001, NONE, false) && t.current == NO_CARD && t.day == 7);
+    sd.data.pop_back();
+    assert(sd.seek(0) && !deck.open(sd, false));
+    puts("Original 60 and full 3050: migration, reorder, removal, completion and corruption OK");
+}
 
 static time_t local(int month, int day, int hour) {
     tm t{};
@@ -24,6 +91,7 @@ int main(int argc, char **argv) {
     auto day = calendarAt(spring).day;
     assert(calendarAt(spring - 1).day == day-1);
     Progress s{};
+    s.trainer.count = 60;
     schedule(&s.trainer);
     assert(!advance(s, day, NONE, false));
     assert(advance(s, day, DIFFICULT, false) && s.trainer.marked);
@@ -63,7 +131,9 @@ int main(int argc, char **argv) {
     doc["hourly"]["temperature_2m"][13] = nullptr;
     assert(!parse(day+1, forecast) && forecast.slots[1].degrees == 4);
 
-    if (argc == 2) {
+    if (argc == 3 && std::string(argv[1]) == "--deck") {
+        checkDeck(argv[2]);
+    } else if (argc == 2) {
         std::ifstream file(argv[1]);
         std::string data((std::istreambuf_iterator<char>(file)), {});
         assert(parseForecast(data.data(), data.size(), calendarAt(time(nullptr)).day, forecast));

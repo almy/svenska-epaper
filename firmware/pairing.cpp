@@ -1,4 +1,5 @@
 #include <Arduino.h>
+#include <Preferences.h>
 #include <SD_MMC.h>
 #include <WiFi.h>
 #include <esp_wifi.h>

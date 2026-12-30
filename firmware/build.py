@@ -1,5 +1,4 @@
 """Build the Waveshare V2 first-install image. Never connects to a board."""
-import csv
 import hashlib
 from pathlib import Path
 import shutil
@@ -27,19 +26,6 @@ def label(size, lines):
             raise ValueError(f'Label does not fit: {text}')
         draw.text(pos, text, font=face, anchor='mm', fill=0)
     return im.tobytes()
-
-
-def cards(directory, source, count):
-    with source.open(encoding='utf-8', newline='') as file:
-        words = list(csv.DictReader(file))[:count]
-    if len(words) != count:
-        raise ValueError(f'Incomplete deck: {source}')
-    for i, row in enumerate(words, 1):
-        path = directory / f"{i:02d}-{row['word'].capitalize()}.png"
-        with Image.open(path) as img:
-            if img.mode != '1' or img.size != (200, 200):
-                raise ValueError(f'Expected monochrome 200x200: {path}')
-            yield img.crop((0, 0, 200, 176)).tobytes()  # Drop the sample forecast.
 
 
 def symbol(sky):
@@ -75,18 +61,15 @@ def symbol(sky):
 
 
 def assets():
-    deck = b''.join(cards(HERE / 'study', ROOT / 'dictionary/study.csv', 10))
-    deck += b''.join(cards(ROOT / 'cards', ROOT / 'words.csv', 50))
-    name = hashlib.sha256(deck).hexdigest()[:8]
     with (SKETCH / 'assets.h').open('w') as out:
-        print(f'#define DECK_PATH "/svenska/{name}.bin"', file=out)
         def array(key, data):
             print(f'static const uint8_t {key}[] = {{', file=out)
             for i in range(0, len(data), 32):
                 print(','.join(map(str, data[i:i+32])) + ',', file=out)
             print('};', file=out)
-        array('deck', deck)
-        array('finished', label((200, 176), [(44, '60 / 60', 22), (90, 'Alla klara!', 35), (133, 'All done!', 22)]))
+        array('finished', label((200, 176), [(74, 'Alla klara!', 35), (117, 'All done!', 22)]))
+        array('deckError', label((200, 176), [(65, 'Check microSD', 23), (102, '/svenska/deck.sv1', 17)]))
+        array('saveError', label((200, 176), [(65, 'Check progress', 22), (102, 'Keep original SD', 17)]))
         for key, message in [('setupRow', 'Wi-Fi: USB setup'), ('sdRow', 'Check microSD'),
                              ('offlineRow', 'Forecast unavailable'), ('keyRow', 'Wi-Fi: pair again'),
                              ('errorRow', 'Progress not saved')]:

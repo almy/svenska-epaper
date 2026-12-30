@@ -1,6 +1,6 @@
 #pragma once
 #include <time.h>
-#define DECK_COUNT 60
+#define DECK_COUNT 8192
 #include "trainer.h"
 
 constexpr char stockholm[] = "CET-1CEST,M3.5.0/2,M10.5.0/3";
@@ -39,6 +39,6 @@ static inline bool advance(Progress &s, uint32_t today, Action action, bool offl
     }
     if (!today && offlineTimer && s.lastMorning) ++s.lastMorning;
     // A simultaneous press applies to the visible card, never to a card the user hasn't seen.
-    if (morning && action != NONE) ++s.trainer.day;
+    if (morning && (action != NONE || s.trainer.current == NO_CARD)) ++s.trainer.day;
     return apply(&s.trainer, morning && action == NONE ? MORNING : action);
 }
