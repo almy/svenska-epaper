@@ -39,6 +39,12 @@ class Deck(unittest.TestCase):
             deck.frame(dict(edited, cefr='C2', display_level='~C2'))
         with self.assertRaisesRegex(ValueError, 'whole word'):
             deck.frame(dict(edited, swedish='Bussen kommer.'))
+        split = Image.frombytes('1', (200, 176), deck.frame(dict(edited, highlight_sv='är|igen')))
+        whole = Image.frombytes('1', (200, 176), deck.frame(dict(edited, highlight_sv='är sen igen')))
+        self.assertNotEqual(split.tobytes(), after.tobytes())
+        self.assertNotEqual(split.tobytes(), whole.tobytes())
+        with self.assertRaisesRegex(ValueError, 'whole word'):
+            deck.frame(dict(edited, highlight_sv='igen|är'))
 
     def test_legacy_custom_csv_can_still_use_text_and_png(self):
         row = dict(word='sen', meaning='late', swedish='Bussen är sen.')

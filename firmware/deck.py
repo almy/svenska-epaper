@@ -193,7 +193,7 @@ def release(target, cards):
         'credits/Atkinson-OFL.txt': ROOT / 'fonts/Atkinson-OFL.txt',
         'credits/Nunito-OFL.txt': ROOT / 'fonts/Nunito-OFL.txt',
     }
-    for name in ('ATTRIBUTION.md', 'LICENSE-DATA', 'LICENSE', 'Lucide-LICENSE.txt'):
+    for name in ('ATTRIBUTION.md', 'LICENSE-DATA', 'LICENSE', 'Lucide-LICENSE.txt', 'Icon-LICENSES.txt'):
         files[f'credits/{name}'] = ROOT / 'dictionary/credits' / name
     heading = '## Dictionary attribution and reuse'
     readme = (ROOT / 'dictionary/README.md').read_text(encoding='utf-8')

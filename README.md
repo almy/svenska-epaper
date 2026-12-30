@@ -7,7 +7,7 @@ to keep it on screen and review it sooner.
 
 ![Three illustrated Swedish cards with level labels and sample weather](cards/examples.png)
 
-[**Download all 3,050 illustrated cards and the dictionary (ZIP)**](https://github.com/almy/svenska-epaper/releases/download/deck-v2/Svenska-3050-microSD.zip)
+[**Download all 3,050 illustrated cards and the dictionary (ZIP)**](https://github.com/almy/svenska-epaper/releases/download/deck-v3/Svenska-3050-microSD.zip)
 
 Each card shows a word or phrase, a short English meaning and a bilingual
 example. **B2** is a level from Swedish Kelly. **~B2** is an estimate.

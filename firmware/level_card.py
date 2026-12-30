@@ -71,13 +71,19 @@ def fit(text, width, height, maximum, weight):
 
 
 def paragraph(text, target, swedish):
-    match = re.search(r'(?<!\w)' + re.escape(target) + r'(?!\w)', text, re.IGNORECASE)
-    if not target.strip() or not match:
-        raise ValueError(f'Highlight {target!r} is not a whole word or phrase in {text!r}')
+    # A vertical bar separates the parts of a split phrase, such as "står|ut".
+    spans, position = [], 0
+    for part in target.split('|'):
+        match = re.compile(r'(?<!\w)' + re.escape(part) + r'(?!\w)', re.IGNORECASE).search(text, position)
+        if not part.strip() or not match:
+            raise ValueError(f'Highlight {target!r} is not a whole word or phrase in {text!r}')
+        spans.append(match.span())
+        position = match.end()
     tokens = list(re.finditer(r'\S+', text))
     words = [token.group() for token in tokens]
     normal = 520 if swedish else 420
-    weights = [800 if m.start() < match.end() and m.end() > match.start() else normal for m in tokens]
+    weights = [800 if any(m.start() < end and m.end() > start for start, end in spans) else normal
+               for m in tokens]
     for size in range(19 if swedish else 17, 12, -1):
         faces = [font(size, weight) for weight in weights]
         lengths = [face.getlength(word) for word, face in zip(words, faces)]

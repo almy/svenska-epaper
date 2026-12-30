@@ -24,7 +24,7 @@ ranked entries.
 
 [levels.csv](levels.csv) covers all 3,050 words and phrases, including
 the pilot. For the levels alongside the full meanings and examples, open
-`dictionary.csv` in the [deck ZIP](https://github.com/almy/svenska-epaper/releases/download/deck-v2/Svenska-3050-microSD.zip).
+`dictionary.csv` in the [deck ZIP](https://github.com/almy/svenska-epaper/releases/download/deck-v3/Svenska-3050-microSD.zip).
 `meaning` keeps the full dictionary definition. `gloss` is the shorter
 text that fits beside the drawing.
 
@@ -47,7 +47,8 @@ a meaning in `study.csv`, update the key, definition, example and note
 together. For candidates, edit [examples.csv](examples.csv) and keep the
 word with its `sense_key`. To correct the English gloss for that same
 sense, put the correction in the optional `meaning` column. Leave it
-empty to use the catalog gloss. Don't edit `ranked.csv` directly:
+empty to use the catalog gloss. `definition_sv` still shows the catalog
+definition, which can describe another sense. Don't edit `ranked.csv` directly:
 rebuilding it replaces those edits. A gloss correction doesn't move a
 candidate into the 100 study entries.
 
@@ -56,7 +57,8 @@ candidate into the 100 study entries.
 `example_sv` with `example_en` and rejects missing, duplicate, outdated
 or mismatched entries. It can't tell you whether a translation is right.
 Check the short `gloss` in `levels.csv` and set `highlight_sv` and
-`highlight_en` to exact words or phrases in the updated examples.
+`highlight_en` to exact words or phrases in the updated examples, with
+`|` between the parts of a split phrase.
 The deck builder matches the word and `sense_key` and redraws the
 card. Rebuilding the ranking doesn't overwrite `levels.csv`.
 

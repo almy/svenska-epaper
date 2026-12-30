@@ -5,7 +5,7 @@
 If you have the original 60-card trainer, [upgrade it first](../firmware/README.md#upgrade-an-existing-60-card-v2).
 After that, updating the vocabulary takes one file.
 
-1. [Download the full ZIP](https://github.com/almy/svenska-epaper/releases/download/deck-v2/Svenska-3050-microSD.zip)
+1. [Download the full ZIP](https://github.com/almy/svenska-epaper/releases/download/deck-v3/Svenska-3050-microSD.zip)
    and unzip it, or [build the deck](../README.md#build-the-deck) locally.
 2. Turn off the board and put the FAT32 microSD card in a reader. Back up
    `svenska/deck.sv1` to your computer so you can restore it later.
@@ -29,7 +29,8 @@ Keep one row per word in `my-cards.csv` (UTF-8). To make a shorter deck,
 delete or reorder rows. Keep `deck_card` with its word: it selects the
 drawing. `gloss` is the short meaning on the screen. `highlight_sv` and
 `highlight_en` must each match a word or phrase in the corresponding
-example. The builder redraws the panel from the text every time.
+example. For a split phrase, put `|` between the parts: `står|ut` bolds
+both words in *Hon står alltid ut*. The builder redraws the panel from the text every time.
 
 For a plain text card, leave `deck_card` and `image` blank. Fill in
 `word`, `meaning` and `swedish`. The `english` translation is optional.
@@ -111,5 +112,9 @@ Font licenses: [Nunito](../fonts/Nunito-OFL.txt) and
 The SD drawings include original artwork and adaptations of
 [Lucide 1.94.0](https://lucide.dev/), including icons derived from Feather.
 See the [Lucide and Feather licenses](../dictionary/credits/Lucide-LICENSE.txt).
+Others adapt Noto Emoji, Tabler, Phosphor, Material Design Icons and
+[Game-icons.net](https://game-icons.net) ([licenses and authors](../dictionary/credits/Icon-LICENSES.txt)).
+Claude Opus 5.5 checked the text and drawings on all 3,050 cards and chose
+or drew the replacements.
 GPT-5.6 Luna and Claude Haiku 4.5 prepared the [earlier 200 illustrations](illustrated/). GPT-6.3 Astra
 reviewed the artwork, not the accuracy of the translations.
