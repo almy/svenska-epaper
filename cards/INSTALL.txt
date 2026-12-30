@@ -6,19 +6,30 @@ For a new board or the original 60-card trainer, follow the firmware guide:
 https://github.com/almy/svenska-epaper/tree/main/firmware
 
 1. Turn the board off before removing the FAT32 microSD card.
-2. Back up the existing svenska/deck.sv1 to your computer.
-3. From the extracted ZIP, copy ONLY svenska/deck.sv1 into the card's
-   existing svenska folder. Replace the deck file, not the folder.
+2. Back up the existing svenska/deck.sv1 and levels.bin (if present).
+3. From the extracted ZIP, copy ONLY svenska/deck.sv1 and svenska/levels.bin
+   into the card's existing svenska folder. Replace those files, not the folder.
    Don't format the card or change the review or Wi-Fi files.
 4. Eject the card, put it back in the board and turn the board on.
-   To go back, turn the board off and restore your backup of deck.sv1.
+   To go back, turn the board off and restore both backup files.
 
 Keep your review and Wi-Fi files private. You don't need to flash the
-board or pair it again to change decks.
+board or pair it again to change decks. The level menu requires the updated
+application; update only firmware/build/out/svenska.ino.bin at 0x10000
+following the firmware guide. Never use the first-install image to upgrade:
+it clears progress and pairing.
+
+Tap PWR for the menu, BOOT for the next row, and PWR to choose.
+Choose Beginner (A1-A2), Intermediate (B1-B2), Advanced (C1-C2), or Random.
+The choice is remembered and words are shuffled within it. Reviews and
+bookmarks outside it wait, without being deleted. No input for 15 seconds
+closes the menu without changing anything. Hold PWR for two seconds to
+turn off battery power, including in the menu. Without a matching levels.bin,
+the updated application uses Random.
 
 Open dictionary.csv on your computer. The meaning column keeps the full
 definition and gloss holds the short version on the screen. Only the deck
-file belongs on the card. A label like B2 comes from Swedish Kelly for the
+and levels.bin files belong on the card. A label like B2 comes from Swedish Kelly for the
 headword and part of speech. A tilde (~B2) marks an estimate based on the
 meaning, idiomatic usage and available SVALex evidence (A1 to C1).
 Neither label rates the difficulty of the whole sentence.

@@ -21,6 +21,18 @@ struct State {
     NetworkStatus status;
     uint8_t marked, slot, upgraded;
 };
+static_assert(sizeof(State) == 40, "Keep the studyV2 NVS layout unchanged");
+
+template<class Preferences>
+LevelGroup loadChoice(Preferences &prefs) {
+    uint8_t choice = prefs.getUChar("level", RANDOM);
+    return choice <= RANDOM ? static_cast<LevelGroup>(choice) : RANDOM;
+}
+
+template<class Preferences>
+bool saveChoice(Preferences &prefs, LevelGroup choice) {
+    return choice <= RANDOM && prefs.putUChar("level", choice) == 1;
+}
 
 struct Review {
     uint32_t id, due, stage;
@@ -79,12 +91,16 @@ struct Study {
         return true;
     }
 
-    bool update(uint32_t today, Action press, bool timer) {
+    bool update(uint32_t today, Action press, bool timer, LevelGroup group = RANDOM,
+                uint32_t shuffle = 0, bool choose = false) {
         auto &t = progress.trainer;
         memset(&t, 0, sizeof t);
         t.count = deck.count;
         t.current = NO_CARD;
         t.day = state.day;
+        t.groups = deck.levelsReady ? deck.groups : nullptr;
+        t.group = deck.effectiveGroup(group);
+        t.shuffle = shuffle;
         progress.lastMorning = state.lastMorning;
         for (unsigned i=0; i<deck.count; ++i) {
             uint32_t id = deck.entries[i].id;
@@ -96,12 +112,17 @@ struct Study {
             if (state.current == id) t.current = i;
         }
         unsigned previous = t.current;
-        if (previous == NO_CARD) {
+        if (choose || previous == NO_CARD || !eligible(&t, previous)) {
             // Newly added words after completion, or the displayed word was removed.
             // Do not apply a button press to a word that hasn't been shown yet.
+            t.current = NO_CARD;
             advance(progress, today, NONE, timer);
+            t.current = previous;
             t.current = next_card(&t);
-            schedule(&t);
+            t.marked = t.current == previous && previous != NO_CARD ? state.marked : false;
+            if (t.current != NO_CARD && t.stage[t.current] == 0 && t.due[t.current] &&
+                t.due[t.current] != UINT32_MAX) t.marked = true;
+            if (t.current != previous && !t.marked) schedule(&t);
         } else {
             t.marked = state.marked;
             advance(progress, today, press, timer);
@@ -115,3 +136,18 @@ struct Study {
         return !state.current || remember(state.current, t.due[t.current], t.stage[t.current]);
     }
 };
+
+template<class Preferences, class ReadHistory>
+bool restoreState(Preferences &prefs, Study &study, State &before, ReadHistory readHistory) {
+    if (prefs.isKey("studyV2")) {
+        if (prefs.getBytesLength("studyV2") != sizeof before ||
+            prefs.getBytes("studyV2", &before, sizeof before) != sizeof before) return false;
+        study.state = before;
+        return readHistory(study);
+    }
+    if (!prefs.isKey("study60")) return true;
+    LegacyState old;
+    return prefs.getBytesLength("study60") == sizeof old &&
+           prefs.getBytes("study60", &old, sizeof old) == sizeof old &&
+           study.migrate(old) && study.validHistory();
+}

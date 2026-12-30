@@ -4,6 +4,8 @@
 #include <WiFi.h>
 #include <driver/rtc_io.h>
 #include <esp_sleep.h>
+#include <esp_random.h>
+#include <freertos/semphr.h>
 #include "clock.h"
 #include "progress.h"
 #include "assets.h"
@@ -17,6 +19,7 @@ namespace {
 constexpr gpio_num_t boot = GPIO_NUM_0, interrupt = GPIO_NUM_5, battery = GPIO_NUM_17;
 constexpr gpio_num_t power = GPIO_NUM_18, panelOff = GPIO_NUM_6, audioOff = GPIO_NUM_42;
 constexpr char deckPath[] = "/svenska/deck.sv1";
+constexpr char levelsPath[] = "/svenska/levels.bin";
 constexpr char legacyPath[] = "/svenska/07d478bd.bin";
 constexpr const char *slots[] = {"/svenska/review0.bin", "/svenska/review1.bin"};
 static_assert(sizeof symbols == 7 * 24 * 3 && sizeof temperatures == 121 * 24 * 5);
@@ -32,17 +35,77 @@ bool readHistory(Study &study) {
 }
 
 bool loadState(Preferences &prefs, Study &study, State &before) {
-    if (prefs.isKey("studyV2")) {
-        if (prefs.getBytesLength("studyV2") != sizeof before ||
-            prefs.getBytes("studyV2", &before, sizeof before) != sizeof before) return false;
-        study.state = before;
-        return readHistory(study);
+    return restoreState(prefs, study, before, readHistory);
+}
+
+void powerOff() {
+    gpio_set_level(battery, 0);
+    delay(200);
+    // USB may keep the processor alive after the battery latch is off.
+    gpio_set_level(battery, 1);
+}
+
+struct MenuRefresh {
+    SemaphoreHandle_t done;
+    const char *error = nullptr;
+};
+
+void refreshMenu(void *context) {
+    auto &refresh = *static_cast<MenuRefresh *>(context);
+    refresh.error = screen_refresh(0);
+    xSemaphoreGive(refresh.done);
+    vTaskDelete(nullptr);
+}
+
+bool selectLevel(LevelGroup &choice) {
+    LevelMenu menu{};
+    menu.choice = choice;
+    menu.active = millis();
+    // Buttons held during startup must be released before they count as a tap.
+    menu.boot = {digitalRead(boot) == LOW, digitalRead(boot) == LOW, true, millis(), millis()};
+    menu.power = {digitalRead(power) == LOW, digitalRead(power) == LOW, false, millis(), millis()};
+    MenuRefresh refresh{xSemaphoreCreateBinary()};
+    if (!refresh.done) {
+        Serial.println("ERROR: cannot allocate menu refresh");
+        return false;
     }
-    if (!prefs.isKey("study60")) return true;
-    LegacyState old;
-    return prefs.getBytesLength("study60") == sizeof old &&
-           prefs.getBytes("study60", &old, sizeof old) == sizeof old &&
-           study.migrate(old) && study.validHistory();
+    bool drawing = false, redraw = true, chosen = false, closed = false;
+    while (!closed || drawing) {
+        if (drawing && xSemaphoreTake(refresh.done, 0) == pdTRUE) {
+            drawing = false;
+            if (refresh.error) {
+                Serial.print(refresh.error);
+                closed = true;
+                chosen = false;
+            }
+        }
+        if (!closed) {
+            MenuEvent event = poll_menu(&menu, digitalRead(boot) == LOW, digitalRead(power) == LOW, millis());
+            if (event == MENU_POWER_OFF) {
+                powerOff();
+                closed = true;
+            } else if (event == MENU_CHOOSE) {
+                chosen = true;
+                closed = true;
+            } else if (event == MENU_TIMEOUT) closed = true;
+            else if (event == MENU_REDRAW) redraw = true;
+        }
+        if (!closed && !drawing && redraw) {
+            memcpy(screen_buffer(), levelMenus + unsigned(menu.choice) * 5000, 5000);
+            // Keep sampling PWR during the blocking e-paper refresh.
+            if (xTaskCreate(refreshMenu, "level display", 4096, &refresh, 1, nullptr) != pdPASS) {
+                Serial.println("ERROR: cannot start menu refresh");
+                closed = true;
+            } else {
+                drawing = true;
+                redraw = false;
+            }
+        }
+        delay(5);
+    }
+    vSemaphoreDelete(refresh.done);
+    if (chosen) choice = menu.choice;
+    return chosen;
 }
 
 bool saveState(Preferences &prefs, Study &study, const State &before) {
@@ -151,14 +214,13 @@ void runTrainer() {
         rtc_gpio_deinit(pin);
         pinMode(pin, INPUT_PULLUP);
     }
+    bool menuRequested = false;
     if (wake & (1ULL << power)) {
-        while (!digitalRead(power) && millis() < 2000) delay(10);
+        uint32_t started = millis();
+        while (!digitalRead(power) && millis() - started < 2000) delay(5);
         if (!digitalRead(power)) {
-            gpio_set_level(battery, 0);
-            delay(200);
-            // USB power can keep the processor alive even when the battery latch is off.
-            gpio_set_level(battery, 1);
-        }
+            powerOff();
+        } else menuRequested = true;
     }
     Action press = wake & (1ULL << boot) ? readPress() : NONE;
     Serial.begin(115200);
@@ -182,6 +244,10 @@ void runTrainer() {
         if (sd) {
             study->state.upgraded = !legacy;
             Serial.printf("SD: %u cards, %s\n", unsigned(study->deck.count), legacy ? legacyPath : deckPath);
+            File levels = SD_MMC.open(levelsPath, FILE_READ);
+            if (!levels || !study->deck.openLevels(levels))
+                Serial.println("WARN: missing or invalid levels.bin; using Random");
+            levels.close();
         }
     }
     if (!mounted) Serial.println("ERROR: microSD unavailable");
@@ -213,11 +279,29 @@ void runTrainer() {
     uint8_t *frame = screen_buffer();
     unsigned index = NO_CARD;
     if (sd) {
-        storage = study->update(calendar.day, press, timer);
-        index = study->progress.trainer.current;
+        LevelGroup choice = study->deck.effectiveGroup(loadChoice(prefs));
+        uint32_t shuffle = esp_random() | 1u;
+        storage = study->update(calendar.day, press, timer, choice, shuffle);
         if (!storage) Serial.println("ERROR: review storage full");
-        else if (index == NO_CARD) memcpy(frame, finished, cardSize);
-        else if (!study->deck.read(file, index, frame)) {
+        if (storage && menuRequested && selectLevel(choice)) {
+            LevelGroup effective = study->deck.effectiveGroup(choice);
+            if (effective != choice) Serial.println("WARN: selected group unavailable; using Random");
+            choice = effective;
+            storage = study->update(calendar.day, NONE, false, choice, esp_random() | 1u, true);
+            if (!storage) Serial.println("ERROR: review storage full");
+            if (storage) {
+                storage = saveState(prefs, *study, before);
+                if (storage) {
+                    before = state;
+                    storage = saveChoice(prefs, choice);
+                    if (!storage) Serial.println("ERROR: level choice write failed");
+                } else Serial.println("ERROR: progress write failed");
+            }
+        }
+        index = study->progress.trainer.current;
+        if (storage && index == NO_CARD)
+            memcpy(frame, study->deck.effectiveGroup(choice) == RANDOM ? finished : groupFinished, cardSize);
+        else if (storage && !study->deck.read(file, index, frame)) {
             Serial.printf("ERROR: SD card image %u missing or corrupt\n", index);
             sd = false;
         }

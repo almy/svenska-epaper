@@ -24,6 +24,29 @@ ENTRY = struct.Struct('<II')
 FRAME = 25 * 176
 
 
+def word_id(row):
+    word = unicodedata.normalize('NFC', ' '.join(row['word'].split()).casefold())
+    return crc32(word.encode())
+
+
+def pack_levels(cards, target):
+    index = bytearray()
+    for row in cards:
+        level = row.get('cefr', '')
+        if level not in ('A1', 'A2', 'B1', 'B2', 'C1', 'C2'):
+            # Old/custom CSVs without levels remain usable in Random mode.
+            target.unlink(missing_ok=True)
+            print('WARN: missing CEFR levels; this deck uses Random')
+            return
+        index.extend(ENTRY.pack(word_id(row), 'ABC'.index(level[0])))
+    staged = target.with_suffix('.tmp')
+    try:
+        staged.write_bytes(HEADER.pack(b'SVL1', len(cards), crc32(index)) + index)
+        staged.replace(target)
+    finally:
+        staged.unlink(missing_ok=True)
+
+
 def rows(path):
     with path.open(encoding='utf-8-sig', newline='') as file:
         yield from csv.DictReader(file)
@@ -158,8 +181,8 @@ def pack(cards, target):
         with staged.open('wb') as out:
             out.seek(HEADER.size + len(cards) * ENTRY.size)
             for row in cards:
-                word = unicodedata.normalize('NFC', ' '.join(row['word'].split()).casefold())
-                key = crc32(word.encode())
+                word = row['word']
+                key = word_id(row)
                 if not key or key in seen:
                     raise ValueError(f'Missing, duplicate or colliding word: {word}')
                 seen.add(key)
@@ -174,6 +197,7 @@ def pack(cards, target):
         staged.replace(target)
     finally:
         staged.unlink(missing_ok=True)
+    pack_levels(cards, target.with_name('levels.bin'))
 
 
 def export(cards, file):
@@ -186,6 +210,7 @@ def release(target, cards):
     archive = BUILD / 'Svenska-3050-microSD.zip'
     files = {
         'svenska/deck.sv1': target,
+        'svenska/levels.bin': target.with_name('levels.bin'),
         'INSTALL.txt': ROOT / 'cards/INSTALL.txt',
         'credits/Atkinson-OFL.txt': ROOT / 'fonts/Atkinson-OFL.txt',
         'credits/Nunito-OFL.txt': ROOT / 'fonts/Nunito-OFL.txt',

@@ -38,7 +38,22 @@ typedef struct {
     uint8_t stage[COUNT];
     uint16_t current, count;
     bool marked;
+    const uint8_t *groups;
+    uint8_t group;
+    uint32_t shuffle;
 } Trainer;
+
+static bool eligible(const Trainer *t, unsigned i) {
+    return i < t->count && (!t->groups || t->group == 3 || t->groups[i] == t->group);
+}
+
+static uint32_t shuffled_rank(const Trainer *t, unsigned i) {
+    if (!t->shuffle) return i;
+    uint32_t x = t->shuffle + i * 0x9e3779b9u;
+    x = (x ^ (x >> 16)) * 0x85ebca6bu;
+    x = (x ^ (x >> 13)) * 0xc2b2ae35u;
+    return x ^ (x >> 16);
+}
 
 static void schedule(Trainer *t) {
     static const uint8_t intervals[] = {3, 7, 14, 30};
@@ -51,19 +66,21 @@ static void schedule(Trainer *t) {
 static unsigned next_card(const Trainer *t) {
     unsigned fresh = NO_CARD, review = NO_CARD, earliest = NO_CARD;
     for (unsigned i=0; i<t->count; i++) {
-        if (i == t->current || t->due[i] == UINT32_MAX) continue;
+        if (!eligible(t, i) || i == t->current || t->due[i] == UINT32_MAX) continue;
         if (!t->due[i]) {
-            if (fresh == NO_CARD) fresh = i;
+            if (fresh == NO_CARD || shuffled_rank(t, i) < shuffled_rank(t, fresh)) fresh = i;
             continue;
         }
-        if (earliest == NO_CARD || t->due[i] < t->due[earliest]) earliest = i;
-        if (t->due[i] <= t->day && (review == NO_CARD || t->due[i] < t->due[review])) review = i;
+        if (earliest == NO_CARD || t->due[i] < t->due[earliest] ||
+            (t->due[i] == t->due[earliest] && shuffled_rank(t, i) < shuffled_rank(t, earliest))) earliest = i;
+        if (t->due[i] <= t->day && (review == NO_CARD || t->due[i] < t->due[review] ||
+            (t->due[i] == t->due[review] && shuffled_rank(t, i) < shuffled_rank(t, review)))) review = i;
     }
     // Give a marked card an intervening word, and keep introducing new vocabulary.
     if (review != NO_CARD && (fresh == NO_CARD || !(t->day & 1))) return review;
     if (fresh != NO_CARD) return fresh;
     if (earliest != NO_CARD) return earliest;
-    return t->current == NO_CARD || t->due[t->current] == UINT32_MAX ? NO_CARD : t->current;
+    return !eligible(t, t->current) || t->due[t->current] == UINT32_MAX ? NO_CARD : t->current;
 }
 
 static bool apply(Trainer *t, Action action) {

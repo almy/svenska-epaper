@@ -15,6 +15,30 @@ OUT = BUILD / 'out'
 TARGET = 'esp32:esp32:esp32s3:FlashSize=8M,PSRAM=opi,FlashMode=qio,PartitionScheme=default_8MB,USBMode=hwcdc,CDCOnBoot=cdc'
 
 
+def bands(selected):
+    """Approved three-groups mockup, with only the highlighted row changed."""
+    im = Image.new('L', (200, 200), 255)
+    draw = ImageDraw.Draw(im)
+
+    def face(size, weight):
+        font = ImageFont.truetype(str(ROOT / 'fonts/Nunito.ttf'), size)
+        font.set_variation_by_axes([weight])
+        return font
+
+    for k, (name, level) in enumerate([('Beginner', 'A1–A2'), ('Intermediate', 'B1–B2'),
+                                       ('Advanced', 'C1–C2'), ('Random', 'A1–C2')]):
+        y = 8 + k * 41
+        on = k == selected
+        draw.rounded_rectangle((8, y, 191, y + 35), 7, fill=0 if on else 255, outline=0, width=2)
+        color = 255 if on else 0
+        draw.text((18, y + 17), name, font=face(17, 800), fill=color, anchor='lm')
+        draw.text((182, y + 18), level, font=face(14, 600), fill=color, anchor='rm')
+    draw.line((0, 175, 200, 175), fill=0)
+    draw.text((8, 188), 'BOOT next', font=face(14, 700), fill=0, anchor='lm')
+    draw.text((192, 188), 'PWR choose', font=face(14, 700), fill=0, anchor='rm')
+    return im.point(lambda p: 255 if p >= 140 else 0, '1')
+
+
 def label(size, lines):
     im = Image.new('1', size, 1)
     draw = ImageDraw.Draw(im)
@@ -69,6 +93,8 @@ def assets():
                 print(','.join(map(str, data[i:i+32])) + ',', file=out)
             print('};', file=out)
         array('finished', label((200, 176), [(74, 'Alla klara!', 35), (117, 'All done!', 22)]))
+        array('groupFinished', label((200, 176), [(65, 'Group complete', 23), (105, 'PWR: change level', 18)]))
+        array('levelMenus', b''.join(bands(i).tobytes() for i in range(4)))
         array('deckError', label((200, 176), [(65, 'Check microSD', 23), (102, '/svenska/deck.sv1', 17)]))
         array('saveError', label((200, 176), [(65, 'Check progress', 22), (102, 'Keep original SD', 17)]))
         for key, message in [('setupRow', 'Wi-Fi: USB setup'), ('sdRow', 'Check microSD'),
@@ -86,7 +112,7 @@ def assets():
 def main():
     cli = shutil.which('arduino-cli') or '/Applications/Arduino IDE.app/Contents/Resources/app/lib/backend/resources/arduino-cli'
     SKETCH.mkdir(parents=True, exist_ok=True)
-    for path in [SHARED / 'trainer.h', SHARED / 'panel.h', HERE / 'partitions.csv',
+    for path in [SHARED / 'trainer.h', SHARED / 'menu.h', SHARED / 'panel.h', HERE / 'partitions.csv',
                  *HERE.glob('*.h'), *HERE.glob('*.cpp'), *HERE.glob('*.c'), HERE / 'svenska.ino']:
         shutil.copyfile(path, SKETCH / path.name)
     assets()

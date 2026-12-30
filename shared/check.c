@@ -1,6 +1,7 @@
 #include <assert.h>
 #include <stdio.h>
 #include "trainer.h"
+#include "menu.h"
 
 static void down(Button *b, uint32_t at) {
     assert(poll_button(b,true,at)==NONE);
@@ -44,5 +45,25 @@ int main(void) {
         assert(apply(&t,KNOWN));
     }
     assert(t.current==NO_CARD && !apply(&t,MORNING) && !apply(&t,KNOWN));
+    LevelMenu menu={.choice=RANDOM};
+    assert(poll_menu(&menu,true,false,100)==MENU_WAIT);
+    assert(poll_menu(&menu,true,false,131)==MENU_WAIT);
+    assert(poll_menu(&menu,false,false,200)==MENU_WAIT);
+    assert(poll_menu(&menu,false,false,231)==MENU_REDRAW && menu.choice==BEGINNER);
+    assert(poll_menu(&menu,false,true,300)==MENU_WAIT);
+    assert(poll_menu(&menu,false,true,331)==MENU_WAIT);
+    assert(poll_menu(&menu,false,false,400)==MENU_WAIT);
+    assert(poll_menu(&menu,false,false,431)==MENU_CHOOSE);
+    menu=(LevelMenu){.choice=ADVANCED,.active=UINT32_MAX-100};
+    assert(poll_menu(&menu,false,false,14898)==MENU_WAIT);
+    assert(poll_menu(&menu,false,false,14899)==MENU_TIMEOUT && menu.choice==ADVANCED);
+    menu=(LevelMenu){0};
+    assert(poll_menu(&menu,false,true,100)==MENU_WAIT);
+    assert(poll_menu(&menu,false,true,131)==MENU_WAIT);
+    assert(poll_menu(&menu,false,true,2099)==MENU_WAIT);
+    assert(poll_menu(&menu,false,true,2100)==MENU_POWER_OFF);
+    assert(poll_menu(&menu,false,false,2200)==MENU_WAIT);
+    assert(poll_menu(&menu,false,false,2231)==MENU_WAIT);
     puts("Button thresholds, bounce, rollover, difficult, reviews and exhaustion: OK");
+    puts("Menu wrap, choose, idle timeout, rollover and PWR hold: OK");
 }

@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <cstring>
 #include "daily.h"
+#include "menu.h"
 
 constexpr size_t cardSize = 25 * 176;
 struct DeckHeader {
@@ -68,6 +69,36 @@ struct Deck {
     Entry entries[COUNT];
     uint32_t ids[COUNT];
     uint32_t count, offset;
+    uint8_t groups[COUNT];
+    bool levelsReady;
+
+    template<class File>
+    bool openLevels(File &file) {
+        levelsReady = false;
+        DeckHeader h;
+        if (!readBlocks(file, &h, sizeof h) || memcmp(h.magic, "SVL1", 4) ||
+            h.count != count || file.size() != sizeof h + count * sizeof(Entry)) return false;
+        uint32_t crc = UINT32_MAX;
+        for (unsigned i=0; i<count; ++i) {
+            Entry entry;
+            if (!readBlocks(file, &entry, sizeof entry) || entry.id != entries[i].id || entry.checksum > 2)
+                return false;
+            groups[i] = entry.checksum;
+            const auto *p = reinterpret_cast<const uint8_t *>(&entry);
+            for (size_t n=0; n<sizeof entry; ++n) {
+                crc ^= p[n];
+                for (int bit=0; bit<8; ++bit) crc = (crc >> 1) ^ (crc & 1 ? 0xedb88320u : 0);
+            }
+        }
+        levelsReady = ~crc == h.checksum;
+        return levelsReady;
+    }
+
+    LevelGroup effectiveGroup(LevelGroup group) const {
+        if (levelsReady && group < RANDOM &&
+            std::find(groups, groups + count, uint8_t(group)) != groups + count) return group;
+        return RANDOM;
+    }
 
     template<class File>
     bool open(File &file, bool legacy) {

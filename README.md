@@ -5,6 +5,13 @@ Every morning at 06:00 Stockholm time, a Swedish flashcard appears on your
 Tap **BOOT** to mark the word as known and move on. Hold for two seconds
 to keep it on screen and review it sooner.
 
+Tap **PWR** to select Beginner (A1–A2), Intermediate (B1–B2),
+Advanced (C1–C2), or Random (all levels). Tap **BOOT** to move through
+the menu and **PWR** to choose. Words are shuffled within your choice,
+which is remembered for the next morning and after restart.
+This needs the [updated application](firmware/README.md#upgrade-an-existing-60-card-v2)
+and `levels.bin` alongside the deck; the existing published ZIP predates the menu.
+
 ![Three illustrated Swedish cards with level labels and sample weather](cards/examples.png)
 
 [**Download all 3,050 illustrated cards and the dictionary (ZIP)**](https://github.com/almy/svenska-epaper/releases/download/deck-v3/Svenska-3050-microSD.zip)
@@ -15,7 +22,8 @@ These labels describe the word, not the difficulty of the sentence.
 The bottom row stays free for live weather.
 
 Already using `deck.sv1`? Turn the board off, back up your deck and copy
-**only `svenska/deck.sv1`** from the ZIP to your microSD card. Keep the
+**only `svenska/deck.sv1`** from the published ZIP to your microSD card. For
+the level menu, build locally and also copy `svenska/levels.bin`. Keep the
 rest of the folder intact. [Step-by-step instructions](cards/README.md#change-words-without-reflashing).
 The ZIP contains no firmware.
 
@@ -43,7 +51,9 @@ firmware/.venv/bin/python -m pip install -r firmware/requirements.txt
 firmware/.venv/bin/python firmware/deck.py
 ```
 
-The last command builds `firmware/build/sd/svenska/deck.sv1`.
+The last command builds `firmware/build/sd/svenska/deck.sv1` and
+`firmware/build/sd/svenska/levels.bin`. Copy both into the card's existing
+`svenska` folder when using the updated application.
 Add `--study-only` for the 100 study entries and 50 pilot cards, all
 illustrated. The full deck adds 2,900 suggestions reviewed by AI, not
 certified by a Swedish teacher. [Browse the levels](dictionary/levels.csv).

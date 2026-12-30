@@ -17,6 +17,106 @@ struct CardFile {
     }
 };
 
+struct SavedPreferences {
+    std::string blob;
+    uint8_t choice = RANDOM;
+    bool isKey(const char *key) { return std::string(key) == "studyV2" && !blob.empty(); }
+    size_t getBytesLength(const char *) { return blob.size(); }
+    size_t getBytes(const char *, void *out, size_t n) {
+        if (blob.size() != n) return 0;
+        memcpy(out, blob.data(), n);
+        return n;
+    }
+    uint8_t getUChar(const char *, uint8_t) { return choice; }
+    size_t putUChar(const char *, uint8_t value) { choice = value; return 1; }
+};
+
+static void checkGroups() {
+    Study study{};
+    auto &deck = study.deck;
+    deck.count = 6;
+    Entry entries[6];
+    for (unsigned i=0; i<6; ++i) {
+        deck.entries[i].id = i + 1;
+        entries[i] = {i + 1, i / 2};
+    }
+    DeckHeader h{{'S','V','L','1'}, 6, checksum(entries, sizeof entries)};
+    CardFile levels{std::string(reinterpret_cast<char *>(&h), sizeof h) +
+                    std::string(reinterpret_cast<char *>(entries), sizeof entries)};
+    assert(deck.openLevels(levels));
+    bool seen[2]{};
+    for (uint32_t seed=1; seed<=40; ++seed) {
+        Study fresh{};
+        fresh.deck = deck;
+        assert(fresh.update(20000, NONE, false, INTERMEDIATE, seed));
+        unsigned i = fresh.progress.trainer.current;
+        assert(i == 2 || i == 3);
+        seen[i-2] = true;
+        assert(fresh.update(20001, NONE, false, INTERMEDIATE, seed+1));
+        assert(fresh.progress.trainer.current >= 2 && fresh.progress.trainer.current <= 3);
+    }
+    assert(seen[0] && seen[1]);
+    study.state.day = 2;
+    study.state.current = 1;
+    study.state.marked = 1;
+    assert(study.remember(1, 1, 0));
+    assert(study.update(20000, NONE, false, INTERMEDIATE, 17, true));
+    assert(study.find(1)->due == 1 && study.find(1)->stage == 0);
+    assert(study.update(20000, KNOWN, false, INTERMEDIATE, 21));
+    assert(study.update(20000, KNOWN, false, INTERMEDIATE, 30));
+    assert(study.progress.trainer.current == NO_CARD && study.find(1)->due == 1);
+    assert(study.update(20000, NONE, false, BEGINNER, 23, true));
+    assert(study.state.current == 1 && study.state.marked && study.find(1)->stage == 0);
+    assert(study.validHistory());
+    Study single = study;
+    single.deck.count = 1;
+    assert(single.update(20000, NONE, false, BEGINNER, 25, true));
+    assert(single.state.current == 1 && single.state.marked && single.find(1)->due == 1);
+    Study morning = study;
+    assert(morning.update(20002, NONE, false, ADVANCED, 29));
+    assert(morning.state.day == 4 && morning.find(1)->due == 1);
+    assert(morning.update(20002, NONE, false, BEGINNER, 30, true));
+    assert(morning.state.current == 1 && morning.state.marked);
+
+    SavedPreferences prefs;
+    State before{};
+    State old = study.state;
+    old.marked = 1;
+    prefs.blob.assign(reinterpret_cast<char *>(&old), sizeof old);
+    Study restored{};
+    restored.deck = deck;
+    memcpy(restored.history, study.history, sizeof study.history);
+    assert(loadChoice(prefs) == RANDOM && saveChoice(prefs, ADVANCED));
+    assert(restoreState(prefs, restored, before, [](Study &s) { return s.validHistory(); }));
+    assert(!memcmp(&old, &restored.state, sizeof old) && loadChoice(prefs) == ADVANCED);
+    assert(restored.update(20000, NONE, false, ADVANCED, 27));
+    assert(restored.progress.trainer.current >= 4 && restored.progress.trainer.current <= 5);
+    assert(restored.find(1)->due == study.find(1)->due);
+    prefs.blob.pop_back();
+    assert(!restoreState(prefs, restored, before, [](Study &s) { return s.validHistory(); }));
+    prefs.choice = 99;
+    assert(loadChoice(prefs) == RANDOM);
+
+    levels.seek(0);
+    levels.data.back() ^= 1;
+    assert(!deck.openLevels(levels) && deck.effectiveGroup(BEGINNER) == RANDOM);
+    levels.data.clear();
+    levels.seek(0);
+    assert(!deck.openLevels(levels));
+    study.deck.levelsReady = false;
+    assert(study.update(20000, NONE, false, ADVANCED, 31, true));
+    assert(study.progress.trainer.current < 6);
+    entries[5].id = 100; // Valid checksum, but missing an ID from this deck.
+    h.checksum = checksum(entries, sizeof entries);
+    levels = {std::string(reinterpret_cast<char *>(&h), sizeof h) +
+              std::string(reinterpret_cast<char *>(entries), sizeof entries)};
+    assert(!deck.openLevels(levels));
+    deck.levelsReady = true;
+    memset(deck.groups, BEGINNER, 6);
+    assert(deck.effectiveGroup(ADVANCED) == RANDOM);
+    puts("Level index, group shuffle, waiting reviews, choice and studyV2 compatibility: OK");
+}
+
 static void checkDeck(const char *path, unsigned count) {
     std::ifstream file(path, std::ios::binary);
     CardFile sd{std::string(std::istreambuf_iterator<char>(file), {})};
@@ -87,6 +187,7 @@ static time_t local(int month, int day, int hour) {
 }
 
 int main(int argc, char **argv) {
+    checkGroups();
     setenv("TZ", stockholm, 1);
     tzset();
     auto spring = local(3, 28, 6), fall = local(10, 24, 6);

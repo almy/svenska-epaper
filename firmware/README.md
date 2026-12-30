@@ -34,7 +34,7 @@ storage (NVS), including Wi-Fi pairing and progress.** Never use this image
 to upgrade a paired board. Back up the board first if you want to restore
 its current firmware later.
 
-1. Copy `firmware/build/sd/svenska/deck.sv1` to `/svenska/deck.sv1` on a
+1. Copy `firmware/build/sd/svenska/deck.sv1` and `levels.bin` to `/svenska/` on a
    FAT32 microSD card. Create the `svenska` folder if needed.
 2. Eject the card and insert it with the board off.
 3. Hold BOOT while connecting the V2 over USB, then release it to enter
@@ -49,13 +49,18 @@ wait for the script to prompt you before reconnecting.
 
 ## Upgrade an existing 60-card V2
 
+These same application-only steps also update a V2 already using `deck.sv1`
+to add the level menu. Its existing `studyV2` progress, current word,
+bookmarks and Wi-Fi pairing stay intact. The initial choice is Random.
+
 [Build the firmware and deck](#build-without-installing) first.
 **Keep the original microSD and flash only the application at `0x10000`.**
 This preserves the bootloader, partitions and NVS on the original layout
 (`d2c6815` in this repository, `cb09f75` in the migration code).
 
 1. Turn off the board and put its FAT32 microSD card in a reader. Copy
-   only `firmware/build/sd/svenska/deck.sv1` into the existing `svenska`
+   only `firmware/build/sd/svenska/deck.sv1` and
+   `firmware/build/sd/svenska/levels.bin` into the existing `svenska`
    folder. **Don't format the card, replace the folder or delete other files.**
    Eject the card and put it back in the V2.
 2. Hold BOOT while connecting the V2 over USB, then release it. Check
@@ -64,8 +69,9 @@ This preserves the bootloader, partitions and NVS on the original layout
        ~/Library/Arduino15/packages/esp32/tools/esptool_py/5.1.0/esptool --chip esp32s3 --port /dev/cu.usbmodem101 write-flash 0x10000 firmware/build/out/svenska.ino.bin
 
 3. Turn the board off and back on with BOOT released. Wait for the USB
-   pairing window to close without pairing again. The board imports your
-   progress from `study60` and keeps the original record. With the full
+   pairing window to close without pairing again. The original trainer imports
+   progress from `study60` and keeps that record. A board already using
+   `deck.sv1` loads its unchanged `studyV2` record. With the full
    deck, look for `SV1 DISPLAY OK: SD, index … of 3050 cards` in the startup log.
 
 The board can fall back to `07d478bd.bin` only until it first loads
@@ -80,8 +86,28 @@ usually after another word. Wait for the screen to finish refreshing
 before pressing again. Restart with the same microSD card to keep your
 progress and bookmark.
 
+Tap **PWR** to open the level menu. Tap **BOOT** to move to the next row
+(it wraps), then tap **PWR** to choose and show a card straight away.
+The rows are Beginner (A1–A2, 1,514 cards), Intermediate (B1–B2, 1,104),
+Advanced (C1–C2, 432), and Random (all 3,050). Estimates count too.
+These counts describe the full deck; custom decks may have fewer cards.
+
+The menu closes after 15 seconds without input and keeps your previous
+choice and word. Random is the starting choice. Your selection is saved
+across sleep and restart, and the 06:00 card follows it. New words are
+shuffled within the group, rather than shown in deck order; reviews keep
+their due-date priority, with shuffled ties. Reviews and bookmarks from
+other groups wait until you choose a group that includes them. Nothing is
+deleted. Finishing one group shows “Group complete”, not “All done”.
+
+The menu needs `/svenska/levels.bin` from the same build as the deck.
+If it is missing, corrupt, or does not cover every word, the trainer logs
+a warning and uses Random. Selecting an empty group also uses Random.
+Restore both deck files to enable the groups again; don't reset progress.
+
 To turn off battery power while the board sleeps, hold **PWR** for two
-seconds. A connected USB cable can still power the board.
+seconds. This also works while the menu is open or refreshing.
+A connected USB cable can still power the board.
 
 ### When the card changes
 

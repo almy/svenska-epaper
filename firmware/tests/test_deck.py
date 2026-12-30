@@ -10,9 +10,37 @@ from PIL import Image
 
 import deck
 import level_card
+import build
+from zlib import crc32
 
 
 class Deck(unittest.TestCase):
+    def test_level_index_uses_ids_and_cefr_including_estimates(self):
+        cards = list(deck.dictionary(True))
+        counts = [0, 0, 0]
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'levels.bin'
+            deck.pack_levels(cards, path)
+            data = path.read_bytes()
+            magic, count, crc = deck.HEADER.unpack_from(data)
+            self.assertEqual((magic, count, crc), (b'SVL1', 3050, crc32(data[12:])))
+            for i, row in enumerate(cards):
+                key, group = deck.ENTRY.unpack_from(data, 12 + i * 8)
+                self.assertEqual((key, group), (deck.word_id(row), 'ABC'.index(row['cefr'][0])))
+                counts[group] += 1
+            self.assertEqual(counts, [1514, 1104, 432])
+            deck.pack_levels([dict(word='custom')], path)
+            self.assertFalse(path.exists())
+
+    def test_menu_assets_are_full_one_bit_frames(self):
+        frames = [build.bands(i) for i in range(4)]
+        self.assertEqual(len({im.tobytes() for im in frames}), 4)
+        for selected, image in enumerate(frames):
+            self.assertEqual((image.mode, image.size, len(image.tobytes())), ('1', (200, 200), 5000))
+            for row in range(4):
+                self.assertEqual(image.getpixel((12, 8 + row * 41 + 17)), 0 if row == selected else 255)
+            self.assertEqual(image.crop((0, 175, 200, 200)), frames[0].crop((0, 175, 200, 200)))
+
     def test_study_deck_and_full_deck_share_the_illustrations(self):
         study = list(deck.dictionary(False))
         full = list(deck.dictionary(True))
@@ -66,8 +94,9 @@ class Deck(unittest.TestCase):
             deck.release(target, cards)
             with ZipFile(next(Path(tmp).glob('*.zip'))) as archive:
                 self.assertEqual(archive.read('svenska/deck.sv1'), target.read_bytes())
+                self.assertEqual(archive.read('svenska/levels.bin'), (folder / 'levels.bin').read_bytes())
                 self.assertEqual([p for p in archive.namelist() if not p.startswith('credits/')],
-                                 ['svenska/deck.sv1', 'INSTALL.txt', 'dictionary.csv'])
+                                 ['svenska/deck.sv1', 'svenska/levels.bin', 'INSTALL.txt', 'dictionary.csv'])
                 saved = csv.DictReader(io.StringIO(archive.read('dictionary.csv').decode('utf-8')))
                 self.assertEqual(list(saved), cards)
                 self.assertIn(b'Feather', archive.read('credits/Lucide-LICENSE.txt'))
