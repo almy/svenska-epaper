@@ -59,13 +59,13 @@ def kindle_index(path):
     return index
 
 
-def eligible(svalex, kindle, pilot):
+def eligible(svalex, kindle, excluded):
     with svalex.open(encoding='utf-8') as f:
         for row in csv.DictReader(f, delimiter='\t'):
             raw = row['word'].replace('_', ' ')
             word = EXPAND.get(raw, raw)
             pos = row['tag'][:2]
-            if pos not in TAGS or word in pilot or len(word) < 2:
+            if pos not in TAGS or word in excluded or len(word) < 2:
                 continue
             if not re.fullmatch('[a-zåäö]+(?:[ -][a-zåäö]+)*', word):
                 continue
@@ -84,9 +84,9 @@ def eligible(svalex, kindle, pilot):
                 yield word, raw, row['tag'], freq, docs, early, later, senses
 
 
-def rank(svalex, kelly, kindle, phrases, pilot, study):
+def rank(svalex, kelly, kindle, phrases, excluded, study):
     best = {}
-    for word, raw, tag, freq, docs, early, later, senses in eligible(svalex, kindle, pilot):
+    for word, raw, tag, freq, docs, early, later, senses in eligible(svalex, kindle, excluded):
         pos = tag[:2]
         chosen = study.get(word)
         matches = [s for s in senses if s['lexical_evidence'].get('definition') and
@@ -133,10 +133,8 @@ def load(kindle_dir, sources):
                      'bd58cf3aff3a6aeffa837af0f0fc675b8bd1a24d68b86e9dc74ea4539dd61815')
     kelly = checked(sources/'kelly-lmf.xml',
                     'e1fc52d0879956f396916997f130ec64d1d18bca23136effbfd369168e712282')
-    with (HERE.parent / 'cards/words.csv').open(encoding='utf-8') as f:
-        pilot = {r['word'].lower() for r in csv.DictReader(f)}
     counts = json.loads(phrases.read_text(encoding='utf-8'))['by_phrase']
-    return svalex, kelly_index(kelly), kindle_index(catalog), counts, pilot
+    return svalex, kelly_index(kelly), kindle_index(catalog), counts
 
 
 def attach_examples(selected, study):
@@ -170,16 +168,21 @@ def main(kindle_dir, sources):
         if reader.fieldnames != list(STUDY_FIELDS):
             raise ValueError(f'Expected study columns: {STUDY_FIELDS}')
         entries = list(reader)
-    study = {r['word']: r for r in entries}
-    if not entries or len(study) != len(entries) or any(
-            None in r or not all(v and v.strip() for v in r.values()) for r in entries):
+    if not entries or len({r['word'].casefold() for r in entries}) != len(entries) or any(
+            None in r or not all((r.get(key) or '').strip()
+                                for key in ('batch', 'word', 'meaning', 'swedish', 'english')) or
+            (r['sense_key'] and not all(v and v.strip() for v in r.values())) for r in entries):
         raise ValueError('Check for duplicate, incomplete or malformed study entries')
-    rows = rank(*load(kindle_dir, sources), study)
+    # Only catalog-linked senses can be scored; all words still belong to the deck.
+    study = {r['word']: r for r in entries if r['sense_key']}
+    excluded = {r['word'].lower() for r in entries if not r['sense_key']}
+    rows = rank(*load(kindle_dir, sources), excluded, study)
     missing = set(study) - {r['word'] for r in rows}
     if missing:
         raise ValueError(f'No eligible matching sense for {sorted(missing)}')
     # Curated choices stay in the pool even when frequency alone puts them below the cut.
-    remaining = 3000 - len(study)
+    ranked_count = 3050 - len(excluded)
+    remaining = ranked_count - len(study)
     selected = []
     for row in rows:
         if row['word'] not in study:
@@ -187,8 +190,8 @@ def main(kindle_dir, sources):
                 continue
             remaining -= 1
         selected.append(dict(rank=len(selected) + 1, **row))
-    if len(selected) != 3000:
-        raise ValueError(f'Expected 3000 unique entries, found {len(selected)}')
+    if len(selected) != ranked_count:
+        raise ValueError(f'Expected {ranked_count} unique entries, found {len(selected)}')
     if len({r['sense_key'] for r in selected}) != len(selected):
         raise ValueError('Multiple spellings matched the same sense; review the lemma mapping')
     if any(not r['meaning'].strip() or not r['definition_sv'].strip() for r in selected):

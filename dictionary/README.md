@@ -5,11 +5,11 @@ In *Vad gäller det?* ("What's it about?"), *gälla* means "concern".
 Each entry in [study.csv](study.csv) teaches one meaning with a bilingual
 example, an English definition, a Swedish phrase pattern and a usage note.
 
-Filter `batch` to `1` or `2` for 50 entries at a time. Both batches cover
+The 150 study entries cover
 everyday situations, work, decisions and paperwork, along with ways to
 connect ideas and express shades of meaning.
 
-[ranked.csv](ranked.csv) includes all 100 study entries. Filter `status`
+[ranked.csv](ranked.csv) includes the 100 catalog-linked study entries. Filter `status`
 to `candidate` to see the 2,900 suggestions the script picked. An AI
 language review covered all 2,900 and changed 680 entries: 511 example
 pairs and 323 English glosses, with some entries getting both changes.
@@ -17,13 +17,15 @@ These are still suggestions, not teacher-certified study material.
 The study examples, notes and English definitions are AI-generated.
 They haven't had an independent review by a Swedish teacher.
 
-The 50 [pilot words](../cards/words.csv) are separate from the 3,000
-ranked entries.
+All study words now live together in `study.csv`, including the original
+handpicked vocabulary. Entries without a catalog `sense_key` remain in the
+deck but are not assigned a catalog ranking. Optional patterns and usage
+notes are blank where none has been supplied.
 
 ## Reading the levels
 
-[levels.csv](levels.csv) covers all 3,050 words and phrases, including
-the pilot. For the levels alongside the full meanings and examples, open
+[levels.csv](levels.csv) covers all 3,050 words and phrases.
+For the levels alongside the full meanings and examples, open
 `dictionary.csv` in the [deck ZIP](https://github.com/almy/svenska-epaper/releases/download/deck-v3/Svenska-3050-microSD.zip).
 `meaning` keeps the full dictionary definition. `gloss` is the shorter
 text that fits beside the drawing.
@@ -42,7 +44,7 @@ sentences or a test of the learner.
 
 ## Edit an example
 
-Each `sense_key` identifies one meaning in the Kindle catalog. If you change
+Each nonempty `sense_key` identifies one meaning in the Kindle catalog. If you change
 a meaning in `study.csv`, update the key, definition, example and note
 together. For candidates, edit [examples.csv](examples.csv) and keep the
 word with its `sense_key`. To correct the English gloss for that same
@@ -50,7 +52,9 @@ sense, put the correction in the optional `meaning` column. Leave it
 empty to use the catalog gloss. `definition_sv` still shows the catalog
 definition, which can describe another sense. Don't edit `ranked.csv` directly:
 rebuilding it replaces those edits. A gloss correction doesn't move a
-candidate into the 100 study entries.
+candidate into the study entries. For a study word without a catalog key,
+edit its meaning and example directly; leave the key empty unless you have
+verified a catalog match.
 
 [Rebuild the ranking](#rebuild-the-dictionary-offline), then
 [repack the SD deck](../README.md#build-the-deck). The builder pairs
@@ -84,7 +88,7 @@ Columns `a1` through `c1` count occurrences per million words in learner
 texts across all meanings. Five of the 15,686 SVALex rows have no lemma.
 The remaining 15,681 distinct lemma and tag pairs cover 15,314 spellings.
 
-The script skips pilot words and matches spellings and parts of speech
+The script skips study words without catalog keys and matches spellings and parts of speech
 against the Kindle catalog, including accepted verb forms and expressions.
 `svalex_form` shows the source spelling with spaces instead of underscores,
 before the script completes *få reda på*, *lägga märke till*, *ta hand om*
@@ -136,8 +140,8 @@ entries and adds examples and notes for learners. The combined data is
 available under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 Use it only for noncommercial purposes. When sharing it, credit the
 sources, keep their notices, identify your changes and share adaptations
-under the same license. The original datasets, software, fonts and pilot
-cards keep their own terms.
+under the same license. The original datasets, software, fonts and
+handpicked vocabulary keep their own terms.
 
 * Thomas François, Elena Volodina, Ildikó Pilán and Anaïs Tack (2016).
   [SVALex: a CEFR-graded lexical resource for Swedish foreign and second

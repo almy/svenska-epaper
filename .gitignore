@@ -3,7 +3,6 @@ __pycache__/
 .venv/
 /check
 /check.dSYM/
-/preview/preview.elf
 *.bin
 *.bin.bad
 *.sv1
@@ -17,6 +16,5 @@ backup/
 backups/
 /svenska/
 /my-cards.csv
-/preview/Svenska-50.pdf
 /dictionary/sources/
 /firmware/build/

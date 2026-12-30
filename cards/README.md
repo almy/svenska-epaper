@@ -1,16 +1,18 @@
 # Cards and decks
 
+This folder contains the inputs and documentation for the current microSD
+deck. It is not a folder to copy onto the board: the builder produces
+`deck.sv1` and `levels.bin` in `firmware/build/sd/svenska/`.
+All word data lives in [dictionary/](../dictionary/README.md); there is
+no separate 50-word collection or USB preview.
+
 | In this folder | What it is |
 | --- | --- |
 | [motifs.png](motifs.png) | The drawings for all 3,050 cards in the microSD deck |
-| [pilot/](pilot/) | The first 50 cards as finished pictures, used by the [USB preview](../preview/README.md) |
-| [words.csv](words.csv) | The text of those 50 cards |
-| [icons/](icons/) | Three small drawings that [art.py](art.py) uses on those cards |
-| [art.py](art.py), [render.py](render.py) | The scripts that draw those 50 cards |
 | [examples.png](examples.png) | The picture in the main README |
 | [INSTALL.txt](INSTALL.txt) | The instructions packed into the download |
 
-The words, meanings and examples for the other 3,000 cards are in
+The words, meanings and examples for all 3,050 cards are in
 [dictionary/](../dictionary/README.md).
 
 ## Change words without reflashing
@@ -32,8 +34,8 @@ files, since the existing published ZIP predates the menu.
    **Leave the other files alone.** They hold your progress and Wi-Fi pairing.
 4. Eject the card, put it back in the board and turn the board on.
 
-Both decks start with 10 study cards, 50 pilot cards and 90 more study
-cards. `--study-only` stops there. The full deck adds 2,900 suggestions.
+The study deck contains 150 entries from `dictionary/study.csv`.
+`--study-only` stops there. The full deck adds 2,900 suggestions.
 All 3,050 cards have illustrations and [level labels](../dictionary/README.md#reading-the-levels).
 The word IDs and order match the previous deck, so your reviews carry over.
 The updated application shuffles words within the selected group; file
@@ -77,20 +79,6 @@ drawings. Each monochrome tile is 56×42 pixels. Count from 1 at the top
 left, going across 25 tiles per row. Edit just the tile for `deck_card`.
 To change an example, follow the [dictionary guide](../dictionary/README.md#edit-an-example).
 
-### USB preview
-
-Keep exactly 50 entries in [words.csv](words.csv) (UTF-8).
-For example, `*Hinner* vi med|bussen?` emphasizes
-*Hinner* and puts *bussen?* on the second line. The `illustration` column
-selects a drawing from [art.py](art.py).
-
-To redraw the original USB cards, run:
-
-    firmware/.venv/bin/python cards/render.py
-
-Check `preview/Svenska-50.pdf` for the results. The renderer updates
-`cards/pilot/` and the [USB preview](../preview/README.md), not the SD
-drawings.
 The [B1+ data terms](../dictionary/README.md#dictionary-attribution-and-reuse)
 restrict reuse to noncommercial purposes.
 
@@ -127,14 +115,14 @@ entry contains the word ID and a group number (0 = Beginner,
 checks the size, checksum, every ID and every group. Level choice is
 stored separately in NVS; the existing progress blob is unchanged.
 
-## Pilot sources and credits
+## Sources and credits
 
-The pilot uses 50 handpicked words and expressions with bilingual examples.
-It doesn't rank them by frequency. After normalizing case and underscores,
-46 headwords matched entries in [Swedish Kelly](https://sprakbanken.se/en/resources/kelly)
-or [SVALex](https://sprakbanken.se/en/resources/svalex). The other four are
-*höra av sig*, *ta reda på*, *se fram emot* and *få tag på*. A spelling
-match alone doesn't confirm the meaning or translation.
+The study dictionary includes the original handpicked words and expressions
+with their bilingual examples. They are now ordinary study entries, with
+the same word IDs and illustrations as before. A spelling match in
+[Swedish Kelly](https://sprakbanken.se/en/resources/kelly) or
+[SVALex](https://sprakbanken.se/en/resources/svalex) alone doesn't confirm
+the meaning or translation.
 
 Font licenses: [Nunito](../fonts/Nunito-OFL.txt) and
 [Atkinson Hyperlegible Next](../fonts/Atkinson-OFL.txt).

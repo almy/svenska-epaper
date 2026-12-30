@@ -148,7 +148,7 @@ the same cable. From the repository root, run:
    whether Wi-Fi worked.
 
 To change networks, turn the board off and repeat these steps. You don't
-need to pair again when you update the deck. The USB preview can't pair.
+need to pair again when you update the deck.
 
 ### What the board stores
 

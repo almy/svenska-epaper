@@ -62,9 +62,7 @@ def study_words(source):
 
 def vocabulary(include_candidates):
     study = list(study_words('dictionary/study.csv'))
-    yield from study[:10]
-    yield from study_words('cards/words.csv')
-    yield from study[10:]
+    yield from study
     if include_candidates:
         examples = {}
         for row in rows(ROOT / 'dictionary/examples.csv'):
@@ -161,9 +159,6 @@ def frame(row):
             return level_card.render(row, icon)
         return text_card(row)
     path = ROOT / row['image']
-    # CSV exports made before the artwork moved still refer to the old directory.
-    if not path.exists() and path.parent == ROOT / 'cards':
-        path = ROOT / 'cards/pilot' / path.name
     with Image.open(path) as img:
         if img.mode != '1' or img.size not in ((200, 200), (200, 176)):
             raise ValueError(f'Expected monochrome 200x200 or 200x176: {path}')

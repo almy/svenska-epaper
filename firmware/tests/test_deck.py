@@ -42,6 +42,9 @@ class Deck(unittest.TestCase):
             self.assertEqual(image.crop((0, 175, 200, 200)), frames[0].crop((0, 175, 200, 200)))
 
     def test_study_deck_and_full_deck_share_the_illustrations(self):
+        entries = list(deck.rows(deck.ROOT / 'dictionary/study.csv'))
+        self.assertEqual(len(entries), 150)
+        self.assertEqual(len({row['word'].casefold() for row in entries}), 150)
         study = list(deck.dictionary(False))
         full = list(deck.dictionary(True))
         self.assertEqual(study, full[:150])
@@ -74,12 +77,15 @@ class Deck(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'whole word'):
             deck.frame(dict(edited, highlight_sv='igen|är'))
 
-    def test_legacy_custom_csv_can_still_use_text_and_png(self):
+    def test_custom_csv_can_use_text_and_png(self):
         row = dict(word='sen', meaning='late', swedish='Bussen är sen.')
         self.assertEqual(len(deck.frame(row)), deck.FRAME)
-        path = next((deck.ROOT / 'cards/pilot').glob('01-*.png'))
-        with Image.open(path) as image:
-            self.assertEqual(deck.frame(dict(row, image='cards/' + path.name)),
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'card.png'
+            image = Image.new('1', (200, 200), 255)
+            image.putpixel((10, 10), 0)
+            image.save(path)
+            self.assertEqual(deck.frame(dict(row, image=str(path))),
                              image.crop((0, 0, 200, 176)).tobytes())
 
     def test_release_excludes_other_sd_files(self):

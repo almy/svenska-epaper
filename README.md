@@ -29,12 +29,11 @@ The ZIP contains no firmware.
 
 ## Getting started
 
-The preview needs only a V2 board and a USB data cable. For daily use,
-this build adds a [502535 LiPo battery](https://www.amazon.se/dp/B0CW9SG4QK) and a FAT32 microSD card.
+For daily use, this build uses a
+[502535 LiPo battery](https://www.amazon.se/dp/B0CW9SG4QK) and a FAT32 microSD card.
 
 | Task | Guide |
 | --- | --- |
-| Try the [50 original cards](cards/pilot/) with sample weather, without flashing | [USB preview](preview/README.md) |
 | Save progress and run on battery | [First install and Wi-Fi](firmware/README.md) |
 | Upgrade the 60-card trainer without losing progress | [Application update](firmware/README.md#upgrade-an-existing-60-card-v2) |
 | Change words or artwork | [Edit the deck](cards/README.md) |
@@ -43,7 +42,7 @@ this build adds a [502535 LiPo battery](https://www.amazon.se/dp/B0CW9SG4QK) and
 
 ## Build the deck
 
-On macOS, run these from the repository root. Stop after the second command for the USB preview.
+On macOS, run these from the repository root.
 
 ```sh
 python3 -m venv firmware/.venv
@@ -54,11 +53,11 @@ firmware/.venv/bin/python firmware/deck.py
 The last command builds `firmware/build/sd/svenska/deck.sv1` and
 `firmware/build/sd/svenska/levels.bin`. Copy both into the card's existing
 `svenska` folder when using the updated application.
-Add `--study-only` for the 100 study entries and 50 pilot cards, all
+Add `--study-only` for the 150 study entries, all
 illustrated. The full deck adds 2,900 suggestions reviewed by AI, not
 certified by a Swedish teacher. [Browse the levels](dictionary/levels.csv).
 
 The [B1+ vocabulary](dictionary/README.md) is licensed under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 See [data attribution](dictionary/README.md#dictionary-attribution-and-reuse)
-and [illustration and font credits](cards/README.md#pilot-sources-and-credits).
+and [illustration and font credits](cards/README.md#sources-and-credits).

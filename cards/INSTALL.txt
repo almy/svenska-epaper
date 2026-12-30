@@ -45,14 +45,14 @@ Credit the sources, retain their notices, identify changes and share
 adaptations under the same license. See credits/B1-plus.md and
 credits/ATTRIBUTION.md for the source details and changes.
 
-The 50 pilot cards are separate from the B1+ vocabulary. The drawings
+The drawings
 include original artwork and adaptations of Lucide 1.94.0, Feather,
 Noto Emoji, Tabler, Phosphor, Material Design and Game-icons.net icons.
 GPT-5.6 Luna and Claude Haiku 4.5 prepared the earlier 200 illustrations.
 GPT-6.3 Astra reviewed that artwork. Claude Opus 5.5 later checked all
 3,050 cards and replaced drawings that did not fit. See
 credits/Lucide-LICENSE.txt, credits/Icon-LICENSES.txt and the Nunito and Atkinson font licenses.
-The deck has 100 study entries, 50 pilot cards and 2,900 candidate entries.
+The deck has 150 study entries and 2,900 candidate entries.
 AI reviewed the candidates for language quality. A Swedish teacher has
 not certified them.
 
